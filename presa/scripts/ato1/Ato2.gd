@@ -208,6 +208,7 @@ func _criar_ponte() -> void:
 	preload("res://scripts/Ruinas.gd").exterior(mapa)
 	_criar_grade()
 	_aplicar_fundo_sombrio("ato2-ponte-clinica")
+	enigmas.preparar_mapa()
 
 
 func _criar_clinica() -> void:
@@ -265,6 +266,11 @@ func _criar_clinica() -> void:
 	preload("res://scripts/Ruinas.gd").interior(mapa, true)
 	_criar_grade()
 	_aplicar_fundo_sombrio("ato2-clinica-interior")
+	enigmas.preparar_mapa()
+	if enigmas.resolvido("clinica"):
+		var fundo := mapa.get_node_or_null("FundoIlustrado") as MeshInstance3D
+		if fundo:
+			(fundo.material_override as ShaderMaterial).set_shader_parameter("brilho", 1.3)
 
 
 func _tem_suprimentos() -> bool:
@@ -311,10 +317,14 @@ func _coletar(item: Node3D) -> void:
 
 
 func _interagir_ponto(p: Node3D) -> void:
+	if enigmas.interagir(p):
+		return
 	match str(p.get_meta("id")):
 		"clinica":
 			if not marcas.has("marina"):
 				mostrar("a2-02")
+			elif not enigmas.resolvido("ponte"):
+				avisar("A barreira da travessia ainda está fechada.")
 			elif _tem_suprimentos():
 				_entrar_clinica()
 			else:
@@ -323,12 +333,18 @@ func _interagir_ponto(p: Node3D) -> void:
 		"sino":
 			avisar("O sino está amarrado para não tocar. Há uma inscrição: \"Não soltar depois do pôr do sol.\"")
 		"marina":
-			avisar("Dra. Marina: O rádio que Antônio usava está no consultório, à direita.")
+			if not enigmas.resolvido("clinica"):
+				avisar("Dra. Marina: Precisamos ligar o quadro de energia. Deixei as instruções na enfermaria.")
+			else:
+				avisar("Dra. Marina: O rádio que Antônio usava está no consultório, à direita.")
 		"radio":
 			mostrar("a2-04")
 
 
 func _entrar_clinica() -> void:
+	if not enigmas.resolvido("ponte"):
+		return
+	enigmas.recompensa_clinica()
 	etapa = "ato2-clinica"
 	_criar_clinica()
 	_salvar()
@@ -355,7 +371,7 @@ func _dialogo_terminou(acao: String) -> void:
 		"a2-02":
 			marcas["marina"] = true
 			_salvar()
-			if _tem_suprimentos():
+			if _tem_suprimentos() and enigmas.resolvido("ponte"):
 				_entrar_clinica()
 			else:
 				_explorar()
@@ -386,6 +402,9 @@ func resumo() -> String:
 
 
 func _guia() -> Node3D:
+	var alvo_enigma: Node3D = enigmas.guia() if enigmas else null
+	if alvo_enigma:
+		return alvo_enigma
 	if etapa == "ato2-ponte":
 		if marcas.has("marina") and not _tem_suprimentos():
 			var melhor: Node3D = null
@@ -415,15 +434,21 @@ func _atualizar_ui() -> void:
 			]
 	else:
 		objetivos.text = "Ouça a gravação no rádio do consultório."
+	enigmas.atualizar_objetivo()
 	var p := _ponto_perto()
 	if p:
 		var acoes := {"clinica": "Bater na clínica", "sino": "Examinar o sino", "radio": "Ouvir o rádio", "marina": "Falar com Marina"}
-		botao_acao.text = str(acoes.get(str(p.get_meta("id")), "Interagir")) + " [E]"
+		var id_ponto := str(p.get_meta("id"))
+		if not id_ponto.contains(":"):
+			botao_acao.text = str(acoes.get(id_ponto, "Interagir")) + " [E]"
 	var g := _guia()
 	if g:
 		var nome := "Ir até a clínica" if etapa == "ato2-ponte" else "Ir até o rádio"
 		if g in itens:
 			nome = "Ir até: " + str(g.get_meta("tipo"))
+		var especial: String = enigmas.nome_guia(g)
+		if especial != "":
+			nome = especial
 		botao_guia.text = "%s · %d m" % [nome, int(round(jogador.position.distance_to(g.position)))]
 
 

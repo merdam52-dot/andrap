@@ -13,6 +13,8 @@ var _recalcular := 0.0
 var _recarga_ataque := 0.0
 var _ultimo_visto := Vector3.ZERO
 var _sinal: Label3D
+var _distracao := 0.0
+var _local_distracao := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -23,7 +25,16 @@ func _ready() -> void:
 	_sinal.visible = false
 
 
+func distrair(local: Vector3) -> void:
+	_distracao = 5.0
+	_local_distracao = local
+	alerta = 0.0
+	_recalcular = 0.0
+	ir_para(local)
+
+
 func alertar() -> void:
+	_distracao = 0.0
 	alerta = 1.0
 	if zona:
 		_ultimo_visto = zona.jogador.position
@@ -41,6 +52,21 @@ func atualizar(dt: float) -> void:
 		return
 	var jogador: Personagem = zona.jogador
 	var dist := position.distance_to(jogador.position)
+	if _distracao > 0.0:
+		_distracao -= dt
+		if dist < 1.3:
+			_distracao = 0.0
+		else:
+			_sinal.visible = false
+			if position.distance_to(_local_distracao) > 0.5:
+				seguir(dt, velocidade_perseguir)
+			else:
+				parar()
+			modelo.visible = dist < zona.raio_visao()
+			if _distracao <= 0.0:
+				parar()
+				_espera = 0.5
+			return
 	var alcance_som: float = 1.8 + jogador.ruido * 7.5
 	var alcance_visao := 2.0 if jogador.furtivo else 3.0
 	if dist < alcance_visao or (jogador.ruido > 0.15 and dist < alcance_som):

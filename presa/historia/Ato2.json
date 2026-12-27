@@ -114,6 +114,11 @@
       },
       {
         "quem": "Dra. Marina, 52 anos",
+        "texto": "Um morador da cidade passou por aqui e contou que alguém dividiu suprimentos com a família dele. Imagino que tenha sido você. Separei uma comida e uma bandagem para agradecer.",
+        "se": "recebeu_solidariedade"
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
         "texto": "Obrigada. A família de Antônio está descansando nos fundos. Faz dois dias que ninguém dorme direito."
       },
       {

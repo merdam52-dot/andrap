@@ -196,6 +196,26 @@
         "se": "cobertor_entregue"
       },
       {
+        "quem": "Você, 38 anos",
+        "texto": "Na cidade, encontrei os suprimentos de uma família. Levei tudo o que havia lá.",
+        "se": "levou_familia"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Espero que eles encontrem outra coisa. Amanhã, se pudermos, deixamos alguma ajuda no caminho de volta.",
+        "se": "levou_familia"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Você me contou que deixou comida para aquela família da cidade. Ainda existe gente que pensa nos outros.",
+        "se": "deixou_familia"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Foi justo dividir os suprimentos com aquela família. Ninguém deveria ficar sem nada.",
+        "se": "dividiu_familia"
+      },
+      {
         "quem": "Narrador",
         "texto": "Vocês se ajoelham no chão frio e estendem os cobertores sobre o papelão e a almofada do banco do carro."
       },

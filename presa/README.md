@@ -19,12 +19,31 @@ O progresso é salvo automaticamente. Use **Continuar o Ato 1** no menu para ret
 | F | Atirar |
 | C | Alternar modo furtivo |
 | Q | Comer |
+| J | Abrir diário de pistas e decisões |
+| I ou Tab | Abrir mochila |
+| R e clique no chão | Jogar uma pedra para distrair infectados |
 | Espaço ou Enter | Avançar diálogo |
 | 1, 2, 3 | Escolher uma resposta |
 | Esc | Pausar |
 | F11 | Alternar tela cheia |
 
 Para editar o Ato 1, abra `historia/Ato1.json`. Cada cena contém falas e escolhas; o campo `imagem` indica o arquivo correspondente em `assets/ato1/`. Use imagens em paisagem nos formatos PNG, JPG ou WebP. Um vídeo `.ogv` com o mesmo nome é reproduzido no início da cena. Quando uma imagem ainda não existe, o jogo mostra os retratos e cenários disponíveis. A quantidade de munição necessária pode ser alterada no Inspetor, no nó principal de `scenes/Ato1.tscn`.
+
+## Enigmas e sobrevivência
+
+Os dois atos têm cinco enigmas obrigatórios:
+
+| Local | Enigma |
+| --- | --- |
+| Cidade | Reunir pistas dos moradores para abrir o portão trancado. |
+| Pátio do posto | Sintonizar o rádio e decifrar a mensagem de Helena. |
+| Interior do posto | Girar os canos para ligar o aquecedor antes da noite. |
+| Ponte | Equilibrar as roldanas para liberar as travessias. |
+| Clínica | Distribuir a energia do gerador e escolher quais setores alimentar. |
+
+As pistas têm marcadores azuis e ficam guardadas no diário. Cada enigma oferece dicas opcionais, sem penalidade. Errar uma resposta não consome recursos.
+
+Os ataques dos infectados causam sangramento, que pode ser tratado com bandagens. Dois tecidos permitem fazer uma bandagem; um tecido também pode proteger do frio. Cada área tem um conjunto de suprimentos com uma escolha: levar tudo, dividir, deixar para outras pessoas ou correr o risco de fazer barulho. As pistas, os enigmas, a sobrevivência e essas escolhas ficam em `scripts/ato1/Enigmas.gd`.
 
 ## Abrir e jogar no Godot
 
