@@ -277,9 +277,9 @@ func preparar_mapa() -> void:
 			}
 		"interior":
 			locais = {
-				"interior_manual": Vector3(7.0, 0, -1.5),
+				"interior_manual": Vector3(2.0, 0, 0.0),
 				"aquecedor": Vector3(1.8, 0, 3.0),
-				"cache": Vector3(-7.0, 0, 3.0)
+				"cache": Vector3(-4.5, 0, 6.8)
 			}
 		"ponte":
 			locais = {
@@ -342,7 +342,7 @@ func _local(desejada: Vector3, alcance: Dictionary) -> Vector3:
 				break
 		if ok:
 			for n in z.itens:
-				if p.distance_to(n.position) < 1.4:
+				if p.distance_to(n.position) < 2.0:
 					ok = false
 					break
 		if ok:
