@@ -57,7 +57,7 @@ func _ready() -> void:
 	painel.add_child(info)
 	Estilo.texto(info, "ATO 1 — UMA NOITE NO POSTO", 40, Estilo.OSSO, true)
 	Estilo.paragrafo(info, "Você caminha sozinho pela cidade quando ouve os gritos de Helena. Encontre um caminho até o posto e ajude os dois a atravessar uma noite de frio intenso.", 26, Estilo.SUAVE)
-	Estilo.paragrafo(info, "WASD ou clique para andar · E para interagir · C para andar em silêncio · F para atirar", 22, Estilo.SUAVE)
+	Estilo.paragrafo(info, "WASD ou clique para andar · E para interagir · C para andar em silêncio · X para trocar de arma · F para mirar e atirar", 22, Estilo.SUAVE)
 
 	if FileAccess.file_exists(GameState.ARQUIVO_ATO1):
 		var segundo := _salvo_no_ato2()

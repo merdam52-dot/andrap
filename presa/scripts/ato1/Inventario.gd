@@ -8,7 +8,7 @@ const CELULA := 76
 # Tamanho na grade, peso por unidade, máximo por pilha e descrição.
 const DADOS := {
 	"faca": [1, 2, 0.4, 1, "Faca de cozinha. Equipe nas mãos e aproxime-se por trás de um infectado. Pressione V."],
-	"pistola": [2, 1, 0.9, 1, "Use somente em último recurso. O disparo atrai infectados de longe."],
+	"pistola": [2, 1, 0.9, 1, "Equipe e pressione F para mirar e atirar. Use somente em último recurso. O disparo atrai infectados de longe."],
 	"casaco": [2, 2, 1.4, 1, "Casaco grosso. Quando vestido, reduz pela metade o frio ao ar livre."],
 	"municao": [1, 1, 0.03, 6, "Cartuchos para a pistola. Cada tiro faz muito barulho."],
 	"comida": [1, 1, 0.4, 3, "Comida enlatada. Recupera 40 de fome."],

@@ -356,6 +356,47 @@ func _zumbi(pos: Vector3, guarda: bool = false) -> void:
 		inf.modelo.rotation.y = -PI * 0.5
 
 
+func _bandido(id: String, pos: Vector3, direcao: float) -> void:
+	if z.marcas.get("mortos", {}).has(id):
+		_saque_bandido(id, pos)
+		return
+	var b = preload("res://scripts/ato1/Bandido.gd").new()
+	b.position = z._posicao_livre(pos)
+	b.zona = z
+	b.set_meta("mundo_id", id)
+	b.set_meta("saque_pos", b.position)
+	z.infectados.add_child(b)
+	b.modelo.rotation.y = direcao
+
+
+func _saque_bandido(id: String, pos: Vector3) -> void:
+	var salvos: Dictionary = z.marcas.get("saques_bandidos", {})
+	if salvos.has(id):
+		var p: Array = salvos[id]
+		pos = Vector3(float(p[0]), 0, float(p[1]))
+	var item_id := id + "-municao"
+	for item in z.itens:
+		if is_instance_valid(item) and str(item.get_meta("id")) == item_id:
+			return
+	z._item(item_id, "municao", 2, pos)
+
+
+func registrar_bandidos() -> void:
+	if not externo():
+		return
+	for inf in z.infectados.get_children():
+		if is_instance_valid(inf) and bool(inf.get("bandido")) and not inf.vivo and not inf.get_meta("saque_criado", false):
+			inf.set_meta("saque_criado", true)
+			var id := str(inf.get_meta("mundo_id"))
+			if not z.marcas.has("mortos"):
+				z.marcas["mortos"] = {}
+			z.marcas["mortos"][id] = true
+			if not z.marcas.has("saques_bandidos"):
+				z.marcas["saques_bandidos"] = {}
+			z.marcas["saques_bandidos"][id] = [inf.position.x, inf.position.z]
+			_saque_bandido(id, inf.position)
+
+
 func _criar_conteudo() -> void:
 	ponto("saida_cidade", "Portão da cidade", Vector3(-14.3, 0, 0), "", "78b5ad")
 	ponto("mundo:corda", "Poste da corda", Vector3(-5.0, 0, -1.0), "corrente")
@@ -423,6 +464,16 @@ func _criar_conteudo() -> void:
 		_zumbi(Vector3(25.0, 0, -2.0))
 		_zumbi(Vector3(36.0, 0, 0.0))
 		_zumbi(Vector3(41.0, 0, -3.0))
+
+	# Bandidos ficam nas laterais, permitindo contorná-los ou enfrentá-los.
+	_bandido("bandido_cidade", Vector3(-17.0, 0, -5.0), PI * 0.5)
+	if not ato2():
+		_bandido("bandido_posto", Vector3(18.5, 0, 3.0), PI * 0.5)
+	else:
+		if z.marcas.get("mortos", {}).has("bandido_posto"):
+			_saque_bandido("bandido_posto", Vector3(18.5, 0, 3.0))
+		_bandido("bandido_ponte", Vector3(26.5, 0, -5.5), PI * 0.5)
+		_bandido("bandido_clinica", Vector3(37.5, 0, 4.5), PI * 0.5)
 
 # --- Conversas e transições ---
 
@@ -945,6 +996,7 @@ func abrir_posto() -> void:
 
 
 func atualizar(dt: float) -> void:
+	registrar_bandidos()
 	# Registra infectados eliminados para que não reapareçam ao voltar de um submundo.
 	for inf in z.infectados.get_children():
 		if is_instance_valid(inf) and inf.has_meta("mundo_id") and not inf.vivo:

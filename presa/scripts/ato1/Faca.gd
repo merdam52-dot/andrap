@@ -825,10 +825,11 @@ func _concluir() -> void:
 			"mapa": _mapa_id,
 			"pos": inf.global_position,
 		})
+	var era_bandido: bool = _existe(_i) and bool(_i.p.get("bandido"))
 	_p = {}
 	_i = {}
 	if is_instance_valid(z):
-		z.avisar("Infectado eliminado em silêncio.")
+		z.avisar("Bandido eliminado em silêncio." if era_bandido else "Infectado eliminado em silêncio.")
 		z._salvar()
 
 

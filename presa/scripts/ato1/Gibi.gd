@@ -66,7 +66,7 @@ func definir_imagem(tex: Texture2D) -> void:
 		_aplicar_imagem(q)
 
 
-func adicionar(quem: String, fala: String) -> void:
+func adicionar(quem: String, fala: String, ilustracao: Texture2D = null) -> void:
 	if quadros.size() >= MAXIMO:
 		var anterior := imagem
 		limpar()
@@ -138,6 +138,10 @@ func adicionar(quem: String, fala: String) -> void:
 	painel.add_child(borda)
 
 	var q := {"painel": painel, "foto": foto, "legenda": legenda, "quem": quem, "indice": indice, "texto": l}
+	if ilustracao != null:
+		q["imagem"] = ilustracao
+		q["ilustracao"] = true
+		foto.material = null
 	quadros.append(q)
 	_organizar(true)
 	painel.modulate.a = 0.0
@@ -246,6 +250,10 @@ func _aplicar_imagem(q: Dictionary) -> void:
 			centro = tela / vp * tam
 	if int(q["indice"]) == 0:
 		zoom = 1.0
+		centro = tam * 0.5
+	if bool(q.get("ilustracao", false)):
+		# Preserva a composição da ilustração gerada.
+		zoom = 1.0 if int(q["indice"]) % 2 == 0 else 1.12
 		centro = tam * 0.5
 
 	var cw := tam.x / zoom

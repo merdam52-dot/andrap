@@ -371,9 +371,51 @@ func abrir(dados: Dictionary, id: String = "") -> void:
 		pular_video.visible = true
 	else:
 		pular_video.visible = false
+	_id_gibi = id
 	if capturar:
-		_iniciar_captura()
+		if _todas_ilustracoes_prontas(dados):
+			_usar_mapa_ao_vivo()
+			preto.color = Color(0.01, 0.012, 0.015, 0.38)
+		else:
+			_iniciar_captura()
 	_proxima()
+
+
+# As ilustrações são geradas no ComfyUI, no outro computador.
+# Consulte PENDENCIAS-OUTRO-COMPUTADOR.md na raiz do repositório.
+var _id_gibi := ""
+var _manifesto_gibi: Dictionary = {}
+
+func _ilustracao_gibi(fala: Dictionary) -> Texture2D:
+	if _manifesto_gibi.is_empty():
+		var arquivo := FileAccess.open("res://historia/gibi-imagens.json", FileAccess.READ)
+		if arquivo:
+			var lido = JSON.parse_string(arquivo.get_as_text())
+			if lido is Dictionary:
+				_manifesto_gibi = lido
+	var cena_gibi: Dictionary = _manifesto_gibi.get(_id_gibi, {})
+	for q in cena_gibi.get("quadros", []):
+		if str(q.get("texto", "")) == str(fala.get("texto", "")) and str(q.get("quem", "")) == str(fala.get("quem", "Narrador")):
+			for extensao in ["webp", "png", "jpg"]:
+				var caminho := "res://assets/gibi/%s.%s" % [str(q["arquivo"]), extensao]
+				if ResourceLoader.exists(caminho):
+					return load(caminho) as Texture2D
+	return null
+
+
+func _todas_ilustracoes_prontas(dados: Dictionary) -> bool:
+	var todas: Array = fila.duplicate()
+	for op in dados.get("escolhas", []):
+		if zona.condicao(str(op.get("se", ""))):
+			for fala in op.get("resposta", []):
+				if zona.condicao(str(fala.get("se", ""))):
+					todas.append(fala)
+	if todas.is_empty():
+		return false
+	for fala in todas:
+		if _ilustracao_gibi(fala) == null:
+			return false
+	return true
 
 
 func _desativar_mapa() -> void:
@@ -515,7 +557,7 @@ func _proxima() -> void:
 	var quem := str(fala.get("quem", ""))
 	if em_gibi:
 		_linha_gibi.visible = true
-		gibi.adicionar(quem, texto.text)
+		gibi.adicionar(quem, texto.text, _ilustracao_gibi(fala))
 	retrato_h.modulate = Color.WHITE if quem.begins_with("Helena,") or quem == "Narrador" else Color(0.68, 0.68, 0.68)
 	retrato_p.modulate = Color.WHITE if quem.begins_with("Você") or quem == "Narrador" else Color(0.68, 0.68, 0.68)
 	if em_balao:

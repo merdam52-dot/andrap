@@ -17,7 +17,9 @@ O progresso é salvo automaticamente. Use **Continuar o Ato 1** no menu para ret
 | Clique em um item ou E perto dele | Abrir o inventário para pegar o item |
 | E | Interagir |
 | V | Usar a faca pelas costas de um infectado distraído |
-| F | Atirar; fora de perigo imediato, pressione duas vezes para confirmar |
+| X | Alternar entre pistola e faca |
+| F | Com a pistola equipada, mirar no inimigo e atirar; fora de perigo imediato, pressione duas vezes para confirmar |
+| T ou botão direito sobre um inimigo | Escolher o alvo da pistola |
 | C | Alternar modo furtivo |
 | Q | Comer |
 | J | Abrir diário de pistas e decisões |
@@ -30,7 +32,11 @@ O progresso é salvo automaticamente. Use **Continuar o Ato 1** no menu para ret
 
 Os itens no chão aparecem com um brilho discreto. O inventário mostra os itens próximos, os equipamentos e a mochila, onde é possível arrastar, usar, equipar ou largar objetos. A arma de fogo faz barulho e atrai infectados; prefira passar despercebido ou distrair os infectados.
 
-Para editar o Ato 1, abra `historia/Ato1.json`. Cada cena contém falas e escolhas. As conversas comuns usam retrato e balão de fala. As cenas importantes mostram uma página de quadrinhos centralizada sobre o jogo, com imagens capturadas do mapa, e acrescentam quadros conforme o diálogo avança. O campo `"captura": true` em uma cena também ativa os quadrinhos.
+Para editar o Ato 1, abra `historia/Ato1.json`. Cada cena contém falas e escolhas. As conversas comuns usam retrato e balão de fala. As cenas importantes mostram uma página de quadrinhos centralizada sobre o jogo e acrescentam quadros conforme o diálogo avança. O campo `"captura": true` em uma cena também ativa os quadrinhos. As ilustrações serão geradas no ComfyUI no outro computador; até lá, os quadros usam imagens capturadas do mapa. Consulte [as tarefas reservadas](../PENDENCIAS-OUTRO-COMPUTADOR.md).
+
+## Bandidos armados
+
+Há bandidos de casaco vermelho na cidade, no posto e, no Ato 2, perto da ponte e da clínica. Eles ficam nas laterais do mapa e podem ser evitados. Quando percebem o jogador, mostram uma linha vermelha antes de atirar. Carros e paredes bloqueiam os tiros; mover-se no fim da mira também pode fazer o bandido errar. Você pode atirar neles com a pistola equipada ou usar a faca pelas costas.
 
 ## Som
 

@@ -5,6 +5,7 @@ extends Personagem
 @export var velocidade_andar := 0.85
 @export var velocidade_perseguir := 2.15
 
+var bandido := false
 var alerta := 0.0
 var casa := Vector3.ZERO
 var vivo := true
@@ -18,7 +19,8 @@ var _local_distracao := Vector3.ZERO
 
 
 func _ready() -> void:
-	aparencia = "infectado"
+	if not bandido:
+		aparencia = "infectado"
 	super._ready()
 	casa = position
 	_sinal = Arte.etiqueta(self, "!", 2.35, "ef8b50")

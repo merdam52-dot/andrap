@@ -308,14 +308,14 @@ func _process(dt: float) -> void:
 				var alerta: bool = float(inf.get("alerta")) > 0.35
 				var chave: int = inf.get_instance_id()
 				if alerta and not bool(_alertas.get(chave, false)) and explorando:
-					if _alerta_espera <= 0.0:
+					if _alerta_espera <= 0.0 and not bool(inf.get("bandido")):
 						tocar("alerta", -7.0)
 						_alerta_espera = 1.5
 				_alertas[chave] = alerta
 				if alerta and distancia < 12.0:
 					combate = true
 					perigo = maxf(perigo, clampf(1.0 - distancia / 8.0, 0.0, 1.0))
-				if distancia < 14.0:
+				if distancia < 14.0 and not bool(inf.get("bandido")):
 					proximos.append(inf)
 
 			if explorando and jogador.movendo and jogador.animador:

@@ -60,6 +60,7 @@ var _ambiente: Environment
 var _sol: DirectionalLight3D
 var mundo: Node
 var faca: Node
+var combate: Node
 var mundo_restaurar := false
 var botao_faca: Button
 var _recarga_tiro := 0.0
@@ -254,6 +255,8 @@ func _aplicar_fundo_sombrio(id: String) -> void:
 
 
 func _limpar_mapa() -> void:
+	if combate:
+		combate.limpar()
 	if jogador and jogador.rotulo:
 		jogador.rotulo.pixel_size = 0.009
 	if camera:
@@ -813,6 +816,10 @@ func _process(dt: float) -> void:
 			elif alvo in itens:
 				enigmas.abrir_inventario()
 
+	combate.atualizar(dt)
+	if fase != Fase.EXPLORAR:
+		return
+
 	var perigo := 0.0
 	for z in infectados.get_children():
 		if z.get_meta("decorativo", false):
@@ -901,6 +908,7 @@ func _ponto_perto() -> Node3D:
 func interagir() -> void:
 	if fase != Fase.EXPLORAR or faca.ativo:
 		return
+	combate.cancelar()
 	var p := _ponto_perto()
 	var item: Node3D = enigmas.inventario.item_perto()
 	if item != null and (p == null or jogador.position.distance_to(item.position) <= jogador.position.distance_to(p.position) + 0.3):
@@ -981,6 +989,8 @@ func mostrar(id: String) -> void:
 
 
 func _congelar() -> void:
+	if combate:
+		combate.cancelar()
 	fase = Fase.DIALOGO
 	pendente = null
 	jogador.parar()
@@ -1144,20 +1154,14 @@ func resumo() -> String:
 
 
 func _infectado_alcance() -> Node3D:
-	var melhor: Node3D = null
-	var menor := 6.5
-	for z in infectados.get_children():
-		if z.vivo and not z.get_meta("decorativo", false):
-			var d: float = z.position.distance_to(jogador.position)
-			if d < menor:
-				menor = d
-				melhor = z
-	return melhor
+	return combate.alvo() if combate else null
 
 
 func usar_faca() -> void:
 	if fase != Fase.EXPLORAR or faca.ativo:
 		return
+	combate.cancelar()
+	combate.restaurar_poses()
 	if faca.tem_faca() and enigmas.inventario.equipado("maos") != "faca":
 		enigmas.inventario.equipar("faca")
 		if enigmas.inventario.equipado("maos") != "faca":
@@ -1168,38 +1172,74 @@ func usar_faca() -> void:
 
 
 func atirar() -> void:
-	if fase != Fase.EXPLORAR or faca.ativo or _recarga_tiro > 0.0:
+	if fase != Fase.EXPLORAR or faca.ativo or _recarga_tiro > 0.0 or combate.preparando():
+		return
+	if not combate.pistola_equipada():
+		avisar("Equipe a pistola com X ou pela mochila [I] para atirar." if combate.tem_pistola() else "Você não tem uma pistola.")
+		return
+	if mundo._movendo_caixa:
 		return
 	if municao <= 0:
 		audio.tocar("arma-sem-municao", -6.0)
 		return
 	var z := _infectado_alcance()
 	if z == null:
+		avisar("Nenhum inimigo ao alcance. É preciso ter uma linha de tiro livre.")
 		return
 	# Um tiro fora de perigo imediato exige uma segunda confirmação.
 	var perigo_imediato := false
 	for inf in infectados.get_children():
-		if inf.vivo and not inf.get_meta("decorativo", false) and inf.alerta > 0.35 and inf.position.distance_to(jogador.position) < 4.5:
-			perigo_imediato = true
+		if inf.vivo and not inf.get_meta("decorativo", false) and inf.alerta > 0.35:
+			var limite := 8.5 if bool(inf.get("bandido")) else 4.5
+			if inf.position.distance_to(jogador.position) < limite:
+				perigo_imediato = true
 	if not perigo_imediato and _confirmar_tiro <= 0.0:
 		_confirmar_tiro = 3.0
+		combate.selecionado = z
+		combate._manter = 3.0
+		jogador.parar()
+		pendente = null
 		avisar("Você ainda pode evitar o combate. Pressione F novamente para atirar; o barulho atrairá infectados.")
 		return
 	_confirmar_tiro = 0.0
+	combate.iniciar_tiro(z)
+
+
+func _executar_tiro(z: Node3D) -> void:
+	if fase != Fase.EXPLORAR or municao <= 0 or not combate.pistola_equipada():
+		return
+	if not combate.alcancavel(z) or not combate.alinhado(jogador, z.position):
+		return
 	_recarga_tiro = 0.8
 	municao -= 1
-	jogador.virar((z.position - jogador.position).normalized(), 1)
+	combate.efeito_tiro(jogador, z.global_position + Vector3(0, 1.2, 0), Color("ffe3a0"))
+	var era_bandido := bool(z.get("bandido"))
 	z.eliminar()
-	audio.depois("infectado-atingido", 0.08, -8.0)
-	audio.depois("infectado-morte", 0.3, -10.0)
+	if era_bandido:
+		mundo.registrar_bandidos()
+	else:
+		audio.depois("infectado-atingido", 0.08, -8.0)
+		audio.depois("infectado-morte", 0.3, -10.0)
 	jogador.ruido = 1.0
 	camera.tremor = 0.45
 	audio.tocar("tiro", -3)
 	for outro in infectados.get_children():
 		if outro.vivo and not outro.get_meta("decorativo", false) and outro.position.distance_to(jogador.position) < 18:
 			outro.alertar()
-	avisar("O tiro ecoou. Outros infectados podem ter ouvido.")
+	avisar("Você eliminou o bandido. O tiro ecoou e pode atrair infectados." if era_bandido else "O tiro ecoou. Outros infectados podem ter ouvido.")
 	_salvar()
+
+
+func receber_tiro(_bandido: Node3D) -> void:
+	if fase != Fase.EXPLORAR:
+		return
+	vida = maxf(0, vida - 12)
+	dano = 1
+	camera.tremor = 0.55
+	audio.tocar("dano", -4)
+	avisar("Um bandido acertou você! Esconda-se atrás de um obstáculo ou atire com a pistola [F].")
+	if vida <= 0:
+		_morrer("Os bandidos mataram você.")
 
 
 func receber_ataque() -> void:
@@ -1295,6 +1335,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			avisar("Você guardou a pedra.")
 			get_viewport().set_input_as_handled()
 			return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		if combate.selecionar_mouse(event.position):
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var escolhido: Node3D = null
 		var menor := 65.0
@@ -1318,6 +1362,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				atirar()
 			KEY_V:
 				usar_faca()
+			KEY_X:
+				combate.alternar_arma()
+			KEY_T:
+				combate.trocar_alvo()
 			KEY_C:
 				_alternar_furtivo()
 			KEY_Q:
@@ -1340,6 +1388,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				interagir()
 			JOY_BUTTON_X:
 				atirar()
+			JOY_BUTTON_RIGHT_SHOULDER:
+				combate.alternar_arma()
+			JOY_BUTTON_RIGHT_STICK:
+				combate.trocar_alvo()
 			JOY_BUTTON_B:
 				_alternar_furtivo()
 			JOY_BUTTON_Y:
@@ -1363,6 +1415,7 @@ func _tela_cheia() -> void:
 
 func _salvar() -> void:
 	if mundo != null and jogador != null and mapa != null:
+		mundo.registrar_bandidos()
 		if mundo.externo():
 			marcas["mundo_pos"] = [jogador.position.x, jogador.position.z]
 		for inf in infectados.get_children():
@@ -1486,6 +1539,10 @@ func _criar_ui() -> void:
 	faca = preload("res://scripts/ato1/Faca.gd").new()
 	faca.z = self
 	add_child(faca)
+	combate = preload("res://scripts/ato1/Combate.gd").new()
+	combate.name = "Combate"
+	combate.z = self
+	add_child(combate)
 	enigmas.status_sobrevivencia = Estilo.texto(col, "", 20, Estilo.SUAVE)
 	var extras := HBoxContainer.new()
 	extras.add_theme_constant_override("separation", 10)
@@ -1535,7 +1592,7 @@ func _criar_ui() -> void:
 	botao_guia = Estilo.botao(baixo, "", func(): _ir(_guia()))
 	botao_furtivo = Estilo.botao(baixo, "", _alternar_furtivo)
 	botao_faca = Estilo.botao(baixo, "Faca [V]", usar_faca)
-	botao_tiro = Estilo.botao(baixo, "Atirar [F]", atirar)
+	botao_tiro = Estilo.botao(baixo, "Atirar [F]", combate.botao)
 	Estilo.botao(baixo, "Comer [Q]", _comer)
 	Estilo.botao(baixo, "Pausa [Esc]", _pausar)
 	for b in baixo.get_children():
@@ -1630,7 +1687,13 @@ func _atualizar_ui() -> void:
 	botao_faca.visible = faca.tem_faca()
 	botao_faca.disabled = faca.ativo or faca.alvo() == null
 	botao_furtivo.text = "Furtivo [C]: " + ("sim" if jogador.furtivo else "não")
-	botao_tiro.disabled = municao <= 0 or _infectado_alcance() == null
+	if combate.pistola_equipada():
+		botao_tiro.text = "Mirando..." if combate.preparando() else "Atirar [F]"
+		botao_tiro.disabled = municao <= 0 or _infectado_alcance() == null or combate.preparando()
+	else:
+		botao_tiro.text = "Pistola [X]"
+		botao_tiro.disabled = not combate.tem_pistola() or faca.ativo
+	botao_tiro.tooltip_text = "X alterna entre pistola e faca. T ou botão direito escolhe o alvo."
 	var tamanho := ui.size
 	var centro := camera.unproject_position(jogador.global_position + Vector3(0, 0.8, 0))
 	atmosfera.set_shader_parameter("centro", centro / tamanho)
