@@ -838,7 +838,7 @@ func _render_enigma(id: String) -> void:
 		else:
 			faltam += 1
 	if faltam > 0:
-		_texto(esquerda, "Ainda há %d pista(s) para encontrar nesta área. Os marcadores azuis indicam objetos que você pode examinar." % faltam, 21, Estilo.SUAVE)
+		_texto(esquerda, "Ainda há %d pista(s) para encontrar nesta área. Um brilho discreto indica os objetos que você pode examinar." % faltam, 21, Estilo.SUAVE)
 	var nivel := int(z.marcas.get("dica_" + id, 0))
 	if nivel > 0:
 		_cartao(esquerda, "Dica %d" % nivel, str(DADOS[id]["dicas"][nivel - 1]))

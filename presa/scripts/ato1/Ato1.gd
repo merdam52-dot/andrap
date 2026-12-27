@@ -621,8 +621,24 @@ func _ponto(id: String, texto: String, pos: Vector3, cor: String) -> Node3D:
 	anel.scale.y = 0.1
 	anel.position.y = 0.04
 	n.add_child(anel)
+	var discreto := id.begins_with("pista:") or id.begins_with("cache:")
+	if discreto:
+		anel.visible = false
+		var destaque := MeshInstance3D.new()
+		destaque.name = "Destaque"
+		var plano := PlaneMesh.new()
+		plano.size = Vector2(1.15, 1.15)
+		destaque.mesh = plano
+		var brilho := ShaderMaterial.new()
+		brilho.shader = preload("res://assets/shaders/destaque_item.gdshader")
+		destaque.material_override = brilho
+		destaque.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		destaque.position.y = 0.035
+		n.add_child(destaque)
 	if texto != "":
-		Arte.etiqueta(n, texto, 2.5, cor)
+		var etiqueta = Arte.etiqueta(n, texto, 2.5, cor)
+		if discreto and etiqueta is Node3D:
+			etiqueta.visible = false
 	pontos.append(n)
 	return n
 
