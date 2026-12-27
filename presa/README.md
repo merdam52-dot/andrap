@@ -43,7 +43,7 @@ Os dois atos têm cinco enigmas obrigatórios:
 
 As pistas têm marcadores azuis e ficam guardadas no diário. Cada enigma oferece dicas opcionais, sem penalidade. Errar uma resposta não consome recursos.
 
-Os ataques dos infectados causam sangramento, que pode ser tratado com bandagens. Dois tecidos permitem fazer uma bandagem; um tecido também pode proteger do frio. Cada área tem um conjunto de suprimentos com uma escolha: levar tudo, dividir, deixar para outras pessoas ou correr o risco de fazer barulho. As pistas, os enigmas, a sobrevivência e essas escolhas ficam em `scripts/ato1/Enigmas.gd`.
+Os ataques dos infectados causam sangramento, que pode ser tratado com bandagens. Durante o sangramento, um aviso permanente aparece no alto da tela, as bordas pulsam em vermelho e o personagem deixa gotas de sangue. Pressione **B** ou clique no botão do aviso para fazer um curativo. Dois tecidos permitem fazer uma bandagem; um tecido também pode proteger do frio. Cada área tem um conjunto de suprimentos com uma escolha: levar tudo, dividir, deixar para outras pessoas ou correr o risco de fazer barulho. As pistas, os enigmas, a sobrevivência e essas escolhas ficam em `scripts/ato1/Enigmas.gd`.
 
 ## Abrir e jogar no Godot
 

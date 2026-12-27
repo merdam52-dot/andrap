@@ -1237,6 +1237,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				enigmas.abrir_mochila()
 			KEY_R:
 				enigmas.preparar_pedra()
+			KEY_B:
+				if enigmas.aviso_sangramento.sangrando():
+					if enigmas.valor("bandagens") > 0 or enigmas.valor("tecido") >= 2:
+						enigmas.aviso_sangramento.tratar()
+					else:
+						enigmas.abrir_mochila()
 	elif event is InputEventJoypadButton and event.pressed:
 		match event.button_index:
 			JOY_BUTTON_A:
@@ -1423,6 +1429,11 @@ func _criar_ui() -> void:
 		b.custom_minimum_size = Vector2(190, 64)
 		b.add_theme_font_size_override("font_size", 22)
 
+	enigmas.aviso_sangramento = preload("res://scripts/ato1/Sangramento.gd").new()
+	enigmas.aviso_sangramento.z = self
+	enigmas.aviso_sangramento.e = enigmas
+	hud.add_child(enigmas.aviso_sangramento)
+
 	modal = Control.new()
 	modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	modal.visible = false
@@ -1451,6 +1462,10 @@ func _atualizar_ui() -> void:
 	status.text = "Munição %d    Comida %d" % [municao, comida]
 	barra_vida.value = vida
 	barra_fome.value = fome
+	var rotulo_vida := barra_vida.get_parent().get_child(0) as Label
+	var sangrando := bool(marcas.get("sv_sangrando", false))
+	rotulo_vida.text = "Vida %d" % ceili(vida)
+	rotulo_vida.add_theme_color_override("font_color", Color("ff796b") if sangrando else Estilo.SUAVE)
 	if etapa == "cidade":
 		objetivos.text = "Reúna munição: %d/%d\n%s" % [
 			municao, municao_necessaria,

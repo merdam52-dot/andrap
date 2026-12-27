@@ -99,6 +99,7 @@ var tela := ""
 var mensagem := ""
 var mirando := false
 var status_sobrevivencia: Label
+var aviso_sangramento: Control
 var _bloqueios: Array[Rect2] = []
 var _salvamento := 0.0
 var _aviso_frio := false
