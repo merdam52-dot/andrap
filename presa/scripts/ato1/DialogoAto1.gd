@@ -150,6 +150,8 @@ func _criar_historico() -> void:
 
 func alternar_historico() -> void:
 	painel_historico.visible = not painel_historico.visible
+	if zona and zona.audio:
+		zona.audio.tocar("ui-abrir" if painel_historico.visible else "ui-fechar", -12.0)
 	if painel_historico.visible:
 		texto_historico.text = "\n\n".join(historico)
 		_rolar_historico()
@@ -299,6 +301,8 @@ func avancar() -> void:
 		return
 	if fila.is_empty() and not opcoes.is_empty():
 		return
+	if zona.audio:
+		zona.audio.tocar("ui-confirmar", -14.0)
 	_proxima()
 
 

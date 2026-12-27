@@ -5,6 +5,10 @@ extends Camera3D
 @export var deslocamento := Vector3(14, 17, 14)
 @export var zoom := 19.0
 
+const Sombrios = preload("res://assets/visual/sombrios/integracao/AssetsSombrios.gd")
+var fundo_sombrio := ""
+var seguir_fundo_sombrio := false
+
 var tremor := 0.0
 var fixa := false
 var largura_fixa := 15.0
@@ -28,6 +32,10 @@ func _process(dt: float) -> void:
 
 
 func _atualizar() -> void:
+	if fundo_sombrio != "":
+		var posicao := alvo.global_position if alvo != null else Vector3.ZERO
+		Sombrios.posicionar_camera(self, fundo_sombrio, posicao, seguir_fundo_sombrio)
+		return
 	if fixa:
 		var tela_fixa := get_viewport().get_visible_rect().size
 		var aspecto := tela_fixa.x / maxf(1.0, tela_fixa.y)

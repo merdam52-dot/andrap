@@ -20,6 +20,16 @@ var _passo := 0.0
 var movendo := false
 var animador: AnimationPlayer
 var _animacao := ""
+var velocidade_real := 0.0
+var _velocidades_animacao := {"Walk": 1.35, "Run": 3.84}
+
+# Velocidade, em metros por segundo, com que o pé apoiado recua em cada animação.
+const VELOCIDADES := {
+	"protagonista": {"Walk": 1.349, "Run": 3.839},
+	"helena": {"Walk": 1.214, "Run": 3.455},
+	"infectado": {"Walk": 0.778, "Run": 2.143},
+	"infectada": {"Walk": 0.700, "Run": 1.929},
+}
 var _materiais_personagem: Array[ShaderMaterial] = []
 static var _variantes := 0
 
@@ -55,7 +65,11 @@ func _montar_blender() -> void:
 		"infectado":
 			_variantes += 1
 			arquivo = "infectada" if _variantes % 3 == 0 else "infectado"
-	var cena: PackedScene = load("res://assets/visual/%s.glb" % arquivo)
+	var caminho_modelo := "res://assets/visual/%s.glb" % arquivo
+	if aparencia == "infectado":
+		caminho_modelo = "res://assets/visual/sombrios/personagens/%s.glb" % arquivo
+	var cena: PackedScene = load(caminho_modelo)
+	_velocidades_animacao = VELOCIDADES[arquivo]
 	var corpo := cena.instantiate() as Node3D
 	corpo.name = "CorpoBlender"
 	modelo.add_child(corpo)
@@ -100,6 +114,11 @@ func _montar_blender() -> void:
 			mat.set_shader_parameter("infectado", 1.0 if aparencia == "infectado" else 0.0)
 			mat.set_shader_parameter("jaleco", 1.0 if nome.begins_with("Dra. Marina") else 0.0)
 			mat.next_pass = contorno
+			if aparencia == "infectado" and original and original.albedo_texture:
+				mat.shader = preload("res://assets/visual/sombrios/integracao/personagem_texturizado.gdshader")
+				mat.set_shader_parameter("textura", original.albedo_texture)
+				mat.set_shader_parameter("cor_casaco", casaco)
+				mat.set_shader_parameter("variar_casaco", 0.35)
 			malha.set_surface_override_material(i, mat)
 			_materiais_personagem.append(mat)
 
@@ -116,6 +135,8 @@ func _montar_blender() -> void:
 		animador = animadores[0] as AnimationPlayer
 		for a in animador.get_animation_list():
 			animador.get_animation(a).loop_mode = Animation.LOOP_LINEAR
+		if aparencia == "infectado" and animador.has_animation("Attack"):
+			animador.get_animation("Attack").loop_mode = Animation.LOOP_NONE
 		_animacao = "Idle"
 		animador.play("Idle")
 		animador.seek(float(abs(get_instance_id()) % 17) / 17.0 * 2.0, true)
@@ -177,27 +198,47 @@ func seguir(dt: float, velocidade: float) -> float:
 		if passo >= d - 0.0001:
 			caminho.remove_at(0)
 	movendo = percorrido > 0.0001
+	velocidade_real = percorrido / dt if dt > 0.0 else 0.0
 	return percorrido
 
 
 func virar(dir: Vector3, dt: float) -> void:
 	if dir.length() > 0.001:
-		modelo.rotation.y = lerp_angle(modelo.rotation.y, atan2(dir.x, dir.z), minf(1.0, dt * 12.0))
+		modelo.rotation.y = lerp_angle(modelo.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-18.0 * dt))
 
 
 func _process(dt: float) -> void:
 	if Engine.is_editor_hint() or modelo == null or animador == null:
 		return
-	var desejada := "Walk" if movendo else "Idle"
-	if desejada != _animacao:
-		_animacao = desejada
-		animador.play(desejada, 0.18)
-	var velocidade := 1.0
+	if aparencia == "infectado" and _animacao == "Attack":
+		if animador.is_playing() and animador.current_animation == "Attack":
+			return
+		_animacao = ""
+	var desejada := "Idle"
+	var v := velocidade_real
 	if movendo:
-		if aparencia == "infectado":
-			velocidade = 1.65 if get("alerta") != null and float(get("alerta")) > 0.35 else 0.9
-		elif get("furtivo") != null and bool(get("furtivo")):
-			velocidade = 0.8
-		else:
-			velocidade = 1.65
-	animador.speed_scale = velocidade
+		if v <= 0.001:
+			v = 0.85 if aparencia == "infectado" else 3.6
+		var limite := 1.45 if aparencia == "infectado" else 2.65
+		if _animacao == "Run":
+			limite -= 0.15
+		desejada = "Run" if v >= limite and animador.has_animation("Run") else "Walk"
+	if desejada != _animacao:
+		var anterior := _animacao
+		var fase_ciclo := 0.0
+		if anterior in ["Walk", "Run"]:
+			var duracao := animador.get_animation(anterior).length
+			fase_ciclo = fmod(animador.current_animation_position, duracao) / maxf(duracao, 0.001)
+		_animacao = desejada
+		animador.play(desejada, 0.12)
+		if anterior in ["Walk", "Run"] and desejada in ["Walk", "Run"]:
+			animador.seek(fase_ciclo * animador.get_animation(desejada).length, false)
+	if movendo:
+		var escala := 1.0
+		var corpo := modelo.get_node_or_null("CorpoBlender") as Node3D
+		if corpo:
+			escala = corpo.scale.z
+		var referencia := float(_velocidades_animacao.get(desejada, 1.0)) * escala
+		animador.speed_scale = v / maxf(referencia, 0.01)
+	else:
+		animador.speed_scale = 1.0

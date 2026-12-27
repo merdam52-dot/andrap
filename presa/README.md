@@ -110,7 +110,9 @@ Abra `http://localhost:8080`. Para Android, adicione uma predefinição Android 
 
 ## Créditos
 
-Modelos e sons criados para este projeto. Os personagens em `assets/visual/` usam uma malha base do MakeHuman sob licença CC0; consulte `assets/visual/LICENSE-MakeHuman-CC0.md`. Fontes Bebas Neue e DM Sans distribuídas sob a SIL Open Font License; as licenças estão em `assets/fonts/`.
+Os ambientes, a música e os efeitos sonoros estão sob a licença CC0 1.0. A origem de cada arquivo e os créditos estão em [LICENCAS.md](assets/audio/presa/LICENCAS.md), com os documentos originais em `assets/audio/presa/licencas/`.
+
+Os modelos foram criados para este projeto. Os personagens em `assets/visual/` usam uma malha base do MakeHuman sob licença CC0; consulte `assets/visual/LICENSE-MakeHuman-CC0.md`. Fontes Bebas Neue e DM Sans distribuídas sob a SIL Open Font License; as licenças estão em `assets/fonts/`.
 
 ## Abrir no Windows com dois cliques
 

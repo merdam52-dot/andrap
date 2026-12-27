@@ -25,6 +25,7 @@ func atualizar(dt: float, direcao_teclado: Vector3) -> void:
 	else:
 		andou = seguir(dt, v)
 
+	velocidade_real = andou / dt if dt > 0.0 else 0.0
 	if andou > 0.0001:
 		var alvo_ruido := 0.12 if furtivo else 0.85
 		ruido = move_toward(ruido, alvo_ruido, dt * 0.65)

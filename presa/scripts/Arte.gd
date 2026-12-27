@@ -74,6 +74,27 @@ static func ilustracao(pai: Node3D, nome: String, pos: Vector3, largura: float, 
 	return n
 
 
+static func ilustracao_posto(pai: Node3D, nome: String, pos: Vector3 = Vector3.ZERO, escala: float = 1.0, brilho: float = 0.85) -> MeshInstance3D:
+	var dados: Dictionary = preload("res://assets/visual/sombrios/integracao/AssetsSombrios.gd").ler_json("posto.json")[nome]
+	var n := ilustracao(pai, "sombrios/posto/" + nome, pos, float(dados["width"]) * escala, false, brilho)
+	var q := n.mesh as QuadMesh
+	q.center_offset.y -= float(dados["offset"]) * escala
+	var m := (n.material_override as ShaderMaterial).duplicate() as ShaderMaterial
+	var avanco := 0.35
+	match nome:
+		"posto":
+			avanco = 2.4
+		"oficina", "tenda":
+			avanco = 1.8
+		"cobertura":
+			avanco = 0.8
+		"cerca-x", "cerca-z":
+			avanco = 0.65
+	m.set_shader_parameter("avanco_profundidade", avanco * escala)
+	n.material_override = m
+	return n
+
+
 static func ocultar_pecas(pai: Node3D) -> void:
 	for c in pai.get_children():
 		if c is MeshInstance3D:

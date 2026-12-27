@@ -164,12 +164,6 @@ func _process(dt: float) -> void:
 	jogador.atualizar(dt, direcao)
 	lia.atualizar(dt)
 
-	if jogador.movendo:
-		_ultimo_passo -= dt
-		if _ultimo_passo <= 0:
-			_ultimo_passo = 0.48 if jogador.furtivo else 0.34
-			audio.tocar("passo", -22.0 if jogador.furtivo else -13.0)
-
 	GameState.fome = maxf(0.0, GameState.fome - dt * 0.32)
 	if GameState.fome <= 0.0:
 		GameState.vida -= dt * 3.0
@@ -180,7 +174,7 @@ func _process(dt: float) -> void:
 	for s in suprimentos.get_children():
 		if not s.coletado and jogador.position.distance_to(s.position) < 0.85:
 			s.coletar()
-			audio.tocar("coleta", -8.0)
+			audio.coletar(s.tipo, -6.0)
 			avisar("+%d %s" % [s.quantidade, GameState.nome_item(s.tipo)])
 
 	if _pendente != null:
@@ -396,6 +390,7 @@ func receber_ataque() -> void:
 	_dano = 1.0
 	camera.tremor = 0.8
 	audio.tocar("dano", -4.0)
+	audio.tocar("infectado-ataque", -8.0)
 	if OS.has_feature("mobile"):
 		Input.vibrate_handheld(120)
 	avisar("Um infectado atacou você! Afaste-se ou atire.")
@@ -416,7 +411,10 @@ func infectado_ao_alcance() -> Node3D:
 
 
 func atirar() -> void:
-	if fase != Fase.EXPLORAR or GameState.municao <= 0:
+	if fase != Fase.EXPLORAR:
+		return
+	if GameState.municao <= 0:
+		audio.tocar("arma-sem-municao", -6.0)
 		return
 	var z := infectado_ao_alcance()
 	if z == null:
@@ -425,6 +423,8 @@ func atirar() -> void:
 	var dir: Vector3 = z.position - jogador.position
 	jogador.virar(dir.normalized(), 1.0)
 	z.eliminar()
+	audio.depois("infectado-atingido", 0.08, -8.0)
+	audio.depois("infectado-morte", 0.3, -10.0)
 	jogador.ruido = 1.0
 	camera.tremor = 0.45
 	audio.tocar("tiro", -3.0)

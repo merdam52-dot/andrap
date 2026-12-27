@@ -207,6 +207,7 @@ func _criar_ponte() -> void:
 		Arte.caixa(clinica, Vector3(-5.8 + i * 0.12, 0.3, 1.85), Vector3(0.5, 0.6, 0.04), "3b3b32")
 	preload("res://scripts/Ruinas.gd").exterior(mapa)
 	_criar_grade()
+	_aplicar_fundo_sombrio("ato2-ponte-clinica")
 
 
 func _criar_clinica() -> void:
@@ -263,6 +264,7 @@ func _criar_clinica() -> void:
 	camera.zoom = 28.0
 	preload("res://scripts/Ruinas.gd").interior(mapa, true)
 	_criar_grade()
+	_aplicar_fundo_sombrio("ato2-clinica-interior")
 
 
 func _tem_suprimentos() -> bool:
@@ -316,6 +318,7 @@ func _interagir_ponto(p: Node3D) -> void:
 			elif _tem_suprimentos():
 				_entrar_clinica()
 			else:
+				audio.tocar("ui-erro", -10.0)
 				avisar("Dra. Marina: Preciso do fusível do galpão e dos antibióticos da ambulância.")
 		"sino":
 			avisar("O sino está amarrado para não tocar. Há uma inscrição: \"Não soltar depois do pôr do sol.\"")

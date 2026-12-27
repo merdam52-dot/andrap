@@ -63,6 +63,10 @@ func atualizar(dt: float) -> void:
 			movendo = false
 		if dist < 0.95 and _recarga_ataque <= 0.0:
 			_recarga_ataque = 1.2
+			if animador and animador.has_animation("Attack"):
+				_animacao = "Attack"
+				animador.speed_scale = 1.0
+				animador.play("Attack", 0.1)
 			zona.receber_ataque()
 	else:
 		_espera -= dt

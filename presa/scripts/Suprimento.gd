@@ -35,6 +35,10 @@ func _ready() -> void:
 	l.shadow_enabled = false
 	_rotulo = Arte.etiqueta(self, {"comida": "Comida", "remedios": "Remédio", "municao": "Munição"}.get(tipo, tipo), 0.95, cor)
 	_rotulo.font_size = 32
+	preload("res://assets/visual/sombrios/integracao/AssetsSombrios.gd").substituir_item(_item, tipo)
+	for filho in get_children():
+		if filho is MeshInstance3D:
+			filho.visible = false
 
 
 func _process(dt: float) -> void:

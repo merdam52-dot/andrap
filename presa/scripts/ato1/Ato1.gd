@@ -2,6 +2,8 @@ extends Node3D
 ## Ato 1: da estrada até a manhã seguinte no posto.
 ## O roteiro pode ser editado em historia/Ato1.json.
 
+const Sombrios = preload("res://assets/visual/sombrios/integracao/AssetsSombrios.gd")
+
 enum Fase { EXPLORAR, DIALOGO, PAUSA, FIM }
 
 @export var municao_necessaria := 12
@@ -195,8 +197,7 @@ func _criar_cidade(voltando: bool = false) -> void:
 
 	_ponto("saida_cidade", "Caminho para o posto", _posicao_livre(_ponto_cidade(0.52, 0.32)), "78b5ad")
 	var mochila := _ponto("memoria_cidade", "Mochila abandonada", _posicao_livre(_ponto_cidade(0.57, 0.82)), "d6b365")
-	Arte.esfera(mochila, Vector3(0, 0.23, 0), Vector3(0.55, 0.45, 0.7), "8b7050")
-	Arte.esfera(mochila, Vector3(0.18, 0.2, 0.18), Vector3(0.3, 0.3, 0.4), "5b4937")
+	Sombrios.substituir_item(mochila, "mochila")
 	for c in mochila.get_children():
 		if c is Label3D:
 			c.position.y = 0.9
@@ -210,9 +211,43 @@ func _criar_cidade(voltando: bool = false) -> void:
 	_criar_grade()
 
 
+func _aplicar_fundo_sombrio(id: String) -> void:
+	var preservar: Array = []
+	preservar.append_array(itens)
+	preservar.append_array(pontos)
+	for n in [_cama, _lampiao, _barricada]:
+		if n != null and is_instance_valid(n):
+			preservar.append(n)
+	var m = get("marina")
+	if m != null and is_instance_valid(m):
+		preservar.append(m)
+	Sombrios.ocultar_cenario(mapa, preservar)
+	Sombrios.criar_fundo(mapa, id)
+	camera.fundo_sombrio = id
+	camera.seguir_fundo_sombrio = id == "ato2-ponte-clinica"
+	if not camera.seguir_fundo_sombrio:
+		# A visão completa afasta a câmera; mantém os nomes legíveis.
+		for n in itens + pontos:
+			for c in n.get_children():
+				if c is Label3D:
+					c.pixel_size *= 1.8
+					c.position.y += 0.35
+			var sprite := n.get_node_or_null("ItemIlustrado") as Node3D
+			if sprite:
+				sprite.scale *= 1.2
+		for personagem in [jogador, helena, get("marina")]:
+			if personagem != null and is_instance_valid(personagem) and personagem.rotulo:
+				personagem.rotulo.pixel_size = 0.009 * 1.8
+	_atualizar_abrigo()
+
+
 func _limpar_mapa() -> void:
+	if jogador and jogador.rotulo:
+		jogador.rotulo.pixel_size = 0.009
 	if camera:
 		camera.fixa = false
+		camera.fundo_sombrio = ""
+		camera.seguir_fundo_sombrio = false
 	for z in infectados.get_children():
 		infectados.remove_child(z)
 		z.queue_free()
@@ -265,7 +300,7 @@ func _criar_estrada() -> void:
 	_item("remedio1", "remedio", 1, Vector3(9.0, 0, 1.0))
 
 	var entrada := _ponto("entrada", "Porta dos fundos do posto", Vector3(-1.7, 0, -8.3), "78b5ad")
-	Arte.caixa(entrada, Vector3(-0.65, 1.1, 0), Vector3(0.15, 2.2, 1.3), "4b4034")
+	Arte.ilustracao_posto(entrada, "porta")
 
 	var volta := _ponto("cidade", "Rua da cidade abandonada", _posicao_livre(Vector3(10.5, 0, 2.8)), "a9b8cf")
 	for c in volta.get_children():
@@ -421,8 +456,13 @@ func _criar_interior() -> void:
 	_item("corrente", "corrente", 1, Vector3(-1.8, 0, 3.5))
 	_item("sopa", "sopa", 1, Vector3(-9.5, 0, 5.5))
 	_item("caderno", "caderno", 1, Vector3(9.8, 0, -3.0))
+	Sombrios.substituir_item(_cama, "abrigo-cama")
+	Sombrios.substituir_item(_lampiao, "abrigo-lampiao")
+	var barricada_ilustrada := Sombrios.substituir_item(_barricada, "abrigo-barricada")
+	barricada_ilustrada.position.y = 0.55
 	_atualizar_abrigo()
 	_criar_grade()
+	_aplicar_fundo_sombrio("ato1-posto-interior")
 
 
 func _decorar_interior() -> void:
@@ -483,6 +523,10 @@ func _atualizar_abrigo() -> void:
 		_sol.light_color = Color("b4b5ad")
 		_sol.light_energy = 0.72
 		_ambiente.ambient_light_color = Color("858b91")
+	var fundo := mapa.get_node_or_null("FundoIlustrado") as MeshInstance3D
+	if fundo:
+		var mat := fundo.material_override as ShaderMaterial
+		mat.set_shader_parameter("brilho", 1.25 if etapa in ["manha", "fim"] else 1.0)
 
 
 func _posicao_livre(pos: Vector3) -> Vector3:
@@ -543,6 +587,7 @@ func _item(id: String, tipo: String, qtd: int, pos: Vector3) -> void:
 		texto += " +%d" % qtd
 	var l := Arte.etiqueta(n, texto, 1.0, cor)
 	l.font_size = 32
+	Sombrios.substituir_item(n, tipo)
 	itens.append(n)
 
 
@@ -677,12 +722,6 @@ func _process(dt: float) -> void:
 	if direcao.length() > 0:
 		pendente = null
 	jogador.atualizar(dt, direcao)
-	if jogador.movendo:
-		_passo -= dt
-		if _passo <= 0:
-			_passo = 0.48 if jogador.furtivo else 0.34
-			audio.tocar("passo", -22.0 if jogador.furtivo else -13.0)
-
 	fome = maxf(0, fome - dt * 0.12)
 	if fome <= 0:
 		vida -= dt * 2
@@ -762,7 +801,7 @@ func _coletar(item: Node3D) -> void:
 	if pendente == item:
 		pendente = null
 	item.queue_free()
-	audio.tocar("coleta", -8)
+	audio.coletar(tipo, -6.0)
 	var msg := "+%d %s" % [qtd, NOMES.get(tipo, tipo)]
 	if tipo == "cobertor" and not marcas.has("cobertor_entregue"):
 		marcas["cobertor_entregue"] = true
@@ -820,9 +859,11 @@ func _interagir_ponto(p: Node3D) -> void:
 			_explorar()
 			avisar("A cidade está em silêncio. Procure suprimentos sem chamar a atenção.")
 		"memoria_cidade":
+			audio.coletar("memoria_cidade", -8.0)
 			avisar("Na mochila há um bilhete: \"Fui procurar minha irmã. Se você encontrar isto, leve o que precisar.\"")
 		"entrada":
 			if municao < municao_necessaria:
+				audio.tocar("ui-erro", -10.0)
 				avisar("Preciso de pelo menos %d munições para chegar ao posto. Tenho %d." % [municao_necessaria, municao])
 			else:
 				mostrar("02")
@@ -1028,7 +1069,10 @@ func _infectado_alcance() -> Node3D:
 
 
 func atirar() -> void:
-	if fase != Fase.EXPLORAR or municao <= 0:
+	if fase != Fase.EXPLORAR:
+		return
+	if municao <= 0:
+		audio.tocar("arma-sem-municao", -6.0)
 		return
 	var z := _infectado_alcance()
 	if z == null:
@@ -1036,6 +1080,8 @@ func atirar() -> void:
 	municao -= 1
 	jogador.virar((z.position - jogador.position).normalized(), 1)
 	z.eliminar()
+	audio.depois("infectado-atingido", 0.08, -8.0)
+	audio.depois("infectado-morte", 0.3, -10.0)
 	jogador.ruido = 1.0
 	camera.tremor = 0.45
 	audio.tocar("tiro", -3)
@@ -1053,6 +1099,7 @@ func receber_ataque() -> void:
 	dano = 1
 	camera.tremor = 0.8
 	audio.tocar("dano", -4)
+	audio.tocar("infectado-ataque", -8.0)
 	avisar("Um infectado atacou você! Afaste-se ou pressione F para atirar.")
 	if vida <= 0:
 		_morrer("Os infectados pegaram você.")
@@ -1067,7 +1114,7 @@ func _comer() -> void:
 	if comida > 0 and fome < 100:
 		comida -= 1
 		fome = minf(100, fome + 40)
-		audio.tocar("coleta", -10)
+		audio.coletar("comida", -10.0)
 		avisar("Você comeu alguma coisa.")
 		_salvar()
 
@@ -1426,6 +1473,7 @@ func _morrer(motivo: String) -> void:
 			vida = maxf(vida, 60.0)
 			fome = maxf(fome, 50.0)
 			modal.visible = false
+			audio.iniciar_ambiente()
 			_restaurar()
 	, true)
 	Estilo.botao(col, "Menu inicial", _menu)

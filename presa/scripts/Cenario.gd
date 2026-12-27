@@ -24,6 +24,7 @@ func _ready() -> void:
 	_natureza()
 	_detalhes()
 	_cidade_ao_redor()
+	_ilustrar_posto()
 
 
 func _cidade_ao_redor() -> void:
@@ -82,6 +83,7 @@ func _chao() -> void:
 func _grupo(nome: String, pos: Vector3, giro: float = 0.0) -> Node3D:
 	var n := Node3D.new()
 	n.name = nome
+	n.set_meta("tipo_cenario", nome)
 	n.position = pos
 	n.rotation.y = giro
 	add_child(n)
@@ -339,6 +341,63 @@ func _detalhes() -> void:
 	for i in range(12):
 		var pos := Vector3(_rng.randf_range(-9, -2), 0.06, _rng.randf_range(-6.8, -6.3))
 		Arte.caixa(d, pos, Vector3(_rng.randf_range(0.2, 0.6), 0.12, 0.25), "77705e", Vector3(0, _rng.randf_range(0, 180), 0))
+
+
+func _ilustrar_posto() -> void:
+	for n in get_children():
+		var nome := str(n.get_meta("tipo_cenario", n.name))
+		var imagem := ""
+		var escala := 1.0
+		if nome.begins_with("PostoAbandonado"):
+			imagem = "posto"
+		elif nome.begins_with("Cobertura"):
+			imagem = "cobertura"
+		elif nome.begins_with("Bomba"):
+			imagem = "bomba"
+		elif nome.begins_with("Abrigo"):
+			imagem = "tenda"
+		elif nome.begins_with("Oficina"):
+			imagem = "oficina"
+		elif nome.begins_with("BarrilEmChamas"):
+			imagem = "barril"
+		elif nome.begins_with("Caixote"):
+			imagem = "caixote"
+			var caixa := n.get_child(0) as MeshInstance3D
+			escala = (caixa.mesh as BoxMesh).size.x
+		if imagem != "":
+			Arte.ocultar_pecas(n)
+			for c in n.get_children():
+				if c is Label3D:
+					c.visible = false
+			Arte.ilustracao_posto(n, imagem, Vector3.ZERO, escala, 0.9 if imagem == "barril" else 0.85)
+
+	var cercas := get_node("Cercas") as Node3D
+	Arte.ocultar_pecas(cercas)
+	for i in range(12):
+		var v := -11.0 + i * 2.0
+		for lado in [-12.0, 12.0]:
+			if (i + int(lado)) % 4 != 0:
+				Arte.ilustracao_posto(cercas, "cerca-x", Vector3(v + 1.0, 0, lado), 1.0, 0.72)
+			Arte.ilustracao_posto(cercas, "cerca-z", Vector3(lado, 0, v + 1.0), 1.0, 0.72)
+
+	var detalhes := get_node("Detalhes") as Node3D
+	Arte.ocultar_pecas(detalhes)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 81
+	for i in range(110):
+		var pos := Vector3(rng.randf_range(-12, 12), 0, rng.randf_range(-12, 12))
+		if absf(pos.z + 1.0) < 2.5:
+			continue
+		var tipo := "entulho" if i % 5 == 0 else "mato"
+		Arte.ilustracao_posto(detalhes, tipo, pos, rng.randf_range(0.45, 1.0), 0.7)
+	for pos in [Vector3(-1.2, 0, -8.8), Vector3(-0.7, 0, -8.2), Vector3(5.5, 0, -8.0), Vector3(-5.5, 0, 2.0)]:
+		Arte.ilustracao_posto(detalhes, "pneu", pos)
+	for i in range(6):
+		var pos := Vector3(rng.randf_range(-9, -2), 0, rng.randf_range(-6.8, -6.3))
+		Arte.ilustracao_posto(detalhes, "entulho", pos, 0.65, 0.75)
+	for pos in [Vector3(6.3, 0, 8.6), Vector3(-8.0, 0, 9.8), Vector3(2.8, 0, -8.5)]:
+		var pilha := preload("res://assets/visual/sombrios/integracao/AssetsSombrios.gd").criar_sprite(detalhes, "tabua")
+		pilha.position = pos
 
 
 func _process(dt: float) -> void:

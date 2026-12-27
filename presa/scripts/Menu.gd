@@ -2,6 +2,10 @@ extends Node3D
 ## Menu inicial. O posto aparece ao fundo, atrás do título.
 
 func _ready() -> void:
+	var audio := preload("res://scripts/Audio.gd").new()
+	audio.name = "Audio"
+	add_child(audio)
+	audio.iniciar_ambiente()
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.keep_aspect = Camera3D.KEEP_HEIGHT
