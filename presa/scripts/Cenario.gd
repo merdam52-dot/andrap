@@ -23,6 +23,22 @@ func _ready() -> void:
 	_cercas()
 	_natureza()
 	_detalhes()
+	_cidade_ao_redor()
+
+
+func _cidade_ao_redor() -> void:
+	var grupo := _grupo("CidadeIlustrada", Vector3.ZERO)
+	var lugares := [
+		[Vector3(-10, 0, -14.5), "predio-esquerda", 11.0],
+		[Vector3(-1, 0, -15.0), "predio-centro", 12.0],
+		[Vector3(8.5, 0, -14.5), "predio-direita", 11.0],
+		[Vector3(-15.0, 0, -6.0), "predio-esquerda", 11.0],
+		[Vector3(-15.0, 0, 2.5), "predio-centro", 11.0],
+		[Vector3(14.5, 0, -9.0), "predio-direita", 10.0],
+		[Vector3(15.0, 0, -1.0), "predio-esquerda", 10.0],
+	]
+	for d in lugares:
+		Arte.ilustracao(grupo, d[1], d[0], d[2], false, 0.43)
 
 
 func _ambiente() -> void:
@@ -30,22 +46,22 @@ func _ambiente() -> void:
 	we.name = "Ambiente"
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("171d19")
+	env.background_color = Color("080c12")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("a3ad9b")
-	env.ambient_light_energy = 0.65
+	env.ambient_light_color = Color("71839f")
+	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.fog_enabled = true
-	env.fog_light_color = Color("252c25")
-	env.fog_density = 0.008
+	env.fog_light_color = Color("101722")
+	env.fog_density = 0.004
 	we.environment = env
 	add_child(we)
 
 	var sol := DirectionalLight3D.new()
 	sol.name = "LuzDoEntardecer"
 	sol.rotation_degrees = Vector3(-52, -35, 0)
-	sol.light_color = Color("ffe0b0")
-	sol.light_energy = 1.25
+	sol.light_color = Color("8fa8cc")
+	sol.light_energy = 0.72
 	sol.shadow_enabled = true
 	sol.directional_shadow_max_distance = 65.0
 	add_child(sol)
@@ -197,6 +213,9 @@ func _carro(pos: Vector3, giro: float, cor: String, destruido: bool) -> void:
 	if destruido:
 		Arte.caixa(c, Vector3(1.05, 1.05, 0), Vector3(1.0, 0.08, 1.4), cor, Vector3(0, 0, 32))
 	Arte.caixa(c, Vector3(-0.5, 0.57, 0.785), Vector3(0.8, 0.22, 0.02), "69432e")
+	Arte.ocultar_pecas(c)
+	var ilustrado := Arte.ilustracao(c, "carro", Vector3(0.25, 0, 0.25), 3.65, giro > 1.0, 0.65)
+	ilustrado.set_meta("carro", true)
 	var tam := Vector2(3.2, 1.6)
 	if absf(sin(giro)) > 0.5:
 		tam = Vector2(1.6, 3.2)
@@ -242,6 +261,8 @@ func _cercas() -> void:
 		Arte.caixa(b, Vector3(0, 0.4, 0), Vector3(2.0, 0.8, 0.55), "777567")
 		Arte.caixa(b, Vector3(0, 0.12, 0), Vector3(2.1, 0.24, 0.8), "5d5c50")
 		Arte.caixa(b, Vector3(-0.5, 0.55, 0.285), Vector3(0.4, 0.3, 0.02), "a18a50")
+		Arte.ocultar_pecas(b)
+		Arte.ilustracao(b, "barreira", Vector3(0.15, 0, 0.15), 2.15, false, 0.62)
 		_bloquear(pos, Vector2(2.0, 0.65))
 
 
@@ -277,6 +298,10 @@ func _arvore(pos: Vector3, s: float, seca: bool, bloquear: bool) -> void:
 		Arte.peca(a, "cone", Vector3(0, 2.0, 0), Vector3(1.25, 2.2, 1.25), cor)
 		Arte.peca(a, "cone", Vector3(0.08, 2.9, 0), Vector3(0.98, 1.9, 0.98), cor)
 		Arte.peca(a, "cone", Vector3(0, 3.7, 0.03), Vector3(0.65, 1.5, 0.65), "4b5c3e")
+	Arte.ocultar_pecas(a)
+	var indice := int(absf(pos.x * 3.0 + pos.z * 2.0))
+	if bloquear or (pos.x + pos.z < 4.0 and indice % 3 == 0):
+		Arte.ilustracao(a, "arvore-seca" if seca or indice % 2 == 0 else "arvore", Vector3.ZERO, 2.1 if bloquear else 2.5, indice % 2 == 0, 0.65)
 	if bloquear:
 		_bloquear(pos, Vector2(0.55, 0.55))
 
@@ -288,8 +313,10 @@ func _detalhes() -> void:
 		var p := Vector3(x, 0, 1.9)
 		if x == 0.0:
 			p = Vector3(-1.8, 0, -3.0)
-		Arte.cilindro(d, p + Vector3(0, 2.3, 0), 0.1, 4.6, "4b4032")
-		Arte.caixa(d, p + Vector3(0, 4.1, 0), Vector3(0.12, 0.12, 1.5), "4b4032")
+		# O pé do poste ilustrado fica a 20% da largura da imagem.
+		var largura := 1.25
+		var direita := Vector3(0.7071, 0, -0.7071)
+		Arte.ilustracao(d, "poste", p + direita * largura * 0.3, largura, false, 0.65)
 		_bloquear(p, Vector2(0.3, 0.3))
 
 	for i in range(150):

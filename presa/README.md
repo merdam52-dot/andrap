@@ -4,9 +4,9 @@ RPG zumbi isométrico para PC, em português e em formato paisagem 16:9 (1920 ×
 
 ## Ato 1: Uma noite no posto
 
-1. Reúna pelo menos 12 munições pela estrada e vá até a porta dos fundos do posto.
+1. Explore a rua abandonada da cidade e siga pelo norte até o posto. Reúna pelo menos 12 munições e vá até a porta dos fundos. É possível voltar à cidade pelo lado leste do pátio.
 2. Converse com Helena e procure materiais na loja, no depósito e na oficina para montar uma cama, acender um lampião e reforçar a porta.
-3. Leve os materiais até Helena para passar a noite. As escolhas determinam como os dois enfrentam o perigo e se descansam juntos para se aquecer.
+3. Leve os materiais até Helena para passar a noite. As escolhas determinam como os dois enfrentam o perigo e se descansam juntos para se aquecer. Ao dividir os cobertores, uma sequência de nove ilustrações acompanha a aproximação dos dois. Você pode interromper essa aproximação e apenas descansar.
 4. Pela manhã, depois de confirmar que estão em segurança, escolha como seguir com Helena até a clínica do outro lado da ponte. Helena tem 36 anos e o protagonista tem 38.
 
 O progresso é salvo automaticamente. Use **Continuar o Ato 1** no menu para retomar.
@@ -110,7 +110,7 @@ Abra `http://localhost:8080`. Para Android, adicione uma predefinição Android 
 
 ## Créditos
 
-Modelos e sons criados para este projeto. Fontes Bebas Neue e DM Sans distribuídas sob a SIL Open Font License; as licenças estão em `assets/fonts/`.
+Modelos e sons criados para este projeto. Os personagens em `assets/visual/` usam uma malha base do MakeHuman sob licença CC0; consulte `assets/visual/LICENSE-MakeHuman-CC0.md`. Fontes Bebas Neue e DM Sans distribuídas sob a SIL Open Font License; as licenças estão em `assets/fonts/`.
 
 ## Versão web pronta para publicar
 

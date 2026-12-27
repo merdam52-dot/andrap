@@ -34,9 +34,9 @@ void fragment() {
 	vec2 p = mundo.xz;
 	float n = fbm(p * 0.35);
 	float detalhe = ruido(p * 9.0);
-	vec3 terra = mix(vec3(0.20, 0.19, 0.13), vec3(0.36, 0.32, 0.21), n);
+	vec3 terra = mix(vec3(0.12, 0.12, 0.11), vec3(0.25, 0.23, 0.19), n);
 	float musgo = smoothstep(0.48, 0.72, fbm(p * 0.22 + 13.0));
-	terra = mix(terra, vec3(0.19, 0.26, 0.16), musgo * 0.75);
+	terra = mix(terra, vec3(0.13, 0.16, 0.12), musgo * 0.75);
 	terra *= 0.85 + detalhe * 0.3;
 
 	// Estrada que atravessa o mapa no eixo X.
@@ -55,8 +55,13 @@ void fragment() {
 
 	vec3 cor = mix(terra, concreto, patio);
 	cor = mix(cor, asfalto, estrada);
-	float poca = smoothstep(0.64, 0.69, fbm(p * 0.55 + 31.0));
-	cor = mix(cor, cor * 0.55, poca);
+	float racha = abs(ruido(p * 1.1 + 7.0) - 0.5);
+	float fissura = (1.0 - smoothstep(0.008, 0.025, racha)) * smoothstep(0.35, 0.6, n);
+	cor *= 1.0 - fissura * 0.7;
+	float cinza = dot(cor, vec3(0.299, 0.587, 0.114));
+	cor = mix(vec3(cinza), cor, 0.45) * 1.15;
+	float poca = smoothstep(0.60, 0.66, fbm(p * 0.55 + 31.0));
+	cor = mix(cor, cor * vec3(0.45, 0.55, 0.65), poca);
 
 	ALBEDO = cor;
 	ROUGHNESS = mix(0.95, 0.28, poca);

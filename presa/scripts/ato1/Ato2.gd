@@ -71,17 +71,17 @@ func _luz_do_dia(interior: bool = false) -> void:
 	var we := WorldEnvironment.new()
 	_ambiente = Environment.new()
 	_ambiente.background_mode = Environment.BG_COLOR
-	_ambiente.background_color = Color("182126") if interior else Color("59665f")
+	_ambiente.background_color = Color("080c12")
 	_ambiente.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_ambiente.ambient_light_color = Color("b4bdc0")
-	_ambiente.ambient_light_energy = 0.75
+	_ambiente.ambient_light_color = Color("7183a3")
+	_ambiente.ambient_light_energy = 0.55
 	_ambiente.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	we.environment = _ambiente
 	mapa.add_child(we)
 	_sol = DirectionalLight3D.new()
 	_sol.rotation_degrees = Vector3(-55, -30, 0)
-	_sol.light_color = Color("ffe5bd")
-	_sol.light_energy = 1.05
+	_sol.light_color = Color("8fa8cc")
+	_sol.light_energy = 0.72
 	_sol.shadow_enabled = true
 	mapa.add_child(_sol)
 
@@ -100,8 +100,7 @@ func _arvore(pos: Vector3, escala: float = 1.0) -> void:
 	n.position = pos
 	n.scale = Vector3.ONE * escala
 	mapa.add_child(n)
-	Arte.cilindro(n, Vector3(0, 0.8, 0), 0.18, 1.6, "5c4c38")
-	Arte.peca(n, "cone", Vector3(0, 2.3, 0), Vector3(1.1, 2.8, 1.1), "3f5745")
+	Arte.ilustracao(n, "arvore", Vector3.ZERO, 3.0, pos.x > 0, 0.48)
 	obstaculos.append(Rect2(Vector2(pos.x - 0.25, pos.z - 0.25), Vector2(0.5, 0.5)))
 
 
@@ -165,7 +164,8 @@ func _criar_ponte() -> void:
 			Arte.peca(ambulancia, "cilindro", Vector3(x, 0.3, z), Vector3(0.32, 0.2, 0.32), "292a27", Vector3(0, 0, 90))
 
 	var carro := _movel(Vector3(3.0, 0, 8.5), Vector3(3.2, 0.8, 1.6), "765747")
-	Arte.caixa(carro, Vector3(-0.2, 1.05, 0), Vector3(1.7, 0.55, 1.4), "354044")
+	Arte.ocultar_pecas(carro)
+	Arte.ilustracao(carro, "carro", Vector3(0.25, 0, 0.25), 3.65, false, 0.62)
 	_movel(Vector3(-8.5, 0, 7.0), Vector3(1.2, 1.0, 1.2), "806444")
 
 	# Sino pequeno junto à ponte, amarrado com uma corda.
@@ -197,6 +197,15 @@ func _criar_ponte() -> void:
 	_infectado(Vector3(-5.5, 0, -1.0), false)
 	_infectado(Vector3(3.5, 0, -1.5), false)
 	_infectado(Vector3(-8.5, 0, -2.5), false)
+	for x in [-4.5, -2.5, 2.5, 4.5]:
+		Arte.caixa(clinica, Vector3(x, 1.7, 1.80), Vector3(1.5, 0.14, 0.08), "5d4936", Vector3(0, 0, -12 if x < 0 else 10))
+		Arte.caixa(clinica, Vector3(x, 1.4, 1.81), Vector3(1.45, 0.12, 0.08), "493c30", Vector3(0, 0, 8))
+	for x in [-5.5, -3.0, 0.0, 3.0, 5.5]:
+		Arte.caixa(clinica, Vector3(x, 3.46, 0), Vector3(0.12, 0.08, 3.8), "343d3b")
+	Arte.caixa(clinica, Vector3(3.8, 3.46, -0.3), Vector3(2.0, 0.04, 1.8), "202522", Vector3(0, 8, 0))
+	for i in 5:
+		Arte.caixa(clinica, Vector3(-5.8 + i * 0.12, 0.3, 1.85), Vector3(0.5, 0.6, 0.04), "3b3b32")
+	preload("res://scripts/Ruinas.gd").exterior(mapa)
 	_criar_grade()
 
 
@@ -223,8 +232,8 @@ func _criar_clinica() -> void:
 	Arte.caixa(mapa, Vector3(6.0, 1.2, -7.3), Vector3(0.8, 0.4, 0.4), "343b36")
 	_movel(Vector3(-9.8, 0, 5.0), Vector3(1.0, 1.8, 2.5), "7b8175")
 	Arte.luz(mapa, Vector3(0, 3, 0), "ffe0ad", 0.5, 12)
-	_sol.light_energy = 0.65
-	_ambiente.ambient_light_energy = 0.55
+	_sol.light_energy = 0.58
+	_ambiente.ambient_light_energy = 0.52
 	for i in 3:
 		var banco := _movel(Vector3(-1.0 + i * 1.0, 0, 3.5), Vector3(0.8, 0.5, 0.7), "526b68")
 		Arte.caixa(banco, Vector3(0, 0.75, 0.3), Vector3(0.8, 0.6, 0.1), "526b68")
@@ -243,8 +252,6 @@ func _criar_clinica() -> void:
 	marina.position = Vector3(-2.0, 0, -1.5)
 	marina.zona = self
 	mapa.add_child(marina)
-	Arte.caixa(marina.torso, Vector3(0, 0.3, 0), Vector3(0.6, 0.75, 0.36), "d0cbb8")
-	Arte.esfera(marina.torso, Vector3(0, 1.04, -0.04), Vector3(0.36, 0.25, 0.35), "aaa69b")
 
 	_ponto("radio", "Rádio do consultório", Vector3(6.0, 0, -5.8), "d6b365")
 	_ponto("marina", "", marina.position, "78b5ad")
@@ -254,6 +261,7 @@ func _criar_clinica() -> void:
 	mapa.add_child(centro)
 	camera.alvo = centro
 	camera.zoom = 28.0
+	preload("res://scripts/Ruinas.gd").interior(mapa, true)
 	_criar_grade()
 
 

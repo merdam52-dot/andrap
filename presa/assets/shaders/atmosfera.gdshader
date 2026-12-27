@@ -21,13 +21,13 @@ float ruido(vec2 p) {
 void fragment() {
 	vec2 d = (UV - centro) * vec2(aspecto, 1.0);
 	float dist = length(d * vec2(0.72, 0.85));
-	float escuro = smoothstep(0.30 * visao, 0.85 * visao, dist);
+	float escuro = smoothstep(0.22 * visao, 0.78 * visao, dist);
 	float nevoa = ruido(UV * vec2(3.0, 5.0) + vec2(TIME * 0.025, TIME * 0.012));
 	nevoa *= ruido(UV * vec2(6.0, 9.0) - vec2(TIME * 0.018, 0.0));
 	vec2 borda = (UV - 0.5) * vec2(1.25, 1.0);
 	float vinheta = smoothstep(0.35, 0.85, length(borda));
-	float alfa = clamp(escuro * 0.72 + vinheta * 0.22 + nevoa * 0.16, 0.0, 0.88);
-	vec3 cor = mix(vec3(0.035, 0.045, 0.035), vec3(0.16, 0.19, 0.15), nevoa);
+	float alfa = clamp(0.08 + escuro * 0.66 + vinheta * 0.22 + nevoa * 0.12, 0.0, 0.88);
+	vec3 cor = mix(vec3(0.018, 0.027, 0.045), vec3(0.10, 0.13, 0.17), nevoa);
 	cor = mix(cor, vec3(0.38, 0.07, 0.03), clamp(perigo * vinheta + dano, 0.0, 0.8));
 	alfa = clamp(alfa + dano * 0.25, 0.0, 0.92);
 	float grao = hash(UV * 900.0 + fract(TIME) * 17.0) - 0.5;

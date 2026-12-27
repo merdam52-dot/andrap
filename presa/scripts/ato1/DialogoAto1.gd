@@ -309,7 +309,8 @@ func escolher(op: Dictionary) -> void:
 	var acao := str(op.get("acao", ""))
 	zona.aplicar_escolha(op)
 	for fala in op.get("resposta", []):
-		fila.append(fala)
+		if zona.condicao(str(fala.get("se", ""))):
+			fila.append(fala)
 	_acao = acao
 	if fila.is_empty():
 		_fechar(acao)

@@ -40,6 +40,16 @@
       },
       {
         "quem": "Helena, 36 anos",
+        "texto": "Trouxe o cobertor do posto. Sei que pesa na mochila, mas não consegui deixar para trás.",
+        "se": "noite_continua"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Ainda bem. Quando encontrarmos um lugar seguro, quero outra noite tranquila com você.",
+        "se": "noite_continua"
+      },
+      {
+        "quem": "Helena, 36 anos",
         "texto": "O rádio repetiu a mesma mensagem três vezes. É uma gravação."
       },
       {

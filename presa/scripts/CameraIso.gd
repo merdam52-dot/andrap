@@ -6,6 +6,8 @@ extends Camera3D
 @export var zoom := 19.0
 
 var tremor := 0.0
+var fixa := false
+var largura_fixa := 15.0
 
 
 func _ready() -> void:
@@ -26,6 +28,14 @@ func _process(dt: float) -> void:
 
 
 func _atualizar() -> void:
+	if fixa:
+		var tela_fixa := get_viewport().get_visible_rect().size
+		var aspecto := tela_fixa.x / maxf(1.0, tela_fixa.y)
+		size = minf(largura_fixa * 9.0 / 16.0, largura_fixa / aspecto)
+		var e := deg_to_rad(47.0)
+		global_position = Vector3(cos(e) * sin(PI / 4.0), sin(e), cos(e) * cos(PI / 4.0)) * 40.0
+		look_at(Vector3.ZERO, Vector3.UP)
+		return
 	if alvo == null:
 		return
 	# Em telas largas, aproxima um pouco para manter os personagens legíveis.

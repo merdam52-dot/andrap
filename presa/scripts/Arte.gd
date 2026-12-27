@@ -23,6 +23,61 @@ static func material(cor: String, emissao: float = 0.0, metal: float = 0.0) -> S
 	return m
 
 
+static func superficie(cor: String, forma: String, pos: Vector3, tam: Vector3) -> ShaderMaterial:
+	var tipo := 0
+	if cor in ["304e55", "365d65", "64858a"]:
+		tipo = 4
+	elif forma == "caixa" and tam.x > 5.0 and tam.z > 5.0 and tam.y < 0.6:
+		tipo = 1
+	elif forma == "caixa" and pos.y > 0.0 and tam.y >= 0.6 and (tam.x >= 5.0 or tam.z >= 5.0):
+		tipo = 2
+	elif cor in ["6e5940", "92795a", "806444", "71583e", "6b5038", "756b55", "655b49", "8b7050", "6e5b43", "5b4937", "6b5b43", "5d4f3b", "665640", "514638"]:
+		tipo = 3
+	var chave := "superficie|%s|%d" % [cor, tipo]
+	if _materiais.has(chave):
+		return _materiais[chave]
+	var m := ShaderMaterial.new()
+	m.shader = load("res://assets/shaders/superficie.gdshader")
+	m.set_shader_parameter("cor", Color(cor))
+	m.set_shader_parameter("tipo", tipo)
+	_materiais[chave] = m
+	return m
+
+
+static func ilustracao(pai: Node3D, nome: String, pos: Vector3, largura: float, espelhar: bool = false, brilho: float = 0.62) -> MeshInstance3D:
+	var tex: Texture2D = load("res://assets/visual/%s.webp" % nome)
+	var altura := largura * float(tex.get_height()) / float(tex.get_width())
+	var q := QuadMesh.new()
+	q.size = Vector2(largura, altura)
+	q.center_offset = Vector3(0, altura * 0.5, 0)
+	var n := MeshInstance3D.new()
+	n.name = "Ilustracao"
+	n.mesh = q
+	var chave := "ilustracao|%s|%s|%s" % [nome, espelhar, brilho]
+	var m: ShaderMaterial
+	if _materiais.has(chave):
+		m = _materiais[chave]
+	else:
+		m = ShaderMaterial.new()
+		m.shader = load("res://assets/shaders/ilustracao.gdshader")
+		m.set_shader_parameter("textura", tex)
+		m.set_shader_parameter("espelhar", espelhar)
+		m.set_shader_parameter("brilho", brilho)
+		_materiais[chave] = m
+	n.material_override = m
+	n.position = pos
+	n.rotation.y = PI * 0.25
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pai.add_child(n)
+	return n
+
+
+static func ocultar_pecas(pai: Node3D) -> void:
+	for c in pai.get_children():
+		if c is MeshInstance3D:
+			c.visible = false
+
+
 static func peca(pai: Node3D, tipo: String, pos: Vector3, tam: Vector3, cor: String, rot: Vector3 = Vector3.ZERO, emissao: float = 0.0) -> MeshInstance3D:
 	var chave := "%s|%s" % [tipo, tam]
 	var malha: Mesh
@@ -54,7 +109,10 @@ static func peca(pai: Node3D, tipo: String, pos: Vector3, tam: Vector3, cor: Str
 		_malhas[chave] = malha
 	var n := MeshInstance3D.new()
 	n.mesh = malha
-	n.material_override = material(cor, emissao)
+	if emissao > 0.0:
+		n.material_override = material(cor, emissao)
+	else:
+		n.material_override = superficie(cor, tipo, pos, tam)
 	n.position = pos
 	n.rotation_degrees = rot
 	if tipo == "esfera":

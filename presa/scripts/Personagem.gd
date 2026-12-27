@@ -18,13 +18,17 @@ var caminho := PackedVector3Array()
 var zona: Node3D
 var _passo := 0.0
 var movendo := false
+var animador: AnimationPlayer
+var _animacao := ""
+var _materiais_personagem: Array[ShaderMaterial] = []
+static var _variantes := 0
 
 
 func _ready() -> void:
 	modelo = Node3D.new()
 	modelo.name = "Modelo"
 	add_child(modelo)
-	_montar()
+	_montar_blender()
 	if nome != "":
 		rotulo = Arte.etiqueta(self, nome, 2.25, "e6a16c" if aparencia == "rafa" else "e8dfc8")
 
@@ -36,74 +40,110 @@ func _pivo(pai: Node3D, pos: Vector3) -> Node3D:
 	return p
 
 
-func _montar() -> void:
-	var casaco := "b9a77e"
-	var calca := "343b32"
-	var pele := "b98d68"
-	var cabelo := "30271e"
-	match aparencia:
-		"lia":
-			casaco = "9b5136"
-			calca = "3d4037"
-			pele = "8e6247"
-			cabelo = "211b16"
-		"helena":
-			casaco = "3f6f6b"
-			calca = "343b3d"
-			pele = "a87555"
-			cabelo = "2b211c"
-		"rafa":
-			casaco = "596b68"
-			calca = "4a4034"
-			pele = "a77956"
-			cabelo = "4b4540"
-		"infectado":
-			casaco = "626653"
-			calca = "3b3930"
-			pele = "92977a"
-			cabelo = "34362b"
-
+func _montar_blender() -> void:
+	# Os pivôs antigos continuam disponíveis para acessórios e cenas existentes.
 	perna_e = _pivo(modelo, Vector3(-0.14, 0.78, 0))
 	perna_d = _pivo(modelo, Vector3(0.14, 0.78, 0))
-	for perna in [perna_e, perna_d]:
-		Arte.caixa(perna, Vector3(0, -0.34, 0), Vector3(0.21, 0.68, 0.24), calca)
-		Arte.caixa(perna, Vector3(0, -0.71, 0.05), Vector3(0.23, 0.14, 0.34), "26241e")
-
 	torso = _pivo(modelo, Vector3(0, 0.78, 0))
-	Arte.caixa(torso, Vector3(0, 0.34, 0), Vector3(0.56, 0.68, 0.32), casaco)
-	Arte.caixa(torso, Vector3(0, 0.03, 0), Vector3(0.57, 0.09, 0.34), "2d2921")
-	Arte.esfera(torso, Vector3(0, 0.91, 0), Vector3(0.34, 0.39, 0.34), pele)
-	Arte.esfera(torso, Vector3(0, 1.02, -0.035), Vector3(0.36, 0.23, 0.35), cabelo)
-
 	braco_e = _pivo(torso, Vector3(-0.37, 0.61, 0))
 	braco_d = _pivo(torso, Vector3(0.37, 0.61, 0))
-	for braco in [braco_e, braco_d]:
-		Arte.caixa(braco, Vector3(0, -0.25, 0), Vector3(0.17, 0.52, 0.19), casaco)
-		Arte.esfera(braco, Vector3(0, -0.55, 0), Vector3(0.15, 0.17, 0.15), pele)
 
+	var arquivo := "protagonista"
 	match aparencia:
-		"sobrevivente":
-			Arte.caixa(torso, Vector3(0, 0.35, -0.25), Vector3(0.43, 0.52, 0.23), "4d5540")
-			Arte.caixa(torso, Vector3(0, 0.66, -0.25), Vector3(0.48, 0.13, 0.26), "77745a")
-			Arte.caixa(torso, Vector3(0, 0.68, 0), Vector3(0.4, 0.12, 0.36), "8c4b30")
-			Arte.caixa(braco_d, Vector3(0, -0.55, 0.12), Vector3(0.07, 0.07, 0.26), "c8b98e")
-		"lia":
-			Arte.esfera(torso, Vector3(0, 0.85, -0.15), Vector3(0.36, 0.52, 0.17), cabelo)
-			Arte.caixa(torso, Vector3(0, 0.32, -0.22), Vector3(0.34, 0.4, 0.17), "6c6045")
-			Arte.caixa(braco_e, Vector3(0, -0.38, 0), Vector3(0.19, 0.15, 0.21), "d8cfb5")
-		"helena":
-			Arte.esfera(torso, Vector3(0, 0.94, -0.19), Vector3(0.27, 0.34, 0.25), cabelo)
-			Arte.caixa(torso, Vector3(0.12, 0.32, 0.17), Vector3(0.09, 0.65, 0.04), "5c4030", Vector3(0, 0, -30))
-			Arte.caixa(braco_e, Vector3(0, -0.62, 0.08), Vector3(0.23, 0.15, 0.12), "33332c")
-		"rafa":
-			Arte.cilindro(torso, Vector3(0, 1.1, 0), 0.2, 0.12, "3e4035")
-			Arte.caixa(torso, Vector3(0, 1.06, 0.17), Vector3(0.32, 0.04, 0.22), "3e4035")
-			Arte.caixa(torso, Vector3(0.3, 0.05, 0.05), Vector3(0.2, 0.3, 0.3), "756044")
+		"helena", "lia":
+			arquivo = "helena"
 		"infectado":
-			torso.rotation.x = 0.28
-			Arte.caixa(torso, Vector3(0.1, 0.3, 0.165), Vector3(0.23, 0.3, 0.015), "6e3023")
-			for x in [-0.075, 0.075]:
-				Arte.esfera(torso, Vector3(x, 0.94, 0.16), Vector3(0.055, 0.045, 0.04), "e0a04a", 1.5)
+			_variantes += 1
+			arquivo = "infectada" if _variantes % 3 == 0 else "infectado"
+	var cena: PackedScene = load("res://assets/visual/%s.glb" % arquivo)
+	var corpo := cena.instantiate() as Node3D
+	corpo.name = "CorpoBlender"
+	modelo.add_child(corpo)
+
+	var casaco := Color.WHITE
+	var trocar := false
+	var cabelo := Color("aaa69b")
+	var trocar_cabelo := false
+	match aparencia:
+		"lia":
+			casaco = Color("8c4e38")
+			trocar = true
+		"rafa":
+			casaco = Color("4e625b")
+			trocar = true
+		"infectado":
+			var cores := ["626653", "704b40", "4e5960", "756b50"]
+			casaco = Color(cores[_variantes % cores.size()])
+			trocar = true
+	if nome.begins_with("Dra. Marina"):
+		casaco = Color("b8b6a5")
+		trocar = true
+		trocar_cabelo = true
+
+	var contorno := ShaderMaterial.new()
+	contorno.shader = preload("res://assets/shaders/contorno.gdshader")
+	if aparencia == "infectado":
+		contorno.set_shader_parameter("cor", Color("100e0d"))
+	for m in corpo.find_children("*", "MeshInstance3D", true, false):
+		var malha := m as MeshInstance3D
+		for i in malha.mesh.get_surface_count():
+			var original := malha.mesh.surface_get_material(i) as BaseMaterial3D
+			var mat := ShaderMaterial.new()
+			mat.shader = preload("res://assets/shaders/personagem.gdshader")
+			if original and original.albedo_texture:
+				mat.set_shader_parameter("rosto", true)
+				mat.set_shader_parameter("textura", original.albedo_texture)
+			mat.set_shader_parameter("cor_casaco", casaco)
+			mat.set_shader_parameter("trocar_casaco", 1.0 if trocar else 0.0)
+			mat.set_shader_parameter("cor_cabelo", cabelo)
+			mat.set_shader_parameter("trocar_cabelo", 1.0 if trocar_cabelo else 0.0)
+			mat.set_shader_parameter("infectado", 1.0 if aparencia == "infectado" else 0.0)
+			mat.set_shader_parameter("jaleco", 1.0 if nome.begins_with("Dra. Marina") else 0.0)
+			mat.next_pass = contorno
+			malha.set_surface_override_material(i, mat)
+			_materiais_personagem.append(mat)
+
+	var esqueletos := corpo.find_children("*", "Skeleton3D", true, false)
+	if not esqueletos.is_empty():
+		var esqueleto := esqueletos[0] as Skeleton3D
+		var cabeca := esqueleto.find_bone("head")
+		if cabeca >= 0:
+			# Cabeça um pouco maior para aproximar as proporções das ilustrações.
+			esqueleto.set_bone_pose_scale(cabeca, Vector3.ONE * 1.10)
+
+	var animadores := corpo.find_children("*", "AnimationPlayer", true, false)
+	if not animadores.is_empty():
+		animador = animadores[0] as AnimationPlayer
+		for a in animador.get_animation_list():
+			animador.get_animation(a).loop_mode = Animation.LOOP_LINEAR
+		_animacao = "Idle"
+		animador.play("Idle")
+		animador.seek(float(abs(get_instance_id()) % 17) / 17.0 * 2.0, true)
+
+	var sombra := MeshInstance3D.new()
+	sombra.name = "SombraDeContato"
+	var plano := PlaneMesh.new()
+	plano.size = Vector2(0.95, 0.75)
+	sombra.mesh = plano
+	var sm := StandardMaterial3D.new()
+	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sm.albedo_texture = preload("res://assets/visual/sombra.png")
+	sm.albedo_color = Color(0, 0, 0, 0.85)
+	sm.no_depth_test = false
+	sombra.material_override = sm
+	sombra.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sombra.position.y = 0.035
+	modelo.add_child(sombra)
+
+	if aparencia == "sobrevivente":
+		var luz := Arte.luz(self, Vector3(0, 2.3, 0), "e8d3ad", 1.05, 5.5)
+		luz.name = "LuzDoSobrevivente"
+
+	if aparencia == "infectado":
+		corpo.scale = Vector3.ONE * (0.96 + float(_variantes % 4) * 0.025)
+	elif aparencia == "rafa":
+		corpo.scale = Vector3(1.03, 0.98, 1.03)
 
 
 func ir_para(destino: Vector3) -> void:
@@ -146,20 +186,18 @@ func virar(dir: Vector3, dt: float) -> void:
 
 
 func _process(dt: float) -> void:
-	if Engine.is_editor_hint() or modelo == null:
+	if Engine.is_editor_hint() or modelo == null or animador == null:
 		return
+	var desejada := "Walk" if movendo else "Idle"
+	if desejada != _animacao:
+		_animacao = desejada
+		animador.play(desejada, 0.18)
+	var velocidade := 1.0
 	if movendo:
-		_passo += dt * (6.0 if aparencia == "infectado" else 10.0)
-	else:
-		_passo = lerpf(_passo, round(_passo / PI) * PI, minf(1.0, dt * 8.0))
-	var amp := sin(_passo) * (0.65 if movendo else 0.0)
-	perna_e.rotation.x = amp
-	perna_d.rotation.x = -amp
-	if aparencia == "infectado":
-		braco_e.rotation.x = -1.35 + amp * 0.2
-		braco_d.rotation.x = -1.2 - amp * 0.2
-		modelo.rotation.z = sin(_passo * 0.5) * 0.08
-	else:
-		braco_e.rotation.x = -amp * 0.8
-		braco_d.rotation.x = amp * 0.8
-	torso.position.y = 0.78 + (absf(cos(_passo)) * 0.035 if movendo else sin(Time.get_ticks_msec() * 0.002) * 0.008)
+		if aparencia == "infectado":
+			velocidade = 1.65 if get("alerta") != null and float(get("alerta")) > 0.35 else 0.9
+		elif get("furtivo") != null and bool(get("furtivo")):
+			velocidade = 0.8
+		else:
+			velocidade = 1.65
+	animador.speed_scale = velocidade

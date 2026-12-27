@@ -96,12 +96,123 @@ func _ready() -> void:
 		_restaurar()
 	else:
 		GameState.ato1_continuar = false
-		_criar_estrada()
+		etapa = "cidade"
+		_criar_cidade()
 		_salvar()
 		mostrar("01")
 
 
+var _cidade_poligono := PackedVector2Array()
+var _cidade_obstaculos: Array[PackedVector2Array] = []
+var _cidade_material: ShaderMaterial
+const ESCALA_CIDADE := 1.15
+
+
+func _ponto_cidade(u: float, v: float) -> Vector3:
+	var e := deg_to_rad(47.0)
+	var direita := Vector3(sqrt(0.5), 0, -sqrt(0.5))
+	var direcao := Vector3(cos(e) * sqrt(0.5), sin(e), cos(e) * sqrt(0.5))
+	var acima := direcao.cross(direita).normalized()
+	var w := 15.0 * ESCALA_CIDADE
+	var p := direita * ((u - 0.5) * w) + acima * ((0.5 - v) * w * 9.0 / 16.0)
+	return p - direcao * (p.y / direcao.y)
+
+
+func _criar_cidade(voltando: bool = false) -> void:
+	_limpar_mapa()
+	var dados: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/visual/cidade.json"))
+	_cidade_poligono = PackedVector2Array()
+	_cidade_obstaculos.clear()
+	for p in dados["walkable_polygon_godot"]:
+		_cidade_poligono.append(Vector2(float(p[0]), float(p[2])) * ESCALA_CIDADE)
+	for o in dados["obstacles"]:
+		var poligono := PackedVector2Array()
+		for p in o["footprint_godot"]:
+			poligono.append(Vector2(float(p[0]), float(p[2])) * ESCALA_CIDADE)
+		_cidade_obstaculos.append(poligono)
+
+	var we := WorldEnvironment.new()
+	_ambiente = Environment.new()
+	_ambiente.background_mode = Environment.BG_COLOR
+	_ambiente.background_color = Color("080c12")
+	_ambiente.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	_ambiente.ambient_light_color = Color("7183a3")
+	_ambiente.ambient_light_energy = 0.42
+	_ambiente.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	we.environment = _ambiente
+	mapa.add_child(we)
+	_sol = DirectionalLight3D.new()
+	_sol.rotation_degrees = Vector3(-52, -35, 0)
+	_sol.light_color = Color("8fa8cc")
+	_sol.light_energy = 0.55
+	mapa.add_child(_sol)
+
+	var e := deg_to_rad(47.0)
+	var direcao := Vector3(cos(e) * sqrt(0.5), sin(e), cos(e) * sqrt(0.5))
+	var direita := Vector3(sqrt(0.5), 0, -sqrt(0.5))
+	var acima := direcao.cross(direita).normalized()
+	var w := 15.0 * ESCALA_CIDADE
+	var h := w * 9.0 / 16.0
+	var centro := -direcao * 30.0
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cantos := [
+		[Vector2(0, 0), centro - direita * w * 0.5 + acima * h * 0.5],
+		[Vector2(1, 0), centro + direita * w * 0.5 + acima * h * 0.5],
+		[Vector2(1, 1), centro + direita * w * 0.5 - acima * h * 0.5],
+		[Vector2(0, 1), centro - direita * w * 0.5 - acima * h * 0.5],
+	]
+	for i in [0, 1, 2, 0, 2, 3]:
+		st.set_uv(cantos[i][0])
+		st.set_normal(direcao)
+		st.add_vertex(cantos[i][1])
+	var fundo := MeshInstance3D.new()
+	fundo.name = "CidadeIlustrada"
+	fundo.mesh = st.commit()
+	_cidade_material = ShaderMaterial.new()
+	_cidade_material.shader = preload("res://assets/shaders/cidade.gdshader")
+	_cidade_material.set_shader_parameter("textura", preload("res://assets/visual/cidade.webp"))
+	fundo.material_override = _cidade_material
+	fundo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mapa.add_child(fundo)
+
+	for f in dados["foreground"]:
+		var r: Array = f["rect_screen"]
+		var u0 := float(r[0])
+		var v0 := float(r[1])
+		var u1 := float(r[2])
+		var v1 := float(r[3])
+		var ancora := _ponto_cidade((u0 + u1) * 0.5, v1)
+		var sprite := Arte.ilustracao(mapa, str(f["name"]), ancora, (u1 - u0) * w, false, 0.55)
+		sprite.name = "PrimeiroPlano_" + str(f["name"])
+
+	camera.fixa = true
+	camera.largura_fixa = w
+	camera.alvo = jogador
+	jogador.position = _posicao_livre(_ponto_cidade(0.51, 0.36) if voltando else _ponto_cidade(0.46, 0.68))
+	jogador.parar()
+	jogador.modelo.rotation.y = PI * 0.25
+
+	_ponto("saida_cidade", "Caminho para o posto", _posicao_livre(_ponto_cidade(0.52, 0.32)), "78b5ad")
+	var mochila := _ponto("memoria_cidade", "Mochila abandonada", _posicao_livre(_ponto_cidade(0.57, 0.82)), "d6b365")
+	Arte.esfera(mochila, Vector3(0, 0.23, 0), Vector3(0.55, 0.45, 0.7), "8b7050")
+	Arte.esfera(mochila, Vector3(0.18, 0.2, 0.18), Vector3(0.3, 0.3, 0.4), "5b4937")
+	for c in mochila.get_children():
+		if c is Label3D:
+			c.position.y = 0.9
+			c.font_size = 32
+	_item("cidade-municao1", "municao", 3, _ponto_cidade(0.55, 0.53))
+	_item("cidade-municao2", "municao", 3, _ponto_cidade(0.32, 0.70))
+	_item("cidade-comida", "comida", 1, _ponto_cidade(0.65, 0.65))
+	_item("cidade-remedio", "remedio", 1, _ponto_cidade(0.36, 0.80))
+	_infectado(_ponto_cidade(0.47, 0.43), false)
+	_infectado(_ponto_cidade(0.70, 0.72), false)
+	_criar_grade()
+
+
 func _limpar_mapa() -> void:
+	if camera:
+		camera.fixa = false
 	for z in infectados.get_children():
 		infectados.remove_child(z)
 		z.queue_free()
@@ -131,9 +242,9 @@ func _criar_estrada() -> void:
 	obstaculos.assign(cenario.obstaculos)
 	_ambiente = cenario.get_node("Ambiente").environment
 	_sol = cenario.get_node("LuzDoEntardecer")
-	_sol.light_color = Color("ffd0a0")
-	_sol.light_energy = 1.05
-	_ambiente.ambient_light_color = Color("9ba6b0")
+	_sol.light_color = Color("8fa8cc")
+	_sol.light_energy = 0.72
+	_ambiente.ambient_light_color = Color("71839f")
 	jogador.position = Vector3(5.5, 0, 5.5)
 	jogador.parar()
 	camera.zoom = 20.0
@@ -155,6 +266,8 @@ func _criar_estrada() -> void:
 
 	var entrada := _ponto("entrada", "Porta dos fundos do posto", Vector3(-1.7, 0, -8.3), "78b5ad")
 	Arte.caixa(entrada, Vector3(-0.65, 1.1, 0), Vector3(0.15, 2.2, 1.3), "4b4034")
+
+	_ponto("cidade", "Rua da cidade abandonada", _posicao_livre(Vector3(10.5, 0, 2.8)), "a9b8cf")
 
 	for pos in [Vector3(-1.5, 0, -3.5), Vector3(0.0, 0, 2.0), Vector3(6.5, 0, -6.5), Vector3(-4.5, 0, 3.0)]:
 		_infectado(pos, false)
@@ -195,15 +308,15 @@ func _criar_interior() -> void:
 	_ambiente.background_mode = Environment.BG_COLOR
 	_ambiente.background_color = Color("10151c")
 	_ambiente.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_ambiente.ambient_light_color = Color("8796b0")
-	_ambiente.ambient_light_energy = 0.65
+	_ambiente.ambient_light_color = Color("7183a3")
+	_ambiente.ambient_light_energy = 0.52
 	_ambiente.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	we.environment = _ambiente
 	mapa.add_child(we)
 	_sol = DirectionalLight3D.new()
 	_sol.rotation_degrees = Vector3(-55, -30, 0)
-	_sol.light_color = Color("9fb4d8")
-	_sol.light_energy = 0.65
+	_sol.light_color = Color("91a8ce")
+	_sol.light_energy = 0.58
 	_sol.shadow_enabled = true
 	mapa.add_child(_sol)
 
@@ -343,9 +456,6 @@ func _decorar_interior() -> void:
 	Arte.caixa(mapa, Vector3(-5.2, 1.15, -5.8), Vector3(0.65, 0.3, 0.5), "353b38")
 	Arte.caixa(mapa, Vector3(7.2, 1.12, -5.8), Vector3(0.8, 0.24, 0.4), "8b4935")
 	Arte.caixa(mapa, Vector3(8.7, 1.04, -5.7), Vector3(0.9, 0.08, 0.15), "a0a09a")
-	for x in [7.05, 8.95]:
-		for z in [-0.1, 2.1]:
-			Arte.cilindro(mapa, Vector3(x, 0.35, z), 0.35, 0.25, "252725", Vector3(0, 0, 90))
 	Arte.caixa(mapa, Vector3(8.0, 0.025, 1.0), Vector3(3.2, 0.02, 4.6), "6c6040")
 	# Tapete no depósito, onde Helena espera.
 	Arte.caixa(mapa, Vector3(0.0, 0.025, -1.8), Vector3(4.8, 0.02, 4.0), "46545a")
@@ -353,6 +463,7 @@ func _decorar_interior() -> void:
 		Arte.caixa(mapa, Vector3(x, 1.8, -8.32), Vector3(1.3, 0.9, 0.05), "30485b")
 		Arte.caixa(mapa, Vector3(x, 1.8, -8.27), Vector3(1.4, 0.1, 0.08), "8c7555")
 	Arte.caixa(mapa, Vector3(0, 0.04, 8.5), Vector3(2.0, 0.08, 0.7), "75664d")
+	preload("res://scripts/Ruinas.gd").interior(mapa, false)
 
 
 func _atualizar_abrigo() -> void:
@@ -364,9 +475,10 @@ func _atualizar_abrigo() -> void:
 	_lampiao.visible = pronto or (int(inventario.get("lampiao", 0)) >= 1 and int(inventario.get("pilha", 0)) >= 2)
 	_barricada.visible = pronto or (int(inventario.get("tabua", 0)) >= 2 and int(inventario.get("corrente", 0)) >= 1)
 	if etapa in ["manha", "fim"]:
-		_sol.light_color = Color("ffe0b0")
-		_sol.light_energy = 1.15
-		_ambiente.ambient_light_color = Color("b5b0a0")
+		# A manhã continua fria e encoberta.
+		_sol.light_color = Color("b4b5ad")
+		_sol.light_energy = 0.72
+		_ambiente.ambient_light_color = Color("858b91")
 
 
 func _posicao_livre(pos: Vector3) -> Vector3:
@@ -453,6 +565,14 @@ func _ponto(id: String, texto: String, pos: Vector3, cor: String) -> Node3D:
 
 
 func livre(p: Vector3) -> bool:
+	if etapa == "cidade":
+		var q := Vector2(p.x, p.z)
+		if not Geometry2D.is_point_in_polygon(q, _cidade_poligono):
+			return false
+		for poligono in _cidade_obstaculos:
+			if Geometry2D.is_point_in_polygon(q, poligono):
+				return false
+		return true
 	if etapa == "estrada":
 		if absf(p.x) > 11.4 or absf(p.z) > 11.4:
 			return false
@@ -591,17 +711,23 @@ func _process(dt: float) -> void:
 	atmosfera.set_shader_parameter("perigo", perigo)
 
 	# Garante que o jogador consiga reunir munição mesmo depois de muitos disparos.
-	if etapa == "estrada":
+	if etapa == "cidade" and _cidade_material:
+		_cidade_material.set_shader_parameter("jogador", jogador.global_position)
+	if etapa in ["estrada", "cidade"]:
 		var restante := municao
 		for item in itens:
 			if item.get_meta("tipo") == "municao":
 				restante += int(item.get_meta("qtd"))
+		var outra_area: Array = ["a1", "a2", "a3", "a4", "a5", "a6"] if etapa == "cidade" else ["cidade-municao1", "cidade-municao2"]
+		for id_outra in outra_area:
+			if not id_outra in coletados:
+				restante += 3
 		if restante < municao_necessaria:
 			var numero := 0
 			while "reserva%d" % numero in coletados:
 				numero += 1
 			var id := "reserva%d" % numero
-			_item(id, "municao", 3, Vector3(4.0, 0, 7.0))
+			_item(id, "municao", 3, _ponto_cidade(0.46, 0.68) if etapa == "cidade" else Vector3(4.0, 0, 7.0))
 			avisar("Você se lembrou de outra caixa de munição perto de onde começou.")
 
 	if mapa:
@@ -676,6 +802,21 @@ func interagir() -> void:
 
 func _interagir_ponto(p: Node3D) -> void:
 	match str(p.get_meta("id")):
+		"saida_cidade":
+			etapa = "estrada"
+			_criar_estrada()
+			jogador.position = _posicao_livre(Vector3(8.8, 0, 2.8))
+			_salvar()
+			_explorar()
+			avisar("Você chegou ao pátio do posto. Helena espera pela porta dos fundos.")
+		"cidade":
+			etapa = "cidade"
+			_criar_cidade(true)
+			_salvar()
+			_explorar()
+			avisar("A cidade está em silêncio. Procure suprimentos sem chamar a atenção.")
+		"memoria_cidade":
+			avisar("Na mochila há um bilhete: \"Fui procurar minha irmã. Se você encontrar isto, leve o que precisar.\"")
 		"entrada":
 			if municao < municao_necessaria:
 				avisar("Preciso de pelo menos %d munições para chegar ao posto. Tenho %d." % [municao_necessaria, municao])
@@ -707,6 +848,9 @@ func _interagir_ponto(p: Node3D) -> void:
 
 
 func mostrar(id: String) -> void:
+	if id == "08b":
+		for marca in ["juntos", "noite_aproximou", "noite_beijou", "noite_recusou"]:
+			marcas.erase(marca)
 	var arquivo := FileAccess.open("res://historia/Ato1.json", FileAccess.READ)
 	if arquivo == null:
 		push_error("Não foi possível abrir o roteiro do Ato 1.")
@@ -770,7 +914,26 @@ func _dialogo_terminou(acao: String) -> void:
 			else:
 				mostrar("10")
 		"09":
-			mostrar("10")
+			mostrar("09-02")
+		"09-02":
+			mostrar("09-03")
+		"09-03":
+			mostrar("09-04" if acao == "noite_aproximar" else "09-recusa")
+		"09-04":
+			mostrar("09-05")
+		"09-05":
+			mostrar("09-06" if acao == "noite_beijo" else "09-recusa")
+		"09-06":
+			mostrar("09-07")
+		"09-07":
+			mostrar("09-08")
+		"09-08":
+			mostrar("09-09")
+		"09-09", "09-recusa":
+			etapa = "manha"
+			_atualizar_abrigo()
+			_salvar()
+			mostrar("11")
 		"10":
 			etapa = "manha"
 			_atualizar_abrigo()
@@ -805,6 +968,8 @@ func condicao(c: String) -> bool:
 			return relacionamento == c
 		"separados":
 			return not marcas.has("juntos")
+		"noite_continua":
+			return marcas.has("noite_beijou") and relacionamento in ["namoro", "calma"]
 		"sem_caderno":
 			return not marcas.has("caderno")
 	return bool(marcas.get(c, false))
@@ -826,6 +991,12 @@ func aplicar_escolha(op: Dictionary) -> void:
 			marcas["desvio"] = true
 		"juntos":
 			marcas["juntos"] = true
+		"noite_aproximar":
+			marcas["noite_aproximou"] = true
+		"noite_beijo":
+			marcas["noite_beijou"] = true
+		"noite_recusar":
+			marcas["noite_recusou"] = true
 		"beijo":
 			relacionamento = "namoro"
 		"calma":
@@ -835,7 +1006,7 @@ func aplicar_escolha(op: Dictionary) -> void:
 
 
 func resumo() -> String:
-	if etapa == "estrada":
+	if etapa in ["estrada", "cidade"]:
 		return "Ato 1   •   Munição %d/%d" % [municao, municao_necessaria]
 	return "Ato 1   •   Conforto de Helena %d/10" % conforto
 
@@ -898,6 +1069,12 @@ func _comer() -> void:
 
 
 func _guia() -> Node3D:
+	if etapa == "cidade":
+		if municao < municao_necessaria:
+			for item in itens:
+				if str(item.get_meta("tipo")) == "municao":
+					return item
+		return pontos[0] if not pontos.is_empty() else null
 	if etapa == "estrada" and municao >= municao_necessaria:
 		return pontos[0] if not pontos.is_empty() else null
 	if etapa == "interior" and completo():
@@ -1018,7 +1195,12 @@ func _carregar() -> bool:
 
 
 func _restaurar() -> void:
-	if etapa == "estrada":
+	if etapa == "cidade":
+		_criar_cidade()
+		_explorar()
+		if coletados.is_empty() and tempo <= 0.0:
+			mostrar("01")
+	elif etapa == "estrada":
 		_criar_estrada()
 		_explorar()
 		if coletados.is_empty() and tempo <= 0.0:
@@ -1141,7 +1323,12 @@ func _atualizar_ui() -> void:
 	status.text = "Munição %d    Comida %d" % [municao, comida]
 	barra_vida.value = vida
 	barra_fome.value = fome
-	if etapa == "estrada":
+	if etapa == "cidade":
+		objetivos.text = "Reúna munição: %d/%d\n%s" % [
+			municao, municao_necessaria,
+			"Siga pelo norte da rua até o posto." if municao >= municao_necessaria else "Procure munição na cidade ou siga até o posto."
+		]
+	elif etapa == "estrada":
 		objetivos.text = "Reúna munição: %d/%d\n%s" % [
 			municao, municao_necessaria,
 			"Vá até a porta dos fundos do posto." if municao >= municao_necessaria else "Procure caixas de munição pela estrada."
@@ -1157,7 +1344,8 @@ func _atualizar_ui() -> void:
 	var p := _ponto_perto()
 	botao_acao.visible = p != null
 	if p:
-		botao_acao.text = ("Entrar no posto" if str(p.get_meta("id")) == "entrada" else "Falar com Helena") + " [E]"
+		var acoes := {"entrada": "Entrar no posto", "helena": "Falar com Helena", "saida_cidade": "Ir ao posto", "cidade": "Ir à cidade", "memoria_cidade": "Examinar mochila"}
+		botao_acao.text = str(acoes.get(str(p.get_meta("id")), "Interagir")) + " [E]"
 	var g := _guia()
 	botao_guia.visible = g != null and p == null
 	if g:
