@@ -26,6 +26,8 @@ func _ready() -> void:
 
 
 func distrair(local: Vector3) -> void:
+	if animacao_especial:
+		return
 	_distracao = 5.0
 	_local_distracao = local
 	alerta = 0.0
@@ -34,6 +36,8 @@ func distrair(local: Vector3) -> void:
 
 
 func alertar() -> void:
+	if animacao_especial or not vivo:
+		return
 	_distracao = 0.0
 	alerta = 1.0
 	if zona:
@@ -47,14 +51,31 @@ func eliminar() -> void:
 	queue_free()
 
 
+# Quem carrega uma faca e se aproxima em silêncio pelas costas tem tempo para atacar.
+func _aproximacao_silenciosa(jogador: Personagem) -> bool:
+	if alerta > 0.35 or modelo == null or jogador.ruido > 0.15:
+		return false
+	var marcas = zona.get("marcas")
+	if not marcas is Dictionary or not bool(marcas.get("faca", false)):
+		return false
+	var delta := jogador.global_position - global_position
+	delta.y = 0.0
+	if delta.length() < 0.001:
+		return false
+	var frente := modelo.global_transform.basis.z
+	frente.y = 0.0
+	return delta.normalized().dot(frente.normalized()) <= -0.25
+
+
 func atualizar(dt: float) -> void:
-	if not vivo or zona == null:
+	if not vivo or zona == null or animacao_especial:
 		return
 	var jogador: Personagem = zona.jogador
 	var dist := position.distance_to(jogador.position)
+	var silencioso := _aproximacao_silenciosa(jogador)
 	if _distracao > 0.0:
 		_distracao -= dt
-		if dist < 1.3:
+		if dist < 1.3 and not silencioso:
 			_distracao = 0.0
 		else:
 			_sinal.visible = false
@@ -69,7 +90,7 @@ func atualizar(dt: float) -> void:
 			return
 	var alcance_som: float = 1.8 + jogador.ruido * 7.5
 	var alcance_visao := 2.0 if jogador.furtivo else 3.0
-	if dist < alcance_visao or (jogador.ruido > 0.15 and dist < alcance_som):
+	if (dist < alcance_visao and not silencioso) or (jogador.ruido > 0.15 and dist < alcance_som):
 		alerta = minf(1.0, alerta + dt * 1.8)
 		_ultimo_visto = jogador.position
 	else:

@@ -21,6 +21,8 @@ var movendo := false
 var animador: AnimationPlayer
 var _animacao := ""
 var velocidade_real := 0.0
+var animacao_especial := false
+var _animador_ativo_antes := true
 var _velocidades_animacao := {"Walk": 1.35, "Run": 3.84}
 
 # Velocidade, em metros por segundo, com que o pé apoiado recua em cada animação.
@@ -167,7 +169,36 @@ func _montar_blender() -> void:
 		corpo.scale = Vector3(1.03, 0.98, 1.03)
 
 
+func iniciar_animacao_especial() -> void:
+	if animacao_especial:
+		return
+	parar()
+	velocidade_real = 0.0
+	animacao_especial = true
+	if animador:
+		_animador_ativo_antes = animador.active
+		animador.pause()
+		animador.active = false
+
+
+func terminar_animacao_especial() -> void:
+	if not animacao_especial:
+		return
+	animacao_especial = false
+	parar()
+	velocidade_real = 0.0
+	if animador:
+		animador.active = _animador_ativo_antes
+		animador.speed_scale = 1.0
+		_animacao = "Idle"
+		if animador.has_animation("Idle"):
+			animador.stop(true)
+			animador.play("Idle", 0.12)
+
+
 func ir_para(destino: Vector3) -> void:
+	if animacao_especial:
+		return
 	if zona:
 		caminho = zona.calcular_caminho(position, destino)
 
@@ -179,6 +210,8 @@ func parar() -> void:
 
 ## Anda pelo caminho e devolve a distância percorrida neste quadro.
 func seguir(dt: float, velocidade: float) -> float:
+	if animacao_especial:
+		return 0.0
 	var restante := velocidade * dt
 	var percorrido := 0.0
 	while restante > 0.0001 and not caminho.is_empty():
@@ -203,12 +236,14 @@ func seguir(dt: float, velocidade: float) -> float:
 
 
 func virar(dir: Vector3, dt: float) -> void:
+	if animacao_especial:
+		return
 	if dir.length() > 0.001:
 		modelo.rotation.y = lerp_angle(modelo.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-18.0 * dt))
 
 
 func _process(dt: float) -> void:
-	if Engine.is_editor_hint() or modelo == null or animador == null:
+	if Engine.is_editor_hint() or modelo == null or animador == null or animacao_especial:
 		return
 	if aparencia == "infectado" and _animacao == "Attack":
 		if animador.is_playing() and animador.current_animation == "Attack":

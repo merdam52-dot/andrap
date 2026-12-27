@@ -92,6 +92,58 @@
 | `efeitos/porta-abrir.wav` | 1,50 s | Abrir a porta do posto ou da clínica. | CC0 1.0 — Kenney |
 | `efeitos/porta-fechar.wav` | 1,30 s | Fechar uma porta. | CC0 1.0 — Kenney |
 
+## Sons da narração
+
+Os arquivos abaixo foram criados para PRESA por síntese original, combinada em alguns casos com os efeitos CC0 já existentes neste pacote. Todos estão sob CC0 1.0 e podem ser usados comercialmente.
+
+| Arquivo | Uso |
+| --- | --- |
+| `narracao/noite.ogg` | Vento e grilos ao anoitecer |
+| `narracao/vento.ogg` | Rajada de vento frio |
+| `narracao/rio.ogg` | Água corrente do rio ou canal |
+| `narracao/lampiao.ogg` | Estalo do lampião e chama crepitando |
+| `narracao/chama.ogg` | Chama baixa do lampião ou aquecedor |
+| `narracao/apagar.ogg` | Lampião diminuindo |
+| `narracao/batidas.ogg` | Três batidas fortes em porta de madeira |
+| `narracao/batidas-leves.ogg` | Duas batidas na porta |
+| `narracao/vidro.ogg` | Garrafa de vidro se quebrando |
+| `narracao/estalo.ogg` | Estalo seco e mão batendo no vidro |
+| `narracao/unhas.ogg` | Unhas riscando o vidro duas vezes |
+| `narracao/janela.ogg` | Ruído e toque na janela |
+| `narracao/radio.ogg` | Chiado de rádio ao sintonizar |
+| `narracao/radio-batidas.ogg` | Rádio e três sinais curtos |
+| `narracao/radio-musica.ogg` | Melodia fraca saindo de um rádio |
+| `narracao/fio.ogg` | Pequenos estalos elétricos de um fio |
+| `narracao/sino.ogg` | Uma badalada distante de sino |
+| `narracao/gerador.ogg` | Gerador ligando e luzes acendendo |
+| `narracao/manha.ogg` | Pássaros e brisa da manhã |
+| `narracao/respiracao.ogg` | Respiração tranquila |
+| `narracao/suspiro.ogg` | Suspiro suave |
+| `narracao/beijo.ogg` | Beijo suave |
+| `narracao/sopa.ogg` | Sopa sendo servida em canecas |
+| `narracao/caneca.ogg` | Caneca tocando uma superfície |
+| `narracao/passos.ogg` | Passos sobre concreto |
+| `narracao/passos-madeira.ogg` | Passos sobre madeira |
+| `narracao/afastando.ogg` | Passos se afastando |
+| `narracao/arrastar.ogg` | Pés se arrastando e se afastando |
+| `narracao/neve.ogg` | Passos sobre a neve se afastando |
+| `narracao/tranca.ogg` | Tranca e chave de metal |
+| `narracao/relogio.ogg` | Relógio marcando a passagem do tempo |
+| `narracao/monitor.ogg` | Monitor cardíaco da clínica |
+| `narracao/madeira.ogg` | Madeira rangendo |
+| `narracao/metal.ogg` | Impacto metálico |
+| `narracao/polia.ogg` | Roldanas e correntes em movimento |
+| `narracao/coracao.ogg` | Batimentos cardíacos |
+| `narracao/pedra.ogg` | Pedra batendo no chão |
+| `narracao/comer.ogg` | Comida sendo consumida |
+| `narracao/fome.ogg` | Estômago vazio |
+| `narracao/fim.ogg` | Acorde suave de encerramento |
+| `efeitos/grito-posto.wav` | Grito distante de Helena no posto; síntese original |
+| `efeitos/alarme-carro.wav` | Alarme de carro; síntese original |
+| `efeitos/corda.wav` | Corda sendo esticada; síntese original |
+| `efeitos/solda.wav` | Solda dos fios do rádio; síntese original |
+| `efeitos/curto-circuito.wav` | Curto-circuito ao escolher o terminal errado; síntese original |
+
 ## Licenças
 
 Todos os arquivos de áudio deste pacote, incluindo a prévia, estão sob [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Essa licença permite uso comercial, modificação e redistribuição sem exigir atribuição. Nenhum serviço pago foi usado.

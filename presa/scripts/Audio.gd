@@ -28,9 +28,18 @@ var _reducao := 0.0
 var _hover_espera := 0.0
 var _ultimo_ui := {}
 var _atrasados: Array[Dictionary] = []
+var _tempo_musica := 18.0
+var _saida_musica := 1.0
+var _ultima_musica := ""
+var _conversava := false
+var narracao: Node
+var _musica_na_conversa := false
 
 
 func _ready() -> void:
+	narracao = preload("res://scripts/SomNarracao.gd").new()
+	narracao.name = "SomNarracao"
+	add_child(narracao)
 	for tipo in ["ambiente", "musica"]:
 		var lista: Array[AudioStreamPlayer] = []
 		for i in 2:
@@ -100,6 +109,8 @@ func iniciar_ambiente() -> void:
 
 func parar_ambiente() -> void:
 	_ativo = false
+	if narracao:
+		narracao.parar()
 	_mudar("ambiente", "")
 	_mudar("musica", "")
 
@@ -124,7 +135,7 @@ func _mudar(tipo: String, caminho: String) -> void:
 	var p: AudioStreamPlayer = par["players"][novo]
 	p.stop()
 	var stream := _carregar(caminho) as AudioStreamOggVorbis
-	stream.loop = true
+	stream.loop = tipo == "ambiente"
 	p.stream = stream
 	p.volume_db = -80.0
 	par["ganhos"][novo] = 0.0
@@ -355,33 +366,73 @@ func _process(dt: float) -> void:
 
 	if _ativo:
 		_mudar("ambiente", "ambientes/ambiente-%s.ogg" % _local_atual)
-		var musica := "tensao"
-		if romance:
-			musica = "romance"
-		elif _combate > 0.0 and not conversando:
-			musica = "combate"
-		elif principal and conversando and str(z.get("_cena_atual")) == "08":
-			musica = "combate"
-		elif principal and z.get("fase") == 3 and str(z.get("etapa")) in ["fim", "ato2-fim"]:
-			musica = "romance"
-		_mudar("musica", "musica/musica-%s.ogg" % musica)
+		_atualizar_musica(dt, romance, combate, conversando)
 	_iniciado = true
 
 	var alvo_reducao := 0.0
 	if conversando:
-		alvo_reducao = -5.0
+		alvo_reducao = -8.0
 	if pausado:
 		alvo_reducao = -8.0
-	_reducao = move_toward(_reducao, alvo_reducao, dt * 12.0)
+	_reducao = move_toward(_reducao, alvo_reducao, dt * 6.0)
 
 	for tipo in _pares:
 		var par: Dictionary = _pares[tipo]
 		for i in 2:
 			var p: AudioStreamPlayer = par["players"][i]
 			var alvo := 1.0 if i == int(par["indice"]) else 0.0
-			var ganho := move_toward(float(par["ganhos"][i]), alvo, dt / 1.5)
-			par["ganhos"][i] = ganho
-			var base := -2.0 if tipo == "ambiente" else -5.0 + _reducao
-			p.volume_db = linear_to_db(maxf(0.0001, sin(ganho * PI * 0.5))) + base
-			if ganho <= 0.0 and alvo == 0.0 and p.playing:
+			var velocidade := 0.35 if tipo == "musica" else 0.7
+			var ganhos: float = move_toward(float(par["ganhos"][i]), alvo, dt * velocidade)
+			par["ganhos"][i] = ganhos
+			var base := -1.0 if tipo == "ambiente" else -20.0 + _reducao
+			if tipo == "musica":
+				# Termina cada trecho musical com uma saída suave.
+				base += linear_to_db(maxf(0.001, _saida_musica))
+			p.volume_db = linear_to_db(maxf(0.001, sin(ganhos * PI * 0.5))) + base
+			if ganhos <= 0.0 and alvo == 0.0 and p.playing:
 				p.stop()
+
+
+# A ambiência permanece. A música entra em trechos curtos, separados por
+# intervalos longos, e não recomeça enquanto a mesma conversa continua.
+func _atualizar_musica(dt: float, romance: bool, combate: bool, conversando: bool) -> void:
+	_tempo_musica -= dt
+	if conversando and not _conversava:
+		_musica_na_conversa = musica_atual != ""
+	elif not conversando and _conversava:
+		_musica_na_conversa = false
+		if musica_atual == "":
+			_tempo_musica = clampf(_tempo_musica, 12.0, 35.0)
+	if musica_atual != "":
+		if conversando and not _conversava:
+			# Ao iniciar uma conversa, deixa a música terminar mais cedo.
+			_tempo_musica = minf(_tempo_musica, 8.0)
+		_saida_musica = clampf(_tempo_musica / 4.0, 0.0, 1.0)
+		if _tempo_musica <= 0.0:
+			var par: Dictionary = _pares["musica"]
+			for i in 2:
+				var p: AudioStreamPlayer = par["players"][i]
+				p.stop()
+				p.volume_db = -80.0
+				par["ganhos"][i] = 0.0
+			_mudar("musica", "")
+			_tempo_musica = randf_range(35.0, 60.0)
+	elif _tempo_musica <= 0.0:
+		if conversando and _musica_na_conversa:
+			# O restante da conversa fica apenas com os sons do ambiente.
+			_tempo_musica = 12.0
+		else:
+			var escolha := "tensao"
+			if romance:
+				escolha = "romance"
+			elif combate and not conversando:
+				escolha = "combate"
+			if escolha == _ultima_musica:
+				escolha = "tensao" if escolha == "romance" else "romance"
+			_ultima_musica = escolha
+			_saida_musica = 1.0
+			_mudar("musica", "musica/musica-%s.ogg" % escolha)
+			_tempo_musica = 24.0 if conversando else randf_range(28.0, 38.0)
+			if conversando:
+				_musica_na_conversa = true
+	_conversava = conversando

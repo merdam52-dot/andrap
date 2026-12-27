@@ -39,8 +39,10 @@ func _ready() -> void:
 		if not carregou:
 			municao = 12
 		etapa = "ato2-ponte"
-		coletados = []
-		inventario = {}
+		for material in NECESSARIOS:
+			inventario.erase(material)
+		marcas.erase("mundo_pos")
+		mundo_restaurar = false
 		vida = maxf(vida, 70.0)
 		fome = maxf(fome, 70.0)
 		tempo = 0.0
@@ -57,13 +59,6 @@ func _limpar_mapa() -> void:
 
 
 func livre(p: Vector3) -> bool:
-	if etapa == "ato2-ponte":
-		if absf(p.x) > 11.4 or absf(p.z) > 11.4:
-			return false
-		for r in obstaculos:
-			if r.grow(0.28).has_point(Vector2(p.x, p.z)):
-				return false
-		return true
 	return super.livre(p)
 
 
@@ -120,6 +115,10 @@ func _ponte(x: float, largura: float, cor: String) -> void:
 
 
 func _criar_ponte() -> void:
+	mundo.criar()
+
+
+func _criar_ponte_anterior() -> void:
 	_limpar_mapa()
 	_luz_do_dia()
 	Arte.caixa(mapa, Vector3(0, -0.5, 0), Vector3(100, 0.5, 100), "304e55")
@@ -265,6 +264,7 @@ func _criar_clinica() -> void:
 	camera.zoom = 28.0
 	preload("res://scripts/Ruinas.gd").interior(mapa, true)
 	_criar_grade()
+	mundo.preparar_interiores()
 	_aplicar_fundo_sombrio("ato2-clinica-interior")
 	enigmas.preparar_mapa()
 	if enigmas.resolvido("clinica"):
@@ -317,6 +317,8 @@ func _coletar(item: Node3D) -> void:
 
 
 func _interagir_ponto(p: Node3D) -> void:
+	if mundo.interagir(p):
+		return
 	if enigmas.interagir(p):
 		return
 	match str(p.get_meta("id")):
@@ -334,9 +336,9 @@ func _interagir_ponto(p: Node3D) -> void:
 			avisar("O sino está amarrado para não tocar. Há uma inscrição: \"Não soltar depois do pôr do sol.\"")
 		"marina":
 			if not enigmas.resolvido("clinica"):
-				avisar("Dra. Marina: Precisamos ligar o quadro de energia. Deixei as instruções na enfermaria.")
+				mundo.falar("Dra. Marina, 52 anos", "Precisamos ligar o quadro de energia. Deixei as instruções na enfermaria.")
 			else:
-				avisar("Dra. Marina: O rádio que Antônio usava está no consultório, à direita.")
+				mundo.falar("Dra. Marina, 52 anos", "O rádio que Antônio usava está no consultório, à direita.")
 		"radio":
 			mostrar("a2-04")
 
@@ -345,10 +347,14 @@ func _entrar_clinica() -> void:
 	if not enigmas.resolvido("ponte"):
 		return
 	enigmas.recompensa_clinica()
+	marcas["retorno_ato2-clinica"] = [jogador.position.x, jogador.position.z]
 	etapa = "ato2-clinica"
 	_criar_clinica()
 	_salvar()
-	mostrar("a2-03")
+	if marcas.has("clinica_intro"):
+		_explorar()
+	else:
+		mostrar("a2-03")
 
 
 func mostrar(id: String) -> void:
@@ -359,12 +365,13 @@ func mostrar(id: String) -> void:
 	_congelar()
 	_cena_atual = id
 	hud.visible = false
-	get_viewport().disable_3d = false
-	dialogo.abrir(dados[id])
+	dialogo.abrir(dados[id], id)
 
 
 func _dialogo_terminou(acao: String) -> void:
 	match _cena_atual:
+		"mundo":
+			mundo.terminar_conversa(acao)
 		"a2-01":
 			_explorar()
 			avisar("Atravesse a ponte ou a passarela e vá até a porta da clínica.")
@@ -402,6 +409,11 @@ func resumo() -> String:
 
 
 func _guia() -> Node3D:
+	if mundo != null:
+		if mundo.externo() or mundo.submundo():
+			return mundo.guia()
+		var alvo: Node3D = enigmas.guia()
+		return alvo if alvo else enigmas._buscar("radio")
 	var alvo_enigma: Node3D = enigmas.guia() if enigmas else null
 	if alvo_enigma:
 		return alvo_enigma
@@ -424,36 +436,21 @@ func _guia() -> Node3D:
 
 func _atualizar_ui() -> void:
 	super._atualizar_ui()
-	if etapa == "ato2-ponte":
-		if not marcas.has("marina"):
-			objetivos.text = "Atravesse o rio com Helena.\nVá até a porta da clínica."
-		else:
-			objetivos.text = "Fusível: %d/1\nAntibióticos: %d/1\n%s" % [
-				int(inventario.get("fusível", 0)), int(inventario.get("antibióticos", 0)),
-				"Volte à porta da clínica." if _tem_suprimentos() else "Procure os suprimentos no pátio da clínica."
-			]
-	else:
-		objetivos.text = "Ouça a gravação no rádio do consultório."
-	enigmas.atualizar_objetivo()
+	if etapa == "ato2-clinica":
+		enigmas.atualizar_objetivo_sobrevivencia()
 	var p := _ponto_perto()
-	if p:
+	if p and botao_acao.text != "Vasculhar [E]":
 		var acoes := {"clinica": "Bater na clínica", "sino": "Examinar o sino", "radio": "Ouvir o rádio", "marina": "Falar com Marina"}
 		var id_ponto := str(p.get_meta("id"))
-		if not id_ponto.contains(":"):
-			botao_acao.text = str(acoes.get(id_ponto, "Interagir")) + " [E]"
-	var g := _guia()
-	if g:
-		var nome := "Ir até a clínica" if etapa == "ato2-ponte" else "Ir até o rádio"
-		if g in itens:
-			nome = "Ir até: " + str(g.get_meta("tipo"))
-		var especial: String = enigmas.nome_guia(g)
-		if especial != "":
-			nome = especial
-		botao_guia.text = "%s · %d m" % [nome, int(round(jogador.position.distance_to(g.position)))]
+		if acoes.has(id_ponto):
+			botao_acao.text = str(acoes[id_ponto]) + " [E]"
 
 
 func _restaurar() -> void:
-	if etapa == "ato2-ponte":
+	if etapa in ["ato2-farmacia", "ato2-casa"]:
+		mundo.criar_submundo(etapa)
+		_explorar()
+	elif etapa == "ato2-ponte":
 		_criar_ponte()
 		_explorar()
 		if tempo <= 0.0 and coletados.is_empty():
@@ -474,5 +471,6 @@ func _mostrar_fim() -> void:
 	var texto := "A clínica voltou a ter energia, e os sobreviventes estão protegidos."
 	if marcas.get("transmitir", false):
 		texto = "A mensagem chegou à estação de trem. Alguém respondeu pelo rádio."
+	audio.narracao.efeito(self, texto, "narracao/radio.ogg" if marcas.get("transmitir", false) else "narracao/gerador.ogg")
 	var col := _abrir_modal("A CLÍNICA", texto + "\n\nPróximo destino: a estação de trem.\nVocê concluiu a abertura do Ato 2.")
 	Estilo.botao(col, "Menu inicial", _menu, true)

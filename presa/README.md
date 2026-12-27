@@ -1,12 +1,12 @@
 # PRESA — Ato 1: Uma noite no posto
 
-RPG zumbi isométrico para PC, em português e em formato paisagem 16:9 (1920 × 1080). No Ato 1, você está sozinho na estrada quando ouve pelo rádio o pedido de ajuda de Helena, que ficou presa em um posto cercado por infectados. O menu também permite jogar o episódio de Lia e Rafa: você e Lia procuram suprimentos, e Rafa precisa do mesmo remédio que Lia.
+RPG zumbi isométrico para PC, em português e em formato paisagem 16:9 (1920 × 1080). No Ato 1, você caminha sozinho pela cidade quando ouve os gritos de Helena, que ficou presa em um posto cercado por infectados. O menu também permite jogar o episódio de Lia e Rafa: você e Lia procuram suprimentos, e Rafa precisa do mesmo remédio que Lia.
 
 ## Ato 1: Uma noite no posto
 
-1. Explore a rua abandonada da cidade e siga pelo norte até o posto. Reúna pelo menos 12 munições e vá até a porta dos fundos. É possível voltar à cidade pelo lado leste do pátio.
+1. Explore o mundo contínuo, que liga a cidade, a estrada do canal, o posto e a ponte até a clínica. Abra o portão da cidade com o teclado numérico, empurre uma caixa para alcançar uma corda e estenda a corda sobre o canal. Use o alarme de um carro para afastar os infectados da entrada do posto. A farmácia, a casa abandonada, o interior do posto e a clínica são submundos. Tomás oferece missões secundárias no caminho.
 2. Converse com Helena e procure materiais na loja, no depósito e na oficina para montar uma cama, acender um lampião e reforçar a porta.
-3. Leve os materiais até Helena para passar a noite. As escolhas determinam como os dois enfrentam o perigo e se descansam juntos para se aquecer. Ao dividir os cobertores, uma sequência de nove ilustrações acompanha a aproximação dos dois. Você pode interromper essa aproximação e apenas descansar.
+3. Leve os materiais até Helena para passar a noite. As escolhas determinam como os dois enfrentam o perigo e se descansam juntos para se aquecer. Você pode interromper essa aproximação e apenas descansar.
 4. Pela manhã, depois de confirmar que estão em segurança, escolha como seguir com Helena até a clínica do outro lado da ponte. Helena tem 36 anos e o protagonista tem 38.
 
 O progresso é salvo automaticamente. Use **Continuar o Ato 1** no menu para retomar.
@@ -14,9 +14,10 @@ O progresso é salvo automaticamente. Use **Continuar o Ato 1** no menu para ret
 | Controle no Ato 1 | Ação |
 | --- | --- |
 | WASD, setas ou clique no chão | Caminhar |
-| Clique em um item | Caminhar até ele e coletá-lo |
+| Clique em um item ou E perto dele | Abrir o inventário para pegar o item |
 | E | Interagir |
-| F | Atirar |
+| V | Usar a faca pelas costas de um infectado distraído |
+| F | Atirar; fora de perigo imediato, pressione duas vezes para confirmar |
 | C | Alternar modo furtivo |
 | Q | Comer |
 | J | Abrir diário de pistas e decisões |
@@ -27,7 +28,13 @@ O progresso é salvo automaticamente. Use **Continuar o Ato 1** no menu para ret
 | Esc | Pausar |
 | F11 | Alternar tela cheia |
 
-Para editar o Ato 1, abra `historia/Ato1.json`. Cada cena contém falas e escolhas; o campo `imagem` indica o arquivo correspondente em `assets/ato1/`. Use imagens em paisagem nos formatos PNG, JPG ou WebP. Um vídeo `.ogv` com o mesmo nome é reproduzido no início da cena. Quando uma imagem ainda não existe, o jogo mostra os retratos e cenários disponíveis. A quantidade de munição necessária pode ser alterada no Inspetor, no nó principal de `scenes/Ato1.tscn`.
+Os itens no chão aparecem com um brilho discreto. O inventário mostra os itens próximos, os equipamentos e a mochila, onde é possível arrastar, usar, equipar ou largar objetos. A arma de fogo faz barulho e atrai infectados; prefira passar despercebido ou distrair os infectados.
+
+Para editar o Ato 1, abra `historia/Ato1.json`. Cada cena contém falas e escolhas. As conversas comuns usam retrato e balão de fala. As cenas importantes mostram uma página de quadrinhos centralizada sobre o jogo, com imagens capturadas do mapa, e acrescentam quadros conforme o diálogo avança. O campo `"captura": true` em uma cena também ativa os quadrinhos.
+
+## Som
+
+Os sons do ambiente predominam e se alternam com trechos suaves de música. Durante uma conversa longa, a música termina e deixa apenas o ambiente. Cada narração toca os efeitos correspondentes ao texto e à imagem. Esses efeitos ficam em `historia/sons-narracao.json`; cada item contém o caminho do áudio dentro de `assets/audio/presa/`, o atraso em segundos e o volume relativo. Uma fala também pode definir seus próprios efeitos no campo `sons`, com o mesmo formato.
 
 ## Enigmas e sobrevivência
 
@@ -36,10 +43,12 @@ Os dois atos têm cinco enigmas obrigatórios:
 | Local | Enigma |
 | --- | --- |
 | Cidade | Reunir pistas dos moradores para abrir o portão trancado. |
-| Pátio do posto | Sintonizar o rádio e decifrar a mensagem de Helena. |
+| Pátio do posto | Soldar os fios do rádio nos terminais corretos, sintonizar e decifrar a mensagem de Helena. |
 | Interior do posto | Girar os canos para ligar o aquecedor antes da noite. |
 | Ponte | Equilibrar as roldanas para liberar as travessias. |
 | Clínica | Distribuir a energia do gerador e escolher quais setores alimentar. |
+
+Todas as senhas são digitadas em um teclado numérico, com o mouse ou o teclado. Há também armários trancados na farmácia e na oficina do posto.
 
 As pistas têm marcadores azuis e ficam guardadas no diário. Cada enigma oferece dicas opcionais, sem penalidade. Errar uma resposta não consome recursos.
 
@@ -75,7 +84,7 @@ A cena é `scenes/Ato2.tscn`, controlada por `scripts/ato1/Ato2.gd`. Os diálogo
 | Cena | O que faz |
 | --- | --- |
 | `scenes/Menu.tscn` | Tela inicial, com o posto ao fundo e o recorde salvo. |
-| `scenes/Ato1.tscn` | Ato 1: coleta de munição, resgate de Helena e noite dentro do posto. |
+| `scenes/Ato1.tscn` | Ato 1: exploração da cidade, resgate de Helena e noite dentro do posto. |
 | `scenes/Ato2.tscn` | Abertura do Ato 2: travessia do rio e chegada à clínica. |
 | `scenes/ZonaIso.tscn` | Episódio completo: reúne mapa, câmera, personagens, suprimentos e infectados. |
 | `scenes/Cenario.tscn` | Posto, estrada, abrigo, veículos, árvores e iluminação. |

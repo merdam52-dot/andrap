@@ -3,6 +3,8 @@ extends CanvasLayer
 ## O progresso fica em zona.marcas e é salvo junto com o jogo.
 
 const Sombrios = preload("res://assets/visual/sombrios/integracao/AssetsSombrios.gd")
+const Teclado = preload("res://scripts/ato1/Teclado.gd")
+const Solda = preload("res://scripts/ato1/SoldaRadio.gd")
 const N := 1
 const L := 2
 const S := 4
@@ -22,13 +24,13 @@ const DADOS := {
 	},
 	"estrada": {
 		"titulo": "A MENSAGEM DE HELENA",
-		"intro": "Helena mudou a senha da porta dos fundos depois que um desconhecido tentou entrar. Ela está transmitindo a nova senha pelo rádio, em código.",
+		"intro": "Helena está transmitindo pelo rádio a senha da porta dos fundos. Solde os fios do rádio abandonado no pátio para conseguir ouvi-la.",
 		"objetivo": "Decifre a mensagem de rádio de Helena.",
-		"sucesso": "Você decifra a palavra ABRIGO. A senha abre a trava da porta dos fundos.",
+		"sucesso": "A trava da porta dos fundos se abre.",
 		"dicas": [
-			"Procure a tabela de frequências e o bilhete sobre o código de Helena no pátio do posto.",
-			"Já escureceu: some 2,3 à frequência do dia. Depois, troque cada letra recebida pela letra anterior no alfabeto.",
-			"Sintonize em 103,5 MHz. A mensagem BCSJHP, voltando uma letra, forma ABRIGO."
+			"Solde cada fio no terminal indicado pelo esquema do rádio, deixando o AUX vazio. Depois, procure a tabela de frequências e o bilhete de Helena no pátio do posto.",
+			"Já escureceu: some 2,3 à frequência do dia. Depois, subtraia 1 de cada número recebido.",
+			"Sintonize em 103,5 MHz. A mensagem 8-3-9-5, subtraindo 1, forma 7-2-8-4."
 		]
 	},
 	"interior": {
@@ -63,6 +65,20 @@ const DADOS := {
 			"Rádio e geladeira consomem 7 kW juntos. Faltam 5 kW. Não ligue o alarme externo.",
 			"Há duas soluções: rádio, geladeira e aquecedor; ou rádio, geladeira, iluminação e monitor."
 		]
+	},
+	"farmacia": {
+		"titulo": "O ARMÁRIO DA FARMÁCIA",
+		"intro": "O armário de medicamentos controlados tem uma fechadura numérica de três algarismos.",
+		"objetivo": "Abra o armário da farmácia.",
+		"sucesso": "O armário se abre. Ainda restam alguns medicamentos nas prateleiras.",
+		"dicas": ["Leia a agenda do farmacêutico e o quadro de plantões.", "Use o número de caixas que restaram, o dia do plantão e a quantidade de frascos entregues.", "O código é 3-1-6."]
+	},
+	"deposito": {
+		"titulo": "O ARMÁRIO DA OFICINA",
+		"intro": "Antônio trancou parte dos materiais neste armário. Na porta há um bilhete: \"A senha é o ano em que abri este posto. Nasci em 1960 e abri o posto 14 anos antes de completar 50 anos.\"",
+		"objetivo": "Abra o armário da oficina.",
+		"sucesso": "Você abre o armário e encontra os materiais guardados por Antônio.",
+		"dicas": ["Calcule em que ano Antônio completou 50 anos.", "Antônio completou 50 anos em 2010. Volte 14 anos.", "A senha é 1996."]
 	}
 }
 
@@ -71,7 +87,9 @@ const PISTAS := {
 	"cidade_lista": ["cidade", "Lista de residentes", "caderno", "Último registro da Rua das Acácias:\nCélia — presente; Jorge — foi para a estação\nMarta — presente; Paulo — presente\nRita — foi para a estação; Luís — presente\nAna — presente"],
 	"cidade_onibus": ["cidade", "Aviso do ponto", "papelao", "Linha 12 — Centro\nLinha 34 — Ponte\nLinha 48 — Estação\n\nEscrito a giz: \"No portão, quem chega sozinho bate 3 vezes. Um grupo bate 4 vezes. Em caso de perigo, bata sem parar.\""],
 	"estrada_frequencia": ["estrada", "Tabela de frequências", "carta", "Rádio do posto:\nDurante o dia: 101,2 MHz.\nDepois que escurece: 2,3 MHz acima da frequência do dia.\nHelena: \"Vou transmitir na frequência da noite.\""],
-	"estrada_codigo": ["estrada", "Código de Helena", "caderno", "Bilhete de Helena: \"Meu pai me ensinou a esconder palavras avançando cada letra uma posição no alfabeto. A vira B, B vira C e Z vira A. Para ler, volte uma posição.\""],
+	"estrada_codigo": ["estrada", "Código de Helena", "caderno", "Bilhete de Helena: \"Meu pai me ensinou a esconder números somando 1 a cada algarismo. 1 vira 2, 2 vira 3. Para ler, subtraia 1 de cada algarismo.\""],
+	"farmacia_agenda": ["farmacia", "Agenda do farmacêutico", "caderno", "Senha do armário:\n1º algarismo: caixas de insulina que restaram.\n2º: dia da semana do meu plantão (segunda = 1, terça = 2...).\n3º: número de frascos que entreguei ontem.\n\nRestaram 3 caixas de insulina."],
+	"farmacia_quadro": ["farmacia", "Quadro de plantões", "carta", "Plantão do farmacêutico: segunda-feira.\nEntregas de ontem: 6 frascos.\nHoje: nenhuma entrega."],
 	"interior_manual": ["interior", "Manual do aquecedor", "caderno", "Manual de Antônio: gire os canos até ligar o botijão, à esquerda da fileira do meio, ao aquecedor, à direita da mesma fileira. Desligue qualquer outro aparelho antes de abrir o gás. Os canos que recebem gás ficam alaranjados."],
 	"ponte_caderno": ["ponte", "Caderno do vigia", "caderno", "Para abrir a travessia, ajuste as roldanas:\n• A roldana A deve ficar uma marca acima da B.\n• A roldana C deve marcar o dobro da B.\nCada roldana vai de 1 a 5."],
 	"ponte_placa": ["ponte", "Placa do contrapeso", "carta", "Placa enferrujada: \"O mecanismo só libera as duas travessias quando a soma das marcas das três roldanas for igual a 9.\""],
@@ -103,6 +121,8 @@ var aviso_sangramento: Control
 var _bloqueios: Array[Rect2] = []
 var _salvamento := 0.0
 var _aviso_frio := false
+var inventario: RefCounted
+var painel: PanelContainer
 
 
 class Tubo extends Button:
@@ -174,6 +194,19 @@ func somar(chave: String, quantidade: int) -> void:
 
 
 func atual() -> String:
+	if z.mundo != null and z.mundo.externo():
+		if str(z.etapa) == "ato2-ponte":
+			var r: String = z.mundo.regiao_em(z.jogador.position)
+			if r == "ponte":
+				return "ponte"
+		match str(z.mundo.regiao_em(z.jogador.position)):
+			"cidade":
+				return "cidade"
+			"canal":
+				return ""
+			"posto":
+				return "estrada"
+		return ""
 	match str(z.etapa):
 		"cidade":
 			return "cidade"
@@ -244,6 +277,15 @@ func preparar_mapa() -> void:
 	iniciar()
 	mirando = false
 	_bloqueios.clear()
+	if z.mundo != null:
+		if inventario != null:
+			inventario.iniciar()
+			inventario.restaurar_largados()
+		if z.mundo.externo():
+			_preparar_mundo()
+			return
+		if z.mundo.submundo():
+			return
 	var id := atual()
 	if id == "":
 		return
@@ -311,8 +353,63 @@ func preparar_mapa() -> void:
 	_atualizar_marcadores()
 
 
+func _preparar_mundo() -> void:
+	var grupos := {
+		"cidade": {
+			"cidade_mural": Vector3(-25.0, 0, -5.0),
+			"cidade_lista": Vector3(-30.0, 0, 5.5),
+			"cidade_onibus": Vector3(-16.5, 0, -3.5),
+			"cache": Vector3(-19.0, 0, 8.0)
+		},
+		"estrada": {
+			"estrada_frequencia": Vector3(8.0, 0, -2.0),
+			"estrada_codigo": Vector3(18.0, 0, 1.0),
+			"cache": Vector3(11.5, 0, 7.5)
+		}
+	}
+	if z.mundo.ato2():
+		grupos["ponte"] = {
+			"ponte_caderno": Vector3(23.5, 0, 4.0),
+			"ponte_placa": Vector3(27.5, 0, -5.0),
+			"mecanismo": Vector3(26.0, 0, 0.0),
+			"cache": Vector3(23.0, 0, -4.0)
+		}
+	for grupo in grupos:
+		for chave in grupos[grupo]:
+			var desejada: Vector3 = grupos[grupo][chave]
+			var pos: Vector3 = z._posicao_livre(desejada)
+			# Mantém as pistas na região planejada, mesmo antes de abrir os portões.
+			var melhor := INF
+			for dx in range(-6, 7):
+				for dz in range(-6, 7):
+					var p := Vector3(roundf(desejada.x * 2) / 2 + dx * 0.5, 0, roundf(desejada.z * 2) / 2 + dz * 0.5)
+					if not z.livre(p) or z.mundo.regiao_em(p) != z.mundo.regiao_em(desejada):
+						continue
+					var ok := true
+					for n in z.pontos + z.itens:
+						if p.distance_to(n.position) < 1.8:
+							ok = false
+							break
+					if ok and p.distance_squared_to(desejada) < melhor:
+						melhor = p.distance_squared_to(desejada)
+						pos = p
+			if PISTAS.has(chave):
+				var dados: Array = PISTAS[chave]
+				_criar_ponto("pista:" + str(chave), str(dados[1]), pos, str(dados[2]), "a9bfd0")
+			elif chave == "cache":
+				if not z.marcas.has("cache_" + str(grupo)):
+					_criar_ponto("cache:" + str(grupo), _nome_cache(grupo), pos, "mochila", "b5c58d")
+			else:
+				_criar_ponto("enigma:" + str(grupo), "Roldanas da ponte", pos, "corrente", "d6b365")
+	_atualizar_marcadores()
+
+
 func _alcancaveis() -> Dictionary:
-	var inicio: Vector2i = z._celula(z.jogador.position)
+	return _alcancaveis_de(z.jogador.position)
+
+
+func _alcancaveis_de(origem: Vector3) -> Dictionary:
+	var inicio: Vector2i = z._celula(origem)
 	var vistos := {inicio: true}
 	var fila: Array[Vector2i] = [inicio]
 	var i := 0
@@ -379,7 +476,7 @@ func _alvo_enigma(id: String) -> Node3D:
 		"cidade":
 			return _buscar("saida_cidade")
 		"estrada":
-			return _buscar("entrada")
+			return _buscar("mundo:radio")
 		"interior":
 			return _buscar("enigma:interior")
 		"ponte":
@@ -429,6 +526,8 @@ func interagir(p: Node3D) -> bool:
 	if id.begins_with("cache:"):
 		_abrir("cache:" + id.trim_prefix("cache:"))
 		return true
+	if id.begins_with("mundo:"):
+		return z.mundo.interagir(p)
 	var bloqueios := {"saida_cidade": "cidade", "entrada": "estrada", "radio": "clinica"}
 	if bloqueios.has(id):
 		var enigma := str(bloqueios[id])
@@ -477,6 +576,10 @@ func atualizar_objetivo() -> void:
 			z.objetivos.text = linha
 		else:
 			z.objetivos.text += "\n" + linha
+	atualizar_objetivo_sobrevivencia()
+
+
+func atualizar_objetivo_sobrevivencia() -> void:
 	if status_sobrevivencia:
 		iniciar()
 		var texto := "Frio %d%%    Bandagens %d    Pedras %d" % [int(z.marcas.get("sv_frio", 0.0)), valor("bandagens"), valor("pedras")]
@@ -485,6 +588,8 @@ func atualizar_objetivo() -> void:
 		if status_sobrevivencia.text != texto:
 			status_sobrevivencia.text = texto
 		status_sobrevivencia.modulate = Color("ef8b70") if bool(z.marcas.get("sv_sangrando", false)) or float(z.marcas.get("sv_frio", 0.0)) >= 80.0 else Color.WHITE
+
+
 
 
 # --- Interface ---
@@ -508,11 +613,58 @@ func _abrir(nova: String) -> void:
 	mensagem = ""
 	raiz.visible = true
 	_render()
+	_som_da_tela(nova)
+
+
+func _som_da_tela(nova: String) -> void:
+	var s = z.audio.narracao
+	var arquivo := ""
+	var texto := nova
+	if nova.begins_with("enigma:"):
+		var id := nova.trim_prefix("enigma:")
+		var sons: Dictionary
+		if resolvido(id):
+			sons = {
+				"cidade": "efeitos/porta-abrir.wav",
+				"estrada": "narracao/tranca.ogg",
+				"interior": "narracao/chama.ogg",
+				"ponte": "narracao/polia.ogg",
+				"clinica": "narracao/gerador.ogg",
+				"farmacia": "efeitos/coleta-remedio.wav",
+				"deposito": "efeitos/coleta-madeira.wav"
+			}
+			texto = str(DADOS[id]["sucesso"])
+		else:
+			sons = {
+				"cidade": "narracao/tranca.ogg",
+				"estrada": "narracao/radio.ogg",
+				"interior": "narracao/vento.ogg",
+				"ponte": "narracao/rio.ogg",
+				"clinica": "narracao/fio.ogg",
+				"farmacia": "narracao/tranca.ogg",
+				"deposito": "efeitos/coleta-papel.wav"
+			}
+			texto = str(DADOS[id]["intro"])
+		arquivo = str(sons.get(id, ""))
+	elif nova.begins_with("pista:"):
+		arquivo = "efeitos/coleta-papel.wav"
+	elif nova.begins_with("cache:"):
+		var sons := {
+			"cidade": "efeitos/coleta-tecido.wav",
+			"estrada": "narracao/tranca.ogg",
+			"interior": "efeitos/coleta-papel.wav",
+			"ponte": "efeitos/coleta-tecido.wav",
+			"clinica": "efeitos/coleta-remedio.wav"
+		}
+		arquivo = str(sons.get(nova.trim_prefix("cache:"), ""))
+	if arquivo != "":
+		s.efeito(self, texto, arquivo, 0.65)
 
 
 func fechar() -> void:
 	if not aberto:
 		return
+	z.audio.narracao.parar(self)
 	aberto = false
 	raiz.visible = false
 	z.fase = z.Fase.EXPLORAR
@@ -528,6 +680,15 @@ func abrir_diario() -> void:
 
 
 func abrir_mochila() -> void:
+	abrir_inventario()
+
+
+func abrir_inventario() -> void:
+	if z.faca != null and z.faca.ativo:
+		return
+	if inventario:
+		inventario.selecionado = ""
+		inventario.origem_selecionada = ""
 	_abrir("mochila")
 
 
@@ -538,11 +699,14 @@ func _input(event: InputEvent) -> void:
 			z.avisar("Você guardou a pedra.")
 			get_viewport().set_input_as_handled()
 		return
+	if Teclado.entrada(self, event):
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE or (event.keycode == KEY_J and tela == "diario") or (event.keycode in [KEY_I, KEY_TAB] and tela == "mochila"):
 			fechar()
 			get_viewport().set_input_as_handled()
-		elif event.keycode in [KEY_E, KEY_F, KEY_C, KEY_Q, KEY_R, KEY_J, KEY_I, KEY_TAB]:
+		elif event.keycode in [KEY_E, KEY_F, KEY_C, KEY_Q, KEY_R, KEY_J, KEY_I, KEY_TAB, KEY_V]:
 			get_viewport().set_input_as_handled()
 	elif event is InputEventJoypadButton and event.pressed:
 		if event.button_index in [JOY_BUTTON_B, JOY_BUTTON_START]:
@@ -626,7 +790,9 @@ func _render() -> void:
 	elif tela == "diario":
 		_render_diario()
 	elif tela == "mochila":
-		_render_mochila()
+		inventario.renderizar()
+	elif tela == "mundo:caixa":
+		_render_caixa()
 	elif tela == "aviso_helena":
 		_titulo("AINDA ESTÁ MUITO FRIO")
 		_texto(conteudo, "Helena: \"A cama está pronta, mas meus pés estão congelando. Você consegue ligar o aquecedor do depósito? Antônio deixou um manual em algum lugar aqui dentro.\"", 26)
@@ -651,6 +817,19 @@ func _render_enigma(id: String) -> void:
 	esquerda.size_flags_stretch_ratio = 1.0
 	var direita := _coluna(corpo, 780)
 	direita.size_flags_stretch_ratio = 1.2
+	if id == "estrada" and not Solda.pronto(self):
+		esquerda.custom_minimum_size.x = 480
+		esquerda.size_flags_stretch_ratio = 1.0
+		direita.custom_minimum_size.x = 960
+		direita.size_flags_stretch_ratio = 2.0
+	if id == "estrada" and not Solda.pronto(self):
+		_texto(esquerda, "ESQUEMA DE LIGAÇÃO", 22, Color("e8c997"))
+		var soldas_atuais: Array = estado(id).get("soldas", [false, false, false, false])
+		for i in Solda.FIOS.size():
+			var fio: Dictionary = Solda.FIOS[i]
+			var marca := "   — soldado" if bool(soldas_atuais[i]) else ""
+			Estilo.texto(esquerda, "%s  →  %s%s" % [fio["nome"], fio["terminal"], marca], 25, Color(str(fio["cor"])))
+		_texto(esquerda, "AUX  →  não conectar", 23, Estilo.SUAVE)
 	_texto(esquerda, "PISTAS ENCONTRADAS", 22, Color("a9bfd0"))
 	var faltam := 0
 	for p in pistas_de(id):
@@ -674,6 +853,8 @@ func _render_enigma(id: String) -> void:
 			_render_ponte(direita)
 		"clinica":
 			_render_energia(direita)
+		"farmacia", "deposito":
+			Teclado.renderizar(self, direita, id)
 	_rodape(id)
 
 
@@ -688,25 +869,19 @@ func _seletor(pai: Node, nome: String, numero: int, minimo: int, maximo: int, mu
 
 
 func _render_codigo(pai: Node) -> void:
-	_texto(pai, "Ajuste os três algarismos do cadeado.", 24)
-	var e := estado("cidade")
-	var h := _linha(pai, 24)
-	for i in 3:
-		_seletor(h, "%dº algarismo" % (i + 1), int(e["digitos"][i]), 0, 9, func(v):
-			e["digitos"][i] = v
-			_mudou()
-		)
-	_botao(pai, "Tentar abrir o cadeado", func():
-		var d: Array = e["digitos"]
-		if int(d[0]) == 5 and int(d[1]) == 4 and int(d[2]) == 3:
-			_concluir("cidade")
-		else:
-			_erro("O cadeado não abre. Confira a ordem dos algarismos no mural.")
-	, true)
+	Teclado.renderizar(self, pai, "cidade")
 
 
 func _render_radio(pai: Node) -> void:
 	var e := estado("estrada")
+	if not bool(e.get("radio_soldado", false)):
+		_texto(pai, "O rádio está com os fios soltos. Selecione um fio e clique no terminal para soldar.", 23)
+		var solda := Solda.new()
+		solda.e = self
+		solda.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		pai.add_child(solda)
+		solda.aviso = _texto(pai, "Não ligue nada ao terminal AUX: ele está danificado.", 20, Estilo.SUAVE)
+		return
 	var f := int(e["frequencia"])
 	_texto(pai, "1. Sintonize o rádio", 25, Color("e8c997"))
 	var h := _linha(pai, 10)
@@ -723,54 +898,9 @@ func _render_radio(pai: Node) -> void:
 	if diferenca != 0:
 		_texto(pai, "O rádio vai de 100,0 a 108,0 MHz.", 20, Estilo.SUAVE)
 		return
-	_cartao(pai, "Helena (rádio)", "\"...se for você, use esta palavra na trava da porta dos fundos:  BCSJHP.  Desculpe pelo código. Alguém tentou entrar antes de você chegar.\"")
-	_texto(pai, "2. Decifre a palavra", 25, Color("e8c997"))
-	if tem_pista("estrada_codigo"):
-		var alfabeto := "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-		for parte in 2:
-			var tabela := GridContainer.new()
-			tabela.columns = 14
-			tabela.add_theme_constant_override("h_separation", 4)
-			tabela.add_theme_constant_override("v_separation", 0)
-			pai.add_child(tabela)
-			for linha in 2:
-				var rotulo := Estilo.texto(tabela, "Recebida" if linha == 0 else "Leitura", 17, Estilo.SUAVE)
-				rotulo.custom_minimum_size.x = 85
-				for j in 13:
-					var indice := parte * 13 + j
-					var letra := alfabeto[(indice + 1) % 26] if linha == 0 else alfabeto[indice]
-					var celula := Estilo.texto(tabela, letra, 19, Color("e8c997") if linha == 0 else Estilo.OSSO)
-					celula.custom_minimum_size.x = 32
-					celula.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var palavra := str(e["palavra"])
-	var mostrada := ""
-	for i in 6:
-		mostrada += (palavra[i] if i < palavra.length() else "_") + "  "
-	var resposta := Estilo.texto(pai, mostrada, 48, Estilo.OSSO, true)
-	resposta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var grade := GridContainer.new()
-	grade.columns = 5
-	grade.add_theme_constant_override("h_separation", 8)
-	grade.add_theme_constant_override("v_separation", 8)
-	pai.add_child(grade)
-	for letra in LETRAS:
-		var b := _botao(grade, str(letra), func():
-			if str(e["palavra"]).length() < 6:
-				e["palavra"] = str(e["palavra"]) + str(letra)
-			_mudou()
-		)
-		b.custom_minimum_size = Vector2(100, 48)
-	var acoes := _linha(pai)
-	_botao(acoes, "Apagar letra", func():
-		e["palavra"] = str(e["palavra"]).left(-1) if str(e["palavra"]).length() > 0 else ""
-		_mudou()
-	)
-	_botao(acoes, "Confirmar palavra", func():
-		if str(e["palavra"]) == "ABRIGO":
-			_concluir("estrada")
-		else:
-			_erro("Essa palavra não abre a trava. Volte uma posição no alfabeto para cada letra recebida.")
-	, true)
+	_cartao(pai, "Helena (rádio)", "\"...se for você, a senha da porta dos fundos é 8-3-9-5. Use a mesma regra do meu bilhete para ler os números. Desculpe pelo código. Alguém tentou entrar antes de você chegar.\"")
+	_texto(pai, "2. Digite a senha na trava", 25, Color("e8c997"))
+	Teclado.renderizar(self, pai, "estrada")
 
 
 func _ajustar_frequencia(delta: int) -> void:
@@ -947,7 +1077,7 @@ func _concluir(id: String) -> void:
 	if resolvido(id):
 		return
 	z.marcas["en_" + id] = true
-	z.audio.tocar("porta-abrir" if id in ["cidade", "estrada", "ponte"] else "ui-confirmar", -8.0)
+	_som_da_tela("enigma:" + id)
 	if id == "ponte":
 		for r in _bloqueios:
 			z.obstaculos.erase(r)
@@ -963,10 +1093,41 @@ func _concluir(id: String) -> void:
 		var fundo := z.mapa.get_node_or_null("FundoIlustrado") as MeshInstance3D
 		if fundo:
 			(fundo.material_override as ShaderMaterial).set_shader_parameter("brilho", 1.3)
+	if id in ["farmacia"]:
+		z.mundo._criar_remedios()
+	elif id == "deposito":
+		z._item("deposito-tabuas", "tabua", 2, Vector3(5.0, 0, -5.0))
+		z._item("deposito-corrente", "corrente", 1, Vector3(6.5, 0, -4.5))
+		z._item("deposito-pilhas", "pilha", 2, Vector3(4.2, 0, -6.5))
+	if z.mundo != null:
+		z.mundo.atualizar_barreiras()
 	mensagem = ""
 	_atualizar_marcadores()
 	z._salvar()
 	_render()
+
+
+func _render_caixa() -> void:
+	_titulo("EMPURRAR A CAIXA")
+	_texto(conteudo, "Leve a caixa até o círculo amarelo, junto ao poste, para alcançar a corda. Desvie do barril. Você também pode empurrar a caixa andando contra ela.", 24)
+	var h := _linha(conteudo, 12)
+	var direcoes := [
+		["↗  Para o fundo", Vector3(0, 0, -1)],
+		["↘  Para a direita", Vector3(1, 0, 0)],
+		["↖  Para a esquerda", Vector3(-1, 0, 0)],
+		["↙  Para a frente", Vector3(0, 0, 1)]
+	]
+	for d in direcoes:
+		var dir: Vector3 = d[1]
+		_botao(h, str(d[0]), func():
+			fechar()
+			z.mundo.empurrar(dir)
+		, false, not z.mundo.pode_empurrar(dir))
+	_botao(conteudo, "Voltar a caixa ao início", func():
+		fechar()
+		z.mundo.reiniciar_caixa()
+	)
+	_rodape()
 
 
 # --- Exploração e escolhas ---
@@ -1117,7 +1278,8 @@ func atualizar(dt: float) -> void:
 	var frio := float(z.marcas.get("sv_frio", 0.0))
 	var externo: bool = z.etapa in ["cidade", "estrada", "ato2-ponte"]
 	if externo:
-		frio += dt * 0.30
+		var protecao := 0.5 if inventario != null and inventario.equipado("corpo") == "casaco" else 1.0
+		frio += dt * 0.30 * protecao
 	elif z.etapa == "interior" and not resolvido("interior"):
 		frio += dt * 0.08
 	else:
@@ -1210,6 +1372,10 @@ func _render_diario() -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	conteudo.add_child(scroll)
 	var v := _coluna(scroll)
+	_texto(v, "MISSÕES", 26, Color("e8c997"))
+	for m in z.mundo.missoes():
+		_cartao(v, "%s — %s%s" % [m[0], m[1], " (concluída)" if m[3] else ""], str(m[2]))
+	_texto(v, "PISTAS", 26, Color("e8c997"))
 	var id := atual()
 	var ordem: Array = []
 	if id != "":
@@ -1271,7 +1437,6 @@ func jogar_pedra(destino: Vector3) -> bool:
 	destino = z._posicao_livre(destino)
 	somar("pedras", -1)
 	mirando = false
-	z.audio.tocar("coleta-corrente", -8.0)
 	var atraidos := 0
 	for inf in z.infectados.get_children():
 		if inf.vivo and not inf.get_meta("decorativo", false) and inf.position.distance_to(destino) < 10.0:

@@ -113,6 +113,9 @@ func _proxima() -> void:
 		return
 	atual = fila.pop_front()
 	texto.text = atual.texto
+	var som = preload("res://scripts/SomNarracao.gd").obter(self)
+	if som != null:
+		som.fala(self, "Narrador" if atual.falante == FalaRomance.Falante.NARRADOR else "Personagem", atual.texto)
 	match atual.falante:
 		FalaRomance.Falante.NPC:
 			falante.text = _nome_npc
@@ -223,6 +226,9 @@ func _atualizar_confianca(delta: int) -> void:
 
 
 func _fechar() -> void:
+	var som = preload("res://scripts/SomNarracao.gd").obter(self)
+	if som != null:
+		som.parar(self)
 	_ocupado = true
 	visible = false
 	atual = null

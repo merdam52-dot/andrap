@@ -58,6 +58,12 @@ var _lampiao: Node3D
 var _barricada: Node3D
 var _ambiente: Environment
 var _sol: DirectionalLight3D
+var mundo: Node
+var faca: Node
+var mundo_restaurar := false
+var botao_faca: Button
+var _recarga_tiro := 0.0
+var _confirmar_tiro := 0.0
 
 const NECESSARIOS := {
 	"papelao": 2, "almofada": 1, "cobertor": 2,
@@ -100,6 +106,7 @@ func _ready() -> void:
 	else:
 		GameState.ato1_continuar = false
 		etapa = "cidade"
+		marcas["mundo_versao"] = 1
 		_criar_cidade()
 		_salvar()
 		mostrar("01")
@@ -122,6 +129,9 @@ func _ponto_cidade(u: float, v: float) -> Vector3:
 
 
 func _criar_cidade(voltando: bool = false) -> void:
+	if mundo != null:
+		mundo.criar()
+		return
 	_limpar_mapa()
 	var dados: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/visual/cidade.json"))
 	_cidade_poligono = PackedVector2Array()
@@ -273,6 +283,9 @@ func _limpar_mapa() -> void:
 
 
 func _criar_estrada() -> void:
+	if mundo != null:
+		mundo.criar()
+		return
 	_limpar_mapa()
 	var cenario: Node3D = preload("res://scenes/Cenario.tscn").instantiate()
 	mapa.add_child(cenario)
@@ -454,9 +467,10 @@ func _criar_interior() -> void:
 	_item("cobertor1", "cobertor", 1, Vector3(-9.8, 0, -1.8))
 	_item("cobertor2", "cobertor", 1, Vector3(-6.5, 0, 1.5))
 	_item("lampiao", "lampiao", 1, Vector3(-5.2, 0, -4.3))
-	_item("pilhas", "pilha", 2, Vector3(8.0, 0, -4.2))
-	_item("tabuas", "tabua", 2, Vector3(5.0, 0, 6.8))
-	_item("corrente", "corrente", 1, Vector3(-1.8, 0, 3.5))
+	if enigmas.resolvido("deposito"):
+		_item("deposito-tabuas", "tabua", 2, Vector3(5.0, 0, -5.0))
+		_item("deposito-corrente", "corrente", 1, Vector3(6.5, 0, -4.5))
+		_item("deposito-pilhas", "pilha", 2, Vector3(4.2, 0, -6.5))
 	_item("sopa", "sopa", 1, Vector3(-9.5, 0, 5.5))
 	_item("caderno", "caderno", 1, Vector3(9.8, 0, -3.0))
 	Sombrios.substituir_item(_cama, "abrigo-cama")
@@ -465,6 +479,7 @@ func _criar_interior() -> void:
 	barricada_ilustrada.position.y = 0.55
 	_atualizar_abrigo()
 	_criar_grade()
+	mundo.preparar_interiores()
 	_aplicar_fundo_sombrio("ato1-posto-interior")
 	enigmas.preparar_mapa()
 
@@ -576,21 +591,16 @@ func _item(id: String, tipo: String, qtd: int, pos: Vector3) -> void:
 		_:
 			Arte.caixa(n, Vector3(0, 0.18, 0), Vector3(0.45, 0.3, 0.35), "8c8c80")
 	var anel := MeshInstance3D.new()
-	var toro := TorusMesh.new()
-	toro.inner_radius = 0.42
-	toro.outer_radius = 0.48
-	anel.mesh = toro
-	anel.material_override = Arte.material(cor, 0.6)
-	anel.scale.y = 0.1
-	anel.position.y = 0.04
+	anel.name = "Destaque"
+	var plano := PlaneMesh.new()
+	plano.size = Vector2(1.15, 1.15)
+	anel.mesh = plano
+	var brilho := ShaderMaterial.new()
+	brilho.shader = preload("res://assets/shaders/destaque_item.gdshader")
+	anel.material_override = brilho
+	anel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	anel.position.y = 0.035
 	n.add_child(anel)
-	var texto := str(NOMES.get(tipo, tipo)).capitalize()
-	if tipo == "municao":
-		texto = "Munição +%d" % qtd
-	elif qtd > 1:
-		texto += " +%d" % qtd
-	var l := Arte.etiqueta(n, texto, 1.0, cor)
-	l.font_size = 32
 	Sombrios.substituir_item(n, tipo)
 	itens.append(n)
 
@@ -618,6 +628,8 @@ func _ponto(id: String, texto: String, pos: Vector3, cor: String) -> Node3D:
 
 
 func livre(p: Vector3) -> bool:
+	if mundo != null and (mundo.externo() or mundo.submundo()):
+		return mundo.livre(p)
 	if etapa == "cidade":
 		var q := Vector2(p.x, p.z)
 		if not Geometry2D.is_point_in_polygon(q, _cidade_poligono):
@@ -641,36 +653,59 @@ func livre(p: Vector3) -> bool:
 func _criar_grade() -> void:
 	grade = AStarGrid2D.new()
 	grade.region = Rect2i(-23, -23, 47, 47)
+	if mundo != null and mundo.externo():
+		grade.region = Rect2i(-68, -22, 157, 45)
 	grade.cell_size = Vector2(0.5, 0.5)
 	grade.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grade.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	grade.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	grade.update()
-	for x in range(-23, 24):
-		for y in range(-23, 24):
+	for x in range(grade.region.position.x, grade.region.end.x):
+		for y in range(grade.region.position.y, grade.region.end.y):
 			grade.set_point_solid(Vector2i(x, y), not livre(Vector3(x * 0.5, 0, y * 0.5)))
 
 
 func _celula(p: Vector3) -> Vector2i:
-	var c := Vector2i(clampi(roundi(p.x * 2), -23, 23), clampi(roundi(p.y * 0 + p.z * 2), -23, 23))
+	var reg := grade.region
+	var c := Vector2i(clampi(roundi(p.x * 2), reg.position.x, reg.end.x - 1), clampi(roundi(p.z * 2), reg.position.y, reg.end.y - 1))
 	if not grade.is_point_solid(c):
 		return c
 	var melhor := c
 	var menor := INF
-	for x in range(-23, 24):
-		for y in range(-23, 24):
-			var v := Vector2i(x, y)
-			if not grade.is_point_solid(v):
-				var d := Vector2(v - c).length_squared()
-				if d < menor:
-					menor = d
-					melhor = v
+	for raio in range(1, 160):
+		if float((raio - 1) * (raio - 1)) > menor:
+			break
+		for x in range(-raio, raio + 1):
+			for y in range(-raio, raio + 1):
+				if absi(x) != raio and absi(y) != raio:
+					continue
+				var v := c + Vector2i(x, y)
+				if grade.is_in_boundsv(v) and not grade.is_point_solid(v):
+					var d := Vector2(v - c).length_squared()
+					if d < menor:
+						menor = d
+						melhor = v
 	return melhor
 
 
 func calcular_caminho(origem: Vector3, destino: Vector3) -> PackedVector3Array:
 	var caminho := grade.get_id_path(_celula(origem), _celula(destino))
 	var resultado := PackedVector3Array()
+	if caminho.is_empty():
+		# Destino bloqueado: segue até o ponto acessível mais próximo dele.
+		var alcance: Dictionary = enigmas._alcancaveis_de(origem)
+		var melhor := Vector2i.ZERO
+		var menor := INF
+		for c in alcance:
+			var p := Vector3(c.x * 0.5, 0, c.y * 0.5)
+			var d := p.distance_squared_to(destino)
+			if d < menor:
+				menor = d
+				melhor = c
+		if menor == INF or melhor == _celula(origem):
+			return resultado
+		destino = Vector3(melhor.x * 0.5, 0, melhor.y * 0.5)
+		caminho = grade.get_id_path(_celula(origem), melhor)
 	for i in range(1, caminho.size()):
 		resultado.append(Vector3(caminho[i].x * 0.5, 0, caminho[i].y * 0.5))
 	if livre(destino):
@@ -710,8 +745,15 @@ func _process(dt: float) -> void:
 		return
 	dt = minf(dt, 0.1)
 	tempo += dt
+	_recarga_tiro = maxf(0.0, _recarga_tiro - dt)
+	_confirmar_tiro = maxf(0.0, _confirmar_tiro - dt)
 	enigmas.atualizar(dt)
 	if fase != Fase.EXPLORAR:
+		return
+	mundo.atualizar(dt)
+	if fase != Fase.EXPLORAR:
+		return
+	if faca.ativo or mundo._movendo_caixa:
 		return
 	var teclado := Vector3.ZERO
 	if Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP):
@@ -729,16 +771,20 @@ func _process(dt: float) -> void:
 	if direcao.length() > 0:
 		pendente = null
 	jogador.atualizar(dt, direcao)
+	if direcao.length() > 0 and mundo.externo() and is_instance_valid(mundo.caixa) and not mundo.feito("mundo_pegou_corda"):
+		var dir := direcao.normalized()
+		var frente := jogador.position + dir * 0.65
+		if mundo._ret_caixa().grow(0.25).has_point(Vector2(frente.x, frente.z)):
+			var delta: Vector3 = mundo.caixa.position - jogador.position
+			var axial := Vector3(signf(delta.x), 0, 0) if absf(delta.x) > absf(delta.z) else Vector3(0, 0, signf(delta.z))
+			if axial.dot(dir) > 0.5 and mundo.pode_empurrar(axial):
+				mundo.empurrar(axial)
 	fome = maxf(0, fome - dt * 0.12)
 	if fome <= 0:
 		vida -= dt * 2
 		if vida <= 0:
 			_morrer("Você ficou fraco demais por causa da fome.")
 			return
-
-	for item in itens.duplicate():
-		if jogador.position.distance_to(item.position) < 0.9:
-			_coletar(item)
 
 	if pendente != null:
 		if not is_instance_valid(pendente) or not pendente.is_inside_tree():
@@ -748,10 +794,14 @@ func _process(dt: float) -> void:
 			pendente = null
 			if alvo in pontos:
 				_interagir_ponto(alvo)
+			elif alvo in itens:
+				enigmas.abrir_inventario()
 
 	var perigo := 0.0
 	for z in infectados.get_children():
 		if z.get_meta("decorativo", false):
+			continue
+		if z.position.distance_to(jogador.position) > 28.0 and z.alerta <= 0.0:
 			continue
 		z.atualizar(dt)
 		if fase != Fase.EXPLORAR:
@@ -759,26 +809,6 @@ func _process(dt: float) -> void:
 		if z.vivo and z.alerta > 0.35:
 			perigo = maxf(perigo, clampf(1.0 - z.position.distance_to(jogador.position) / 8.0, 0, 1))
 	atmosfera.set_shader_parameter("perigo", perigo)
-
-	# Garante que o jogador consiga reunir munição mesmo depois de muitos disparos.
-	if etapa == "cidade" and _cidade_material:
-		_cidade_material.set_shader_parameter("jogador", jogador.global_position)
-	if etapa in ["estrada", "cidade"]:
-		var restante := municao
-		for item in itens:
-			if item.get_meta("tipo") == "municao":
-				restante += int(item.get_meta("qtd"))
-		var outra_area: Array = ["a1", "a2", "a3", "a4", "a5", "a6"] if etapa == "cidade" else ["cidade-municao1", "cidade-municao2"]
-		for id_outra in outra_area:
-			if not id_outra in coletados:
-				restante += 3
-		if restante < municao_necessaria:
-			var numero := 0
-			while "reserva%d" % numero in coletados:
-				numero += 1
-			var id := "reserva%d" % numero
-			_item(id, "municao", 3, _ponto_cidade(0.46, 0.68) if etapa == "cidade" else Vector3(4.0, 0, 7.0))
-			avisar("Você se lembrou de outra caixa de munição perto de onde começou.")
 
 	if mapa:
 		var tela_jogador := camera.unproject_position(jogador.global_position + Vector3(0, 1, 0))
@@ -799,11 +829,15 @@ func _coletar(item: Node3D) -> void:
 			municao += qtd
 		"comida":
 			comida += qtd
-		"remedio":
-			vida = minf(100, vida + 40)
+		"bandagens", "tecido", "pedras":
+			enigmas.somar(tipo, qtd)
+		"faca":
+			inventario[tipo] = int(inventario.get(tipo, 0)) + qtd
+			marcas["faca"] = true
 		_:
 			inventario[tipo] = int(inventario.get(tipo, 0)) + qtd
 	coletados.append(str(item.get_meta("id")))
+	enigmas.inventario.remover_largado(str(item.get_meta("id")))
 	itens.erase(item)
 	if pendente == item:
 		pendente = null
@@ -818,8 +852,8 @@ func _coletar(item: Node3D) -> void:
 		msg = "Caderno do Seu Antônio: ele levou a família para a clínica do outro lado da ponte."
 	elif tipo == "sopa":
 		marcas["sopa"] = true
-	elif tipo == "municao" and municao >= municao_necessaria and municao - qtd < municao_necessaria:
-		msg += "   •   Você já pode ir ao posto."
+	elif tipo == "faca":
+		msg += "   •   Aproxime-se de um infectado por trás e pressione V."
 	if etapa == "interior":
 		_atualizar_abrigo()
 		if completo() and NECESSARIOS.has(tipo):
@@ -849,14 +883,20 @@ func _ponto_perto() -> Node3D:
 
 
 func interagir() -> void:
-	if fase != Fase.EXPLORAR:
+	if fase != Fase.EXPLORAR or faca.ativo:
 		return
 	var p := _ponto_perto()
+	var item: Node3D = enigmas.inventario.item_perto()
+	if item != null and (p == null or jogador.position.distance_to(item.position) <= jogador.position.distance_to(p.position) + 0.3):
+		enigmas.abrir_inventario()
+		return
 	if p:
 		_interagir_ponto(p)
 
 
 func _interagir_ponto(p: Node3D) -> void:
+	if mundo.interagir(p):
+		return
 	if enigmas.interagir(p):
 		return
 	match str(p.get_meta("id")):
@@ -877,9 +917,8 @@ func _interagir_ponto(p: Node3D) -> void:
 			audio.coletar("memoria_cidade", -8.0)
 			avisar("Na mochila há um bilhete: \"Fui procurar minha irmã. Se você encontrar isto, leve o que precisar.\"")
 		"entrada":
-			if municao < municao_necessaria:
-				audio.tocar("ui-erro", -10.0)
-				avisar("Preciso de pelo menos %d munições para chegar ao posto. Tenho %d." % [municao_necessaria, municao])
+			if marcas.has("chegou"):
+				_entrar_interior()
 			else:
 				mostrar("02")
 		"helena":
@@ -904,7 +943,7 @@ func _interagir_ponto(p: Node3D) -> void:
 						falas.append("Ainda sinto frio, mas saber que você está por perto ajuda.")
 					var indice := int(marcas.get("conversas_abrigo", 0))
 					marcas["conversas_abrigo"] = indice + 1
-					avisar("Helena: " + falas[indice % falas.size()])
+					mundo.falar("Helena, 36 anos", falas[indice % falas.size()])
 
 
 func mostrar(id: String) -> void:
@@ -922,8 +961,7 @@ func mostrar(id: String) -> void:
 	_congelar()
 	_cena_atual = id
 	hud.visible = false
-	get_viewport().disable_3d = true
-	dialogo.abrir(dados[id])
+	dialogo.abrir(dados[id], id)
 
 
 func _congelar() -> void:
@@ -940,17 +978,27 @@ func _explorar() -> void:
 	hud.visible = true
 
 
+func _entrar_interior() -> void:
+	marcas["retorno_interior"] = [jogador.position.x, jogador.position.z]
+	etapa = "interior"
+	_criar_interior()
+	_salvar()
+	if marcas.has("chegou"):
+		_explorar()
+	else:
+		mostrar("03")
+
+
 func _dialogo_terminou(acao: String) -> void:
 	match _cena_atual:
+		"mundo":
+			mundo.terminar_conversa(acao)
 		"01":
 			_explorar()
-			avisar("Reúna %d munições. Use C para andar em silêncio perto dos infectados." % municao_necessaria)
+			avisar("Caminhe pela cidade. Use C para andar em silêncio perto dos infectados.")
 		"02":
-			if acao == "entrar" and municao >= municao_necessaria and enigmas.resolvido("estrada"):
-				etapa = "interior"
-				_criar_interior()
-				_salvar()
-				mostrar("03")
+			if acao == "entrar" and enigmas.resolvido("estrada"):
+				_entrar_interior()
 			else:
 				_explorar()
 		"03":
@@ -1074,8 +1122,8 @@ func aplicar_escolha(op: Dictionary) -> void:
 
 
 func resumo() -> String:
-	if etapa in ["estrada", "cidade"]:
-		return "Ato 1   •   Munição %d/%d" % [municao, municao_necessaria]
+	if etapa in ["estrada", "cidade", "farmacia", "casa"]:
+		return "Ato 1   •   " + (mundo.nome_regiao(mundo.regiao_em(jogador.position)) if mundo.externo() else ("Farmácia" if etapa == "farmacia" else "Casa abandonada"))
 	return "Ato 1   •   Conforto de Helena %d/10" % conforto
 
 
@@ -1091,8 +1139,20 @@ func _infectado_alcance() -> Node3D:
 	return melhor
 
 
+func usar_faca() -> void:
+	if fase != Fase.EXPLORAR or faca.ativo:
+		return
+	if faca.tem_faca() and enigmas.inventario.equipado("maos") != "faca":
+		enigmas.inventario.equipar("faca")
+		if enigmas.inventario.equipado("maos") != "faca":
+			avisar("Equipe a faca no inventário [I].")
+			return
+	pendente = null
+	faca.atacar()
+
+
 func atirar() -> void:
-	if fase != Fase.EXPLORAR:
+	if fase != Fase.EXPLORAR or faca.ativo or _recarga_tiro > 0.0:
 		return
 	if municao <= 0:
 		audio.tocar("arma-sem-municao", -6.0)
@@ -1100,6 +1160,17 @@ func atirar() -> void:
 	var z := _infectado_alcance()
 	if z == null:
 		return
+	# Um tiro fora de perigo imediato exige uma segunda confirmação.
+	var perigo_imediato := false
+	for inf in infectados.get_children():
+		if inf.vivo and not inf.get_meta("decorativo", false) and inf.alerta > 0.35 and inf.position.distance_to(jogador.position) < 4.5:
+			perigo_imediato = true
+	if not perigo_imediato and _confirmar_tiro <= 0.0:
+		_confirmar_tiro = 3.0
+		avisar("Você ainda pode evitar o combate. Pressione F novamente para atirar; o barulho atrairá infectados.")
+		return
+	_confirmar_tiro = 0.0
+	_recarga_tiro = 0.8
 	municao -= 1
 	jogador.virar((z.position - jogador.position).normalized(), 1)
 	z.eliminar()
@@ -1109,7 +1180,7 @@ func atirar() -> void:
 	camera.tremor = 0.45
 	audio.tocar("tiro", -3)
 	for outro in infectados.get_children():
-		if outro.vivo and not outro.get_meta("decorativo", false) and outro.position.distance_to(jogador.position) < 9:
+		if outro.vivo and not outro.get_meta("decorativo", false) and outro.position.distance_to(jogador.position) < 18:
 			outro.alertar()
 	avisar("O tiro ecoou. Outros infectados podem ter ouvido.")
 	_salvar()
@@ -1146,6 +1217,8 @@ func _comer() -> void:
 
 
 func _guia() -> Node3D:
+	if mundo != null and (mundo.externo() or mundo.submundo()):
+		return mundo.guia()
 	var alvo_enigma: Node3D = enigmas.guia() if enigmas else null
 	if alvo_enigma:
 		if etapa == "interior":
@@ -1194,7 +1267,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.keycode == KEY_F11:
 			_tela_cheia()
 			return
-	if fase != Fase.EXPLORAR:
+	if fase != Fase.EXPLORAR or faca.ativo:
 		return
 	if enigmas.mirando and event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
@@ -1227,6 +1300,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				interagir()
 			KEY_F:
 				atirar()
+			KEY_V:
+				usar_faca()
 			KEY_C:
 				_alternar_furtivo()
 			KEY_Q:
@@ -1271,6 +1346,14 @@ func _tela_cheia() -> void:
 
 
 func _salvar() -> void:
+	if mundo != null and jogador != null and mapa != null:
+		if mundo.externo():
+			marcas["mundo_pos"] = [jogador.position.x, jogador.position.z]
+		for inf in infectados.get_children():
+			if is_instance_valid(inf) and inf.has_meta("mundo_id") and not inf.vivo:
+				if not marcas.has("mortos"):
+					marcas["mortos"] = {}
+				marcas["mortos"][str(inf.get_meta("mundo_id"))] = true
 	# Durante uma sequência narrativa, o ponto salvo retoma o início daquela etapa.
 	var dados := {
 		"etapa": etapa, "municao": municao, "vida": vida, "fome": fome,
@@ -1301,11 +1384,16 @@ func _carregar() -> bool:
 	inventario = d.get("inventario", {})
 	marcas = d.get("marcas", {})
 	relacionamento = str(d.get("relacionamento", ""))
+	mundo.migrar_salvamento()
+	mundo_restaurar = mundo.externo()
 	return true
 
 
 func _restaurar() -> void:
-	if etapa == "cidade":
+	if etapa in ["farmacia", "casa"]:
+		mundo.criar_submundo(etapa)
+		_explorar()
+	elif etapa == "cidade":
 		_criar_cidade()
 		_explorar()
 		if coletados.is_empty() and tempo <= 0.0:
@@ -1373,6 +1461,15 @@ func _criar_ui() -> void:
 	enigmas = preload("res://scripts/ato1/Enigmas.gd").new()
 	enigmas.z = self
 	add_child(enigmas)
+	mundo = preload("res://scripts/ato1/Mundo.gd").new()
+	mundo.z = self
+	add_child(mundo)
+	enigmas.inventario = preload("res://scripts/ato1/Inventario.gd").new()
+	enigmas.inventario.z = self
+	enigmas.inventario.e = enigmas
+	faca = preload("res://scripts/ato1/Faca.gd").new()
+	faca.z = self
+	add_child(faca)
 	enigmas.status_sobrevivencia = Estilo.texto(col, "", 20, Estilo.SUAVE)
 	var extras := HBoxContainer.new()
 	extras.add_theme_constant_override("separation", 10)
@@ -1421,12 +1518,13 @@ func _criar_ui() -> void:
 	botao_acao = Estilo.botao(baixo, "", interagir, true)
 	botao_guia = Estilo.botao(baixo, "", func(): _ir(_guia()))
 	botao_furtivo = Estilo.botao(baixo, "", _alternar_furtivo)
+	botao_faca = Estilo.botao(baixo, "Faca [V]", usar_faca)
 	botao_tiro = Estilo.botao(baixo, "Atirar [F]", atirar)
 	Estilo.botao(baixo, "Comer [Q]", _comer)
 	Estilo.botao(baixo, "Pausa [Esc]", _pausar)
 	for b in baixo.get_children():
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		b.custom_minimum_size = Vector2(190, 64)
+		b.custom_minimum_size = Vector2(165, 64)
 		b.add_theme_font_size_override("font_size", 22)
 
 	enigmas.aviso_sangramento = preload("res://scripts/ato1/Sangramento.gd").new()
@@ -1466,16 +1564,16 @@ func _atualizar_ui() -> void:
 	var sangrando := bool(marcas.get("sv_sangrando", false))
 	rotulo_vida.text = "Vida %d" % ceili(vida)
 	rotulo_vida.add_theme_color_override("font_color", Color("ff796b") if sangrando else Estilo.SUAVE)
-	if etapa == "cidade":
-		objetivos.text = "Reúna munição: %d/%d\n%s" % [
-			municao, municao_necessaria,
-			"Siga pelo norte da rua até o posto." if municao >= municao_necessaria else "Procure munição na cidade ou siga até o posto."
-		]
-	elif etapa == "estrada":
-		objetivos.text = "Reúna munição: %d/%d\n%s" % [
-			municao, municao_necessaria,
-			"Vá até a porta dos fundos do posto." if municao >= municao_necessaria else "Procure caixas de munição pela estrada."
-		]
+	if mundo.externo() or mundo.submundo():
+		objetivos.text = mundo.objetivo()
+		if mundo.feito("tomas_conheceu"):
+			var secundarias: Array[String] = []
+			if not mundo.feito("tomas_insulina"):
+				secundarias.append("Levar insulina a Tomás")
+			if not mundo.feito("tomas_foto"):
+				secundarias.append("Encontrar a foto de Clara")
+			if not secundarias.is_empty():
+				objetivos.text += "\n\nSecundárias: " + " · ".join(secundarias)
 	elif not etapa.begins_with("ato2-"):
 		objetivos.text = "Cama: papelão %d/2 · almofada %d/1\nCobertores: %d/2\nLuz: lampião %d/1 · pilhas %d/2\nProteção: tábuas %d/2 · corrente %d/1\nConforto de Helena: %d/10\n%s" % [
 			int(inventario.get("papelao", 0)), int(inventario.get("almofada", 0)), int(inventario.get("cobertor", 0)),
@@ -1483,33 +1581,38 @@ func _atualizar_ui() -> void:
 			int(inventario.get("tabua", 0)), int(inventario.get("corrente", 0)), conforto,
 			("Volte até Helena no depósito." if enigmas.resolvido("interior") else "Os materiais estão prontos.") if completo() else "Leve os materiais para Helena."
 		]
-	if not etapa.begins_with("ato2-"):
+		if not enigmas.resolvido("deposito"):
+			objetivos.text += "\nTábuas, corrente e pilhas estão no armário da oficina."
 		enigmas.atualizar_objetivo()
+	if mundo.externo() or mundo.submundo():
+		enigmas.atualizar_objetivo_sobrevivencia()
 	aviso.visible = _tempo_aviso > 0 and fase == Fase.EXPLORAR
 	var p := _ponto_perto()
-	botao_acao.visible = p != null
-	if p:
-		var acoes := {"entrada": "Entrar no posto", "helena": "Falar com Helena", "saida_cidade": "Ir ao posto", "cidade": "Ir à cidade", "memoria_cidade": "Examinar mochila"}
+	var item: Node3D = enigmas.inventario.item_perto()
+	var usar_item := item != null and (p == null or jogador.position.distance_to(item.position) <= jogador.position.distance_to(p.position) + 0.3)
+	botao_acao.visible = p != null or usar_item
+	if usar_item:
+		botao_acao.text = "Vasculhar [E]"
+	elif p:
+		var acoes := {"entrada": "Entrar no posto", "helena": "Falar com Helena", "saida_cidade": "Abrir portão", "cidade": "Ir à cidade", "memoria_cidade": "Examinar mochila"}
 		botao_acao.text = str(acoes.get(str(p.get_meta("id")), "Interagir")) + " [E]"
 		var id_ponto := str(p.get_meta("id"))
 		if id_ponto.begins_with("pista:"):
 			botao_acao.text = "Ler pista [E]"
-		elif id_ponto.begins_with("cache:"):
+		elif id_ponto.begins_with("cache:") or id_ponto.begins_with("enigma:"):
 			botao_acao.text = "Examinar [E]"
-		elif id_ponto.begins_with("enigma:"):
-			botao_acao.text = "Examinar [E]"
+		elif id_ponto.begins_with("mundo:"):
+			botao_acao.text = str(p.get_meta("acao")) + " [E]"
 	var g := _guia()
-	botao_guia.visible = g != null and p == null
+	botao_guia.visible = g != null and not botao_acao.visible
 	if g:
-		var nome := "Ir até o posto"
-		if etapa == "interior":
-			nome = "Ir até Helena"
-		if g in itens:
-			nome = "Ir até: " + str(NOMES.get(str(g.get_meta("tipo")), "item"))
+		var nome: String = mundo.nome_guia(g)
 		var especial: String = enigmas.nome_guia(g)
 		if especial != "":
 			nome = especial
 		botao_guia.text = "%s · %d m" % [nome, int(round(jogador.position.distance_to(g.position)))]
+	botao_faca.visible = faca.tem_faca()
+	botao_faca.disabled = faca.ativo or faca.alvo() == null
 	botao_furtivo.text = "Furtivo [C]: " + ("sim" if jogador.furtivo else "não")
 	botao_tiro.disabled = municao <= 0 or _infectado_alcance() == null
 	var tamanho := ui.size
@@ -1523,6 +1626,8 @@ func avisar(msg: String) -> void:
 	if aviso:
 		aviso.text = msg
 		_tempo_aviso = 4.0
+		if is_instance_valid(audio) and audio.narracao:
+			audio.narracao.aviso(self, msg)
 
 
 func _abrir_modal(titulo: String, texto: String) -> VBoxContainer:
@@ -1572,6 +1677,12 @@ func _morrer(motivo: String) -> void:
 	fase = Fase.FIM
 	jogador.parar()
 	var col := _abrir_modal("VOCÊ NÃO VOLTOU", motivo + "\nVocê pode tentar novamente a partir do último ponto salvo.")
+	if motivo.contains("fome"):
+		audio.narracao.efeito(self, motivo, "narracao/fome.ogg")
+	elif motivo.contains("frio"):
+		audio.narracao.efeito(self, motivo, "narracao/vento.ogg")
+	elif motivo.contains("sangramento"):
+		audio.narracao.efeito(self, motivo, "narracao/coracao.ogg")
 	Estilo.botao(col, "Tentar novamente", func():
 		if _carregar():
 			vida = maxf(vida, 60.0)
@@ -1594,6 +1705,7 @@ func _mostrar_fim() -> void:
 	elif relacionamento == "calma":
 		final = "Helena caminha ao seu lado. Vocês decidiram dar tempo ao que começaram a sentir."
 	var col := _abrir_modal("FIM DO ATO 1", final + "\n\nPróximo destino: a clínica do outro lado da ponte.")
+	audio.narracao.efeito(self, final, "narracao/passos.ogg")
 	Estilo.botao(col, "Continuar — Ato 2: a clínica", func():
 		_salvar()
 		GameState.ato1_continuar = true

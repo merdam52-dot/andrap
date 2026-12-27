@@ -1,0 +1,797 @@
+{
+  "falas": {
+    "Fazia onze dias que você não ouvia uma voz que não fosse a sua. A noite chegava, e você precisava encontrar um lugar para se abrigar.": [
+      [
+        "narracao/noite.ogg",
+        0,
+        1
+      ]
+    ],
+    "Entre os carros abandonados, alguns infectados vagam pela rua. A farmácia do outro lado ainda parece ter alguma coisa nas prateleiras.": [
+      [
+        "efeitos/infectado-gemido-01.wav",
+        0,
+        0.65
+      ],
+      [
+        "narracao/arrastar.ogg",
+        1.2,
+        0.6
+      ]
+    ],
+    "Você empurra a porta. Ela se abre apenas o suficiente para você passar.": [
+      [
+        "efeitos/porta-abrir.wav",
+        0,
+        1
+      ]
+    ],
+    "Do lado de fora, alguma coisa arrasta os pés junto à parede. Os dois ficam em silêncio até o som se afastar.": [
+      [
+        "narracao/arrastar.ogg",
+        0,
+        0.8
+      ],
+      [
+        "efeitos/infectado-gemido-02.wav",
+        0.3,
+        0.35
+      ]
+    ],
+    "No depósito, Helena segura o rádio contra o peito. Há marcas de lápis na parede: quatro dias contados desde que ela se escondeu ali.": [
+      [
+        "narracao/radio.ogg",
+        0,
+        0.45
+      ]
+    ],
+    "Ela observa você em silêncio, ainda sem saber se pode confiar no desconhecido que acabou de entrar.": [
+      [
+        "narracao/madeira.ogg",
+        0,
+        0.55
+      ]
+    ],
+    "Você percorre a loja com a mochila nas costas. As prateleiras estão quase vazias, e o balcão acumula poeira.": [
+      [
+        "narracao/passos-madeira.ogg",
+        0,
+        0.8
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        0.2,
+        0.35
+      ]
+    ],
+    "Vocês se ajoelham no chão frio e estendem os cobertores sobre o papelão e a almofada do banco do carro.": [
+      [
+        "efeitos/coleta-papel.wav",
+        0,
+        0.8
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        0.6,
+        0.9
+      ]
+    ],
+    "O lampião acende com um pequeno estalo. Pela primeira vez desde que você entrou, dá para ver o depósito inteiro.": [
+      [
+        "narracao/lampiao.ogg",
+        0,
+        1
+      ]
+    ],
+    "Helena se enrola no cobertor claro e segura uma caneca com as duas mãos. Você se senta diante dela, com o lampião entre vocês.": [
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.8
+      ],
+      [
+        "narracao/caneca.ogg",
+        0.8,
+        0.7
+      ],
+      [
+        "narracao/chama.ogg",
+        0.2,
+        0.5
+      ]
+    ],
+    "Helena ri baixinho e divide a sopa em duas canecas.": [
+      [
+        "narracao/sopa.ogg",
+        0.0,
+        0.9
+      ]
+    ],
+    "No meio da noite, três batidas fortes sacodem a porta lateral reforçada com tábuas. Vocês se levantam imediatamente.": [
+      [
+        "narracao/batidas.ogg",
+        0,
+        1.3
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        1.3,
+        0.5
+      ]
+    ],
+    "A garrafa se quebra no pátio. Os passos se afastam da porta e seguem o som.": [
+      [
+        "narracao/vidro.ogg",
+        0,
+        1.2
+      ],
+      [
+        "narracao/afastando.ogg",
+        0.7,
+        0.8
+      ]
+    ],
+    "Você dispara pela janela e afasta os infectados que pressionavam a porta. O eco se espalha pelo pátio.": [
+      [
+        "efeitos/tiro-interno-01.wav",
+        0,
+        1.2
+      ],
+      [
+        "efeitos/infectado-alerta.wav",
+        0.5,
+        0.5
+      ]
+    ],
+    "Helena segura a barra da própria jaqueta até o último passo desaparecer.": [
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.7
+      ],
+      [
+        "narracao/afastando.ogg",
+        0.3,
+        0.6
+      ]
+    ],
+    "O vento entra pelas frestas da janela. A geada já cobre o vidro por dentro.": [
+      [
+        "narracao/vento.ogg",
+        0,
+        1
+      ]
+    ],
+    "Vocês se deitam lado a lado sobre a cama improvisada, ainda vestidos, e dividem o cobertor marrom. O lampião ilumina a porta presa pela corrente.": [
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.9
+      ],
+      [
+        "efeitos/coleta-corrente.wav",
+        1.1,
+        0.35
+      ],
+      [
+        "narracao/chama.ogg",
+        0.5,
+        0.5
+      ]
+    ],
+    "Lá fora, algumas sombras atravessam a neve. Helena puxa o cobertor e sorri, cansada.": [
+      [
+        "narracao/neve.ogg",
+        0,
+        0.65
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        1.3,
+        0.7
+      ]
+    ],
+    "Helena estende a mão por cima do cobertor. Você entrelaça os dedos nos dela, devagar.": [
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.65
+      ]
+    ],
+    "O sorriso de Helena desaparece aos poucos. Uma lágrima escorre até o travesseiro.": [
+      [
+        "narracao/suspiro.ogg",
+        0,
+        0.65
+      ]
+    ],
+    "Você enxuga a lágrima com o polegar e deixa a mão repousar no rosto dela. Helena inclina a cabeça contra a sua palma.": [
+      [
+        "narracao/respiracao.ogg",
+        0,
+        0.65
+      ]
+    ],
+    "Helena fecha os olhos e encosta a testa na sua. Por um instante, vocês dividem a mesma respiração sob o cobertor.": [
+      [
+        "narracao/respiracao.ogg",
+        0,
+        0.8
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.35
+      ]
+    ],
+    "Você se afasta um pouco, e Helena ajeita o próprio cobertor. Nenhum dos dois precisa dar explicações.": [
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.8
+      ]
+    ],
+    "Helena se aproxima primeiro. Os lábios de vocês se encontram num beijo tímido, que logo se torna mais demorado.": [
+      [
+        "narracao/beijo.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "Ela segura o cobertor junto ao peito. Quando se afastam, continua tão perto que você sente o calor da respiração dela.": [
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.7
+      ],
+      [
+        "narracao/respiracao.ogg",
+        0.5,
+        0.65
+      ]
+    ],
+    "Ela volta a beijar você, agora sorrindo.": [
+      [
+        "narracao/beijo.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "Um estalo seco interrompe o silêncio. Uma mão pálida se espalma contra o vidro da janela.": [
+      [
+        "narracao/estalo.ogg",
+        0,
+        1.2
+      ]
+    ],
+    "Vocês prendem a respiração e olham para a janela. As unhas do infectado riscam a geada, uma vez, duas vezes.": [
+      [
+        "narracao/unhas.ogg",
+        0,
+        1
+      ],
+      [
+        "narracao/coracao.ogg",
+        0,
+        0.5
+      ]
+    ],
+    "Depois de alguns segundos intermináveis, a mão escorrega para fora do vidro. Os passos se perdem na neve.": [
+      [
+        "narracao/neve.ogg",
+        0,
+        0.8
+      ],
+      [
+        "narracao/vento.ogg",
+        0.3,
+        0.35
+      ]
+    ],
+    "Helena se aproxima e você passa o braço ao redor dos ombros dela. Ela fecha os olhos, encostada em você.": [
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.8
+      ],
+      [
+        "narracao/suspiro.ogg",
+        0.6,
+        0.5
+      ]
+    ],
+    "A luz do lampião diminui. Vocês descansam de mãos dadas enquanto as primeiras sombras da madrugada passam longe da janela.": [
+      [
+        "narracao/apagar.ogg",
+        0,
+        0.8
+      ],
+      [
+        "narracao/vento.ogg",
+        0.4,
+        0.4
+      ]
+    ],
+    "Helena adormece com a mão na sua. Você permanece acordado mais um pouco, ouvindo a respiração tranquila dela, até que ela desperta e assume a vigia.": [
+      [
+        "narracao/respiracao.ogg",
+        0,
+        0.7
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        2.5,
+        0.5
+      ]
+    ],
+    "Vocês ajeitam os cobertores e deixam um espaço confortável entre os dois. Helena se acomoda para dormir, e você fica de vigia perto da porta.": [
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.9
+      ],
+      [
+        "narracao/passos-madeira.ogg",
+        0.8,
+        0.5
+      ]
+    ],
+    "Mais tarde, um ruído na janela faz você levantar a cabeça. Uma sombra passa pelo vidro e desaparece. A porta continua trancada.": [
+      [
+        "narracao/janela.ogg",
+        0,
+        1
+      ],
+      [
+        "efeitos/coleta-corrente.wav",
+        1.2,
+        0.3
+      ]
+    ],
+    "Algumas horas depois, Helena acorda e assume a vigia para que você também durma.": [
+      [
+        "narracao/relogio.ogg",
+        0,
+        0.5
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        1.2,
+        0.8
+      ]
+    ],
+    "Pela primeira vez naquela noite, só se ouve o vento.": [
+      [
+        "narracao/vento.ogg",
+        0,
+        1
+      ]
+    ],
+    "Você permanece de vigia ao lado de Helena, que dorme sob o mesmo cobertor. O lampião ilumina a porta reforçada.": [
+      [
+        "narracao/respiracao.ogg",
+        0,
+        0.6
+      ],
+      [
+        "narracao/chama.ogg",
+        0,
+        0.6
+      ]
+    ],
+    "Você permanece de vigia enquanto Helena dorme. Seu próprio cobertor está dobrado ao lado da porta reforçada.": [
+      [
+        "narracao/respiracao.ogg",
+        0,
+        0.6
+      ],
+      [
+        "narracao/madeira.ogg",
+        1,
+        0.4
+      ]
+    ],
+    "Ao amanhecer, você para junto à porta aberta. A luz da manhã entra no depósito, e Helena espera do outro lado com o rádio na mão.": [
+      [
+        "narracao/manha.ogg",
+        0,
+        1
+      ],
+      [
+        "narracao/radio.ogg",
+        1.5,
+        0.2
+      ]
+    ],
+    "Do lado de fora do posto, sob a luz da manhã, Helena segura as suas mãos.": [
+      [
+        "narracao/manha.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "Sob a cobertura do posto, Helena apoia a mão no seu ombro. Vocês trocam um beijo carinhoso, agora sem o medo da noite anterior.": [
+      [
+        "narracao/beijo.ogg",
+        0,
+        0.8
+      ],
+      [
+        "narracao/manha.ogg",
+        0.5,
+        0.4
+      ]
+    ],
+    "Vocês deixam o posto quando o sol já ilumina a estrada. Helena leva o rádio, e você ajusta as alças da mochila com o lampião guardado.": [
+      [
+        "narracao/passos.ogg",
+        0,
+        0.8
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        0.4,
+        0.6
+      ]
+    ],
+    "...clínica... ponte... se alguém estiver ouvindo, não atravessem depois do anoitecer...": [
+      [
+        "narracao/radio.ogg",
+        0,
+        1
+      ]
+    ],
+    "Helena entrelaça os dedos nos seus antes de vocês chegarem à estrada.": [
+      [
+        "narracao/passos.ogg",
+        0,
+        0.6
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.4
+      ]
+    ],
+    "Fim do Ato 1.": [
+      [
+        "narracao/fim.ogg",
+        0,
+        0.7
+      ]
+    ],
+    "O rio corre escuro sob a ponte. Do outro lado, uma cruz desbotada marca a fachada da clínica.": [
+      [
+        "narracao/rio.ogg",
+        0,
+        1
+      ]
+    ],
+    "Você bate na porta da clínica. Uma pequena janela se abre, e uma mulher de cabelos grisalhos observa os dois.": [
+      [
+        "narracao/batidas-leves.ogg",
+        0,
+        1
+      ],
+      [
+        "narracao/tranca.ogg",
+        0.8,
+        0.6
+      ]
+    ],
+    "Marina destranca a porta e abraça Helena por um instante, depois estende a mão para você.": [
+      [
+        "narracao/tranca.ogg",
+        0,
+        1
+      ],
+      [
+        "efeitos/porta-abrir.wav",
+        0.5,
+        0.7
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        1.3,
+        0.5
+      ]
+    ],
+    "Helena ajusta o rádio sobre a mesa. Entre os chiados, surge a voz de um homem cansado.": [
+      [
+        "narracao/radio.ogg",
+        0,
+        1
+      ]
+    ],
+    "Marina, se alguém chegar, diga que fui até a estação de trem. Tem gente presa lá. Não atravessem a ponte depois do anoitecer: o sino da estação toca à noite e traz os infectados para o rio.": [
+      [
+        "narracao/radio.ogg",
+        0,
+        0.55
+      ]
+    ],
+    "Helena transmite os nomes dos dois e pede que Antônio espere na estação. Alguns segundos depois, o rádio responde com três batidas curtas.": [
+      [
+        "narracao/radio-batidas.ogg",
+        0,
+        1
+      ]
+    ],
+    "O gerador volta a funcionar. As luzes da enfermaria acendem, fracas, e Marina fecha os olhos por um momento.": [
+      [
+        "narracao/gerador.ogg",
+        0,
+        1
+      ]
+    ],
+    "Do outro lado da cidade, um sino toca uma única vez, embora ainda seja dia.": [
+      [
+        "narracao/sino.ogg",
+        0,
+        1
+      ]
+    ],
+    "Fim da abertura do Ato 2.": [
+      [
+        "narracao/fim.ogg",
+        0,
+        0.7
+      ]
+    ],
+    "Perto da tenda do abrigo, uma mulher guarda um rádio no colo. Quando ouve seus passos, ela se levanta.": [
+      [
+        "narracao/passos.ogg",
+        0,
+        0.7
+      ],
+      [
+        "efeitos/coleta-tecido.wav",
+        1.8,
+        0.6
+      ]
+    ],
+    "Helena está tentando encaixar um fio solto no rádio. Desta vez, ela não se levanta assustada quando você chega.": [
+      [
+        "narracao/fio.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "Por um instante, uma melodia fraca sai do alto-falante. Helena fica imóvel, escutando.": [
+      [
+        "narracao/radio-musica.ogg",
+        0,
+        0.9
+      ]
+    ],
+    "A luz do fim da tarde ilumina o rosto de Helena. O rádio toca baixinho ao lado dela.": [
+      [
+        "narracao/radio-musica.ogg",
+        0,
+        0.6
+      ],
+      [
+        "narracao/manha.ogg",
+        0,
+        0.3
+      ]
+    ],
+    "Helena se aproxima e apoia a mão no seu ombro. Vocês trocam um beijo carinhoso, enquanto o rádio continua tocando baixinho.": [
+      [
+        "narracao/beijo.ogg",
+        0,
+        0.8
+      ],
+      [
+        "narracao/radio-musica.ogg",
+        0.6,
+        0.5
+      ]
+    ],
+    "Ao amanhecer, Rafa deixa uma marca na porta do abrigo: o caminho seguro até a ponte. Lia guarda o bilhete.": [
+      [
+        "narracao/manha.ogg",
+        0,
+        0.8
+      ],
+      [
+        "efeitos/coleta-papel.wav",
+        1.5,
+        0.6
+      ]
+    ],
+    "Antes do amanhecer, a oficina está vazia. Lia evita olhar para a porta. Vocês seguem sozinhos para a ponte.": [
+      [
+        "narracao/vento.ogg",
+        0,
+        0.9
+      ]
+    ],
+    "Lia dorme com a mochila nos braços. Na estrada, ela caminha alguns passos atrás de você.": [
+      [
+        "narracao/passos.ogg",
+        0,
+        0.7
+      ]
+    ]
+  },
+  "avisos": {
+    "Você chegou ao pátio do posto.": [
+      [
+        "narracao/vento.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "A cidade está em silêncio.": [
+      [
+        "narracao/noite.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "Na mochila há um bilhete:": [
+      [
+        "efeitos/coleta-papel.wav",
+        0,
+        0.8
+      ]
+    ],
+    "Você está sangrando!": [
+      [
+        "narracao/coracao.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "Você está com muito frio.": [
+      [
+        "narracao/vento.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "Você comeu alguma coisa.": [
+      [
+        "narracao/comer.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "A pedra bate no chão.": [
+      [
+        "narracao/pedra.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "O alarme parou.": [
+      [
+        "efeitos/infectado-gemido-03.wav",
+        0,
+        0.8
+      ]
+    ],
+    "Você arrastou a caixa": [
+      [
+        "narracao/madeira.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "A caixa chegou ao poste.": [
+      [
+        "efeitos/coleta-madeira.wav",
+        0,
+        0.8
+      ]
+    ],
+    "Você encontrou o fusível": [
+      [
+        "efeitos/coleta-corrente.wav",
+        0,
+        0.8
+      ]
+    ],
+    "Os antibióticos da ambulância": [
+      [
+        "efeitos/coleta-remedio.wav",
+        0,
+        0.8
+      ]
+    ],
+    "Carta de Antônio:": [
+      [
+        "efeitos/coleta-papel.wav",
+        0,
+        0.8
+      ]
+    ],
+    "A barreira da travessia": [
+      [
+        "efeitos/coleta-corrente.wav",
+        0,
+        0.8
+      ]
+    ],
+    "O sino está amarrado": [
+      [
+        "efeitos/corda.wav",
+        0,
+        0.8
+      ]
+    ],
+    "Uma estante caída bloqueia": [
+      [
+        "narracao/madeira.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "O porta-retrato está vazio.": [
+      [
+        "efeitos/coleta-papel.wav",
+        0,
+        0.8
+      ]
+    ],
+    "A tampa se abre com um estrondo.": [
+      [
+        "narracao/metal.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "Helena divide a refeição": [
+      [
+        "narracao/sopa.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "Você divide os suprimentos": [
+      [
+        "efeitos/coleta-tecido.wav",
+        0,
+        0.8
+      ]
+    ],
+    "Você leva as pedras e os panos.": [
+      [
+        "narracao/pedra.ogg",
+        0,
+        0.8
+      ]
+    ]
+  },
+  "observacoes": {
+    "A maior parte das prateleiras foi saqueada.": [
+      [
+        "efeitos/infectado-gemido-03.wav",
+        0,
+        0.8
+      ]
+    ],
+    "Ainda há pratos na mesa.": [
+      [
+        "narracao/caneca.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "O canal é fundo demais": [
+      [
+        "narracao/rio.ogg",
+        0,
+        0.8
+      ]
+    ],
+    "Tem infectados demais na entrada.": [
+      [
+        "efeitos/infectado-gemido-01.wav",
+        0,
+        0.8
+      ]
+    ]
+  }
+}

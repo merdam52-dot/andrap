@@ -140,5 +140,59 @@
     "file": "abrigo/abrigo-barricada.webp",
     "world_width": 2.2,
     "bottom_padding": 0.0625
+  },
+  "faca": {
+    "name": "Faca",
+    "file": "itens/faca.webp",
+    "world_width": 0.65,
+    "bottom_padding": 0.06
+  },
+  "bandagens": {
+    "name": "Bandagem",
+    "file": "itens/bandagens.webp",
+    "world_width": 0.6,
+    "bottom_padding": 0.06
+  },
+  "tecido": {
+    "name": "Tecido",
+    "file": "itens/tecido.webp",
+    "world_width": 0.65,
+    "bottom_padding": 0.06
+  },
+  "pedras": {
+    "name": "Pedras",
+    "file": "itens/pedras.webp",
+    "world_width": 0.6,
+    "bottom_padding": 0.06
+  },
+  "corda": {
+    "name": "Corda",
+    "file": "itens/corda.webp",
+    "world_width": 0.8,
+    "bottom_padding": 0.06
+  },
+  "casaco": {
+    "name": "Casaco de inverno",
+    "file": "itens/casaco.webp",
+    "world_width": 0.85,
+    "bottom_padding": 0.06
+  },
+  "insulina": {
+    "name": "Insulina",
+    "file": "itens/insulina.webp",
+    "world_width": 0.55,
+    "bottom_padding": 0.06
+  },
+  "fotografia": {
+    "name": "Fotografia de Clara",
+    "file": "itens/fotografia.webp",
+    "world_width": 0.6,
+    "bottom_padding": 0.06
+  },
+  "pistola": {
+    "name": "Pistola",
+    "file": "itens/pistola.webp",
+    "world_width": 0.6,
+    "bottom_padding": 0.06
   }
 }

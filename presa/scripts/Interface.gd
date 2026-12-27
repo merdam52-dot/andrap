@@ -279,6 +279,9 @@ func _proxima_fala() -> void:
 
 	var fala: Dictionary = _falas.pop_front()
 	var col := _painel_modal()
+	var som = preload("res://scripts/SomNarracao.gd").obter(self)
+	if som != null:
+		som.fala(self, str(fala["quem"]), str(fala["texto"]))
 	var cor := Color("d9ad70")
 	if fala["quem"] == "Rafa":
 		cor = Color("a8bdb0")
@@ -327,6 +330,10 @@ func mostrar_morte() -> void:
 func mostrar_final() -> void:
 	var dados := Episodio1.final()
 	var col := _painel_modal(true)
+	var som = preload("res://scripts/SomNarracao.gd").obter(self)
+	if som != null:
+		var primeiro := str(dados["texto"]).split("\n")[0]
+		som.fala(self, "Narrador", primeiro)
 	Estilo.texto(col, "FIM DO EPISÓDIO 1", 28, Estilo.SUAVE, true)
 	Estilo.paragrafo(col, dados["titulo"], 48)
 	Estilo.paragrafo(col, dados["texto"], 27)

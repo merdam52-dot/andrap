@@ -1,53 +1,33 @@
 {
   "01": {
-    "titulo": "Sozinho na estrada",
+    "titulo": "Uma cidade em silêncio",
     "imagem": "ato1-01-estrada",
     "falas": [
       {
         "quem": "Narrador",
-        "texto": "Você caminha sozinho pela estrada coberta de neve, entre carros abandonados. Ao longe, a cobertura do posto aparece sob o céu cinzento."
-      },
-      {
-        "quem": "Narrador",
-        "texto": "Fazia onze dias que você não ouvia uma voz que não fosse a sua. O rádio chiava apenas para fazer companhia."
-      },
-      {
-        "quem": "Helena (rádio)",
-        "texto": "Alguém está me ouvindo? Meu nome é Helena. Estou trancada no posto da estrada velha. Tem infectados em volta de tudo."
+        "texto": "Fazia onze dias que você não ouvia uma voz que não fosse a sua. A noite chegava, e você precisava encontrar um lugar para se abrigar."
       },
       {
         "quem": "Você, 38 anos",
-        "texto": "Estou ouvindo, Helena. Eu costumava parar nesse posto com o caminhão. Minha munição acabou; vou procurar algumas caixas e seguir até aí."
-      },
-      {
-        "quem": "Helena (rádio)",
-        "texto": "A porta dos fundos ainda funciona. Bata três vezes. Vou manter este rádio ligado enquanto a bateria aguentar."
-      },
-      {
-        "quem": "Helena (rádio)",
-        "texto": "E... obrigada por responder. Eu já estava falando só para não esquecer o som da minha voz."
+        "texto": "Quase sem munição. É melhor atravessar a cidade sem chamar a atenção."
       },
       {
         "quem": "Narrador",
-        "texto": "Antes do posto, você atravessa uma rua abandonada da cidade. Entre os carros e as barricadas, talvez ainda haja suprimentos."
+        "texto": "Entre os carros abandonados, alguns infectados vagam pela rua. A farmácia do outro lado ainda parece ter alguma coisa nas prateleiras."
       }
     ]
   },
   "02": {
-    "titulo": "Munição suficiente",
+    "titulo": "A porta dos fundos",
     "imagem": "ato1-02-municao",
     "falas": [
       {
-        "quem": "Narrador",
-        "texto": "Agachado ao lado de um carro enferrujado, você conta as munições dentro da mochila. O posto continua do outro lado da estrada."
-      },
-      {
         "quem": "Você, 38 anos",
-        "texto": "Tenho o suficiente para abrir caminho. Se eu fizer barulho, todos eles vão saber que cheguei."
+        "texto": "Helena? Sou eu. Ouvi você gritando lá da cidade."
       },
       {
-        "quem": "Helena (rádio)",
-        "texto": "A maioria está na frente. Contorne pela lateral direita e venha pelos fundos. Estou esperando."
+        "quem": "Helena (atrás da porta)",
+        "texto": "Estou aqui. A porta já está destrancada. Entre rápido, antes que eles voltem."
       }
     ],
     "escolhas": [
@@ -71,7 +51,7 @@
     "falas": [
       {
         "quem": "Narrador",
-        "texto": "Você bate três vezes. A porta se abre apenas o suficiente para você passar."
+        "texto": "Você empurra a porta. Ela se abre apenas o suficiente para você passar."
       },
       {
         "quem": "Helena, 36 anos",
@@ -183,6 +163,10 @@
       {
         "quem": "Helena, 36 anos",
         "texto": "Pode deixar. Vou separar o que já temos aqui."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Um infectado entrou pela janela da oficina. Não fiz barulho para ele não me encontrar. Antônio guardou tábuas, a corrente e as pilhas no armário de lá."
       }
     ]
   },
