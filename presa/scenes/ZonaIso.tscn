@@ -1,0 +1,76 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/ZonaIso.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/Cenario.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/Jogador.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/Lia.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/Rafa.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/Infectado.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/Suprimento.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/CameraIso.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/Audio.gd" id="9"]
+
+[node name="ZonaIso" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Cenario" parent="." instance=ExtResource("2")]
+
+[node name="Jogador" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 5.5)
+
+[node name="Lia" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 5.0)
+
+[node name="Rafa" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 6.5)
+
+[node name="CameraIso" type="Camera3D" parent="."]
+script = ExtResource("8")
+alvo = NodePath("../Jogador")
+
+[node name="Abrigo" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 5.5)
+
+[node name="Suprimentos" type="Node3D" parent="."]
+
+[node name="ComidaNoCarro" parent="Suprimentos" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0, 1.0)
+tipo = "comida"
+quantidade = 1
+
+[node name="RemedioNoPosto" parent="Suprimentos" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6.4)
+tipo = "remedios"
+quantidade = 1
+
+[node name="ComidaNaEstrada" parent="Suprimentos" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 0, 0.0)
+tipo = "comida"
+quantidade = 1
+
+[node name="Municao" parent="Suprimentos" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -4.0)
+tipo = "municao"
+quantidade = 1
+
+[node name="ComidaEscondida" parent="Suprimentos" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 6.0)
+tipo = "comida"
+quantidade = 1
+
+[node name="Infectados" type="Node3D" parent="."]
+
+[node name="Infectado1" parent="Infectados" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -4.5)
+
+[node name="Infectado2" parent="Infectados" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, 2.0)
+
+[node name="Infectado3" parent="Infectados" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -6.5)
+
+[node name="Infectado4" parent="Infectados" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 3.0)
+
+[node name="Audio" type="Node" parent="."]
+script = ExtResource("9")

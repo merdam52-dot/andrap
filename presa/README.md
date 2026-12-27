@@ -1,0 +1,62 @@
+# PRESA — Episódio 1: O posto
+
+RPG zumbi isométrico para celular, em português. Você e Lia procuram suprimentos em um posto abandonado. Os infectados escutam seus passos, e um sobrevivente chamado Rafa precisa do mesmo remédio que Lia.
+
+## Abrir e jogar no Godot
+
+1. Instale o [Godot 4.3 ou mais recente](https://godotengine.org/download), versão Standard. Não é necessário instalar .NET.
+2. Baixe ou clone este repositório.
+3. No gerenciador de projetos do Godot, clique em **Importar** e selecione `presa/project.godot`.
+4. Abra o projeto e pressione **F5** para iniciar pelo menu.
+
+## Como jogar
+
+- Toque ou arraste no chão para caminhar. Toque em um suprimento para ir até ele e coletá-lo.
+- Ative **Furtivo** para andar mais devagar e fazer menos barulho.
+- Abra **Mochila** para comer, dividir comida com Lia ou usar um remédio.
+- **Atirar** elimina um infectado próximo, mas o barulho atrai outros.
+- Encontre o remédio no posto, converse com Rafa perto da oficina e volte ao abrigo com Lia.
+- No computador, também é possível usar WASD ou as setas. Espaço e Enter avançam as falas.
+
+## Cenas
+
+| Cena | O que faz |
+| --- | --- |
+| `scenes/Menu.tscn` | Tela inicial, com o posto ao fundo e o recorde salvo. |
+| `scenes/ZonaIso.tscn` | Episódio completo: reúne mapa, câmera, personagens, suprimentos e infectados. |
+| `scenes/Cenario.tscn` | Posto, estrada, abrigo, veículos, árvores e iluminação. |
+| `scenes/Jogador.tscn` | Sobrevivente controlado pelo jogador. |
+| `scenes/Lia.tscn` | Companheira que segue o jogador e avisa sobre perigos. |
+| `scenes/Rafa.tscn` | Sobrevivente com quem você toma uma decisão. |
+| `scenes/Infectado.tscn` | Infectado que vagueia, escuta e persegue. |
+| `scenes/Suprimento.tscn` | Item coletável: comida, remédio ou munição. |
+
+## Por onde começar a aprender
+
+1. Abra `scenes/ZonaIso.tscn`, selecione **CameraIso** e altere **Zoom** no Inspetor. O script é `scripts/CameraIso.gd`.
+2. Selecione um suprimento ou infectado e mova-o no mapa. Os valores exportados aparecem no Inspetor.
+3. Edite as falas em `scripts/Episodio1.gd`.
+4. Leia `scripts/ZonaIso.gd`, que controla o ciclo: introdução → exploração → encontro → retorno ao abrigo → final.
+5. Veja `scripts/GameState.gd`: é um **Autoload**, ou seja, fica disponível em todas as cenas e guarda inventário, saúde e confiança.
+
+O cenário e os modelos são gerados por código ao carregar as cenas. A anotação `@tool` permite vê-los também no editor. Para mudar o mapa, edite `scripts/Cenario.gd`; para mudar a aparência dos personagens, edite `scripts/Personagem.gd`. A interface é criada por `scripts/Interface.gd`.
+
+## Rodar pelo terminal e exportar para a web
+
+```bash
+godot --path presa
+```
+
+No Godot, use **Projeto → Exportar → Web**. Na primeira vez, instale os modelos de exportação pelo próprio Godot. A predefinição Web já está configurada sem threads, o que facilita hospedar o jogo em um servidor estático.
+
+```bash
+mkdir -p presa/build/web
+godot --headless --path presa --export-release Web "$PWD/presa/build/web/index.html"
+python3 -m http.server 8080 --directory presa/build/web
+```
+
+Abra `http://localhost:8080`. Para Android, adicione uma predefinição Android em **Projeto → Exportar** e configure o SDK do Android.
+
+## Créditos
+
+Modelos e sons criados para este projeto. Fontes Bebas Neue e DM Sans distribuídas sob a SIL Open Font License; as licenças estão em `assets/fonts/`.
