@@ -67,6 +67,7 @@ void fragment() {
 	painel.offset_right = 350
 	painel.offset_top = 26
 	painel.offset_bottom = 26
+	painel.grow_vertical = Control.GROW_DIRECTION_END
 
 	var linha := HBoxContainer.new()
 	linha.add_theme_constant_override("separation", 16)
@@ -85,6 +86,7 @@ void fragment() {
 	linha.add_child(col)
 	titulo = Estilo.texto(col, "VOCÊ ESTÁ SANGRANDO!", 44, Color("fff0e8"), true)
 	detalhe = Estilo.paragrafo(col, "", 21, Color("ffe0d6"))
+	detalhe.custom_minimum_size.x = 580
 
 	acao = Estilo.botao(col, "", tratar, true)
 	acao.custom_minimum_size = Vector2(0, 46)
@@ -183,7 +185,8 @@ func _atualizar(dt: float) -> void:
 		detalhe.text = texto
 	if acao.text != botao:
 		acao.text = botao
-	painel.offset_bottom = painel.offset_top + painel.get_combined_minimum_size().y
+	painel.size = Vector2(700, 0)
+	painel.position = Vector2((z.hud.size.x - painel.size.x) * 0.5, 26)
 	marcador.queue_redraw()
 
 
