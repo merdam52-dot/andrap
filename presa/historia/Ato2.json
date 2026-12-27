@@ -1,0 +1,242 @@
+{
+  "a2-01": {
+    "titulo": "A ponte",
+    "imagem": "",
+    "ao_vivo": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "O rio corre escuro sob a ponte. Do outro lado, uma cruz desbotada marca a fachada da clínica."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Ainda estou pensando naquele café que te prometi.",
+        "se": "namoro"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Vou cobrar assim que encontrarmos duas xícaras inteiras.",
+        "se": "namoro"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Que bom que você veio comigo.",
+        "se": "calma"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Eu também estou feliz de estar aqui.",
+        "se": "calma"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Se eu começar a reclamar dos meus pés, me lembra que a cama do posto era pior.",
+        "se": "amizade"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Combinado. Mas não fala mal do nosso hotel.",
+        "se": "amizade"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "O rádio repetiu a mesma mensagem três vezes. É uma gravação."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "A ponte principal é mais larga, mas tem infectados perto dela. A passarela da direita parece mais tranquila."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Vou logo atrás de você. Se precisar, a gente atravessa em silêncio."
+      }
+    ]
+  },
+  "a2-02": {
+    "titulo": "A porta da clínica",
+    "imagem": "",
+    "ao_vivo": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Você bate na porta da clínica. Uma pequena janela se abre, e uma mulher de cabelos grisalhos observa os dois."
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "Mostrem as mãos. ... Desculpem. Aqui a gente aprendeu a desconfiar primeiro."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Eu sou Helena. Ele me tirou do posto da estrada velha. Ouvimos uma transmissão daqui."
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "Sou Marina, médica. Entrem... não, ainda não. Preciso de ajuda antes de abrir esta porta."
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "O gerador parou, e os remédios precisam continuar gelados. Antônio deixou um fusível no galpão, à esquerda. Os antibióticos ficaram na ambulância."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Antônio, o dono do posto?",
+        "se": "caderno"
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "Ele mesmo. Trouxe a família até aqui. Depois saiu sozinho para procurar quem estava chamando pelo rádio.",
+        "se": "caderno"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "A gente busca os dois. Segure a porta."
+      }
+    ]
+  },
+  "a2-03": {
+    "titulo": "Dentro da clínica",
+    "imagem": "",
+    "ao_vivo": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Marina destranca a porta e abraça Helena por um instante, depois estende a mão para você."
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "Obrigada. A família de Antônio está descansando nos fundos. Faz dois dias que ninguém dorme direito."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Você precisa descansar também."
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "Vou descansar quando esse rádio parar de repetir a voz dele. Ele deixou outra gravação no consultório. Talvez vocês entendam melhor do que eu."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Vamos ouvir."
+      }
+    ]
+  },
+  "a2-04": {
+    "titulo": "A gravação de Antônio",
+    "imagem": "",
+    "ao_vivo": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Helena ajusta o rádio sobre a mesa. Entre os chiados, surge a voz de um homem cansado."
+      },
+      {
+        "quem": "Gravação de Antônio",
+        "texto": "Marina, se alguém chegar, diga que fui até a estação de trem. Tem gente presa lá. Não atravessem a ponte depois do anoitecer: o sino da estação toca à noite e traz os infectados para o rio."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "A estação de trem... Uma das seis pessoas que ouvi pelo rádio disse que estava escondida lá."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Encontrei o caderno dele no posto. Ele escreveu que faria qualquer coisa para manter a família segura.",
+        "se": "caderno"
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "A transmissão da clínica alcança a estação. Mas, se eu ligar o gerador e transmitir com toda a força, posso atrair os infectados que estão perto do rio."
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "Só tenho combustível para uma escolha hoje. O que vocês fariam?"
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Transmitir para a estação e avisar Antônio",
+        "acao": "transmitir",
+        "resposta": [
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Antônio e as pessoas da estação precisam saber que ainda tem alguém aqui. Vamos transmitir."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Eu consigo mandar uma mensagem curta e desligar antes que o som se espalhe muito."
+          },
+          {
+            "quem": "Dra. Marina, 52 anos",
+            "texto": "Então prepare o rádio. Vou reforçar as janelas."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Usar o gerador para proteger a clínica",
+        "acao": "proteger",
+        "resposta": [
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Tem gente ferida aqui. Hoje, vamos usar a energia para proteger a clínica e conservar os remédios."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Concordo. Amanhã podemos ir até a estação e levar a notícia pessoalmente."
+          },
+          {
+            "quem": "Dra. Marina, 52 anos",
+            "texto": "Obrigada. Vou guardar a gravação para a família dele."
+          }
+        ],
+        "conforto": 0
+      }
+    ]
+  },
+  "a2-05": {
+    "titulo": "O sino ao longe",
+    "imagem": "",
+    "ao_vivo": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Helena transmite os nomes dos dois e pede que Antônio espere na estação. Alguns segundos depois, o rádio responde com três batidas curtas.",
+        "se": "transmitir"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Três batidas... igual ao sinal que usei no posto. Alguém ouviu.",
+        "se": "transmitir"
+      },
+      {
+        "quem": "Narrador",
+        "texto": "O gerador volta a funcionar. As luzes da enfermaria acendem, fracas, e Marina fecha os olhos por um momento.",
+        "se": "proteger"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Pelo menos hoje essas pessoas vão dormir sem sentir tanto frio.",
+        "se": "proteger"
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Do outro lado da cidade, um sino toca uma única vez, embora ainda seja dia."
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "Esse sino nunca tocou antes do anoitecer."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Então alguém está tentando chamar a atenção."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Amanhã vamos até a estação de trem descobrir quem é."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Fim da abertura do Ato 2."
+      }
+    ]
+  }
+}

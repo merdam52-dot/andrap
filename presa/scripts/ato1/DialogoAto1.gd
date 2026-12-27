@@ -23,6 +23,11 @@ var opcoes: Array = []
 var cena := {}
 var zona: Node3D
 var _cache := {}
+var preto: ColorRect
+var historico: Array[String] = []
+var painel_historico: PanelContainer
+var texto_historico: RichTextLabel
+var _animacao: Tween
 
 
 func _ready() -> void:
@@ -30,7 +35,7 @@ func _ready() -> void:
 	raiz = Estilo.raiz(self)
 	raiz.mouse_filter = Control.MOUSE_FILTER_STOP
 
-	var preto := ColorRect.new()
+	preto = ColorRect.new()
 	preto.color = Color("11130f")
 	preto.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	raiz.add_child(preto)
@@ -109,7 +114,52 @@ func _ready() -> void:
 	pular_video.offset_top = 30
 	pular_video.offset_bottom = 94
 	pular_video.visible = false
+	_criar_historico()
 	visible = false
+
+
+func _criar_historico() -> void:
+	var b := Estilo.botao(raiz, "Histórico [H]", alternar_historico)
+	b.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	b.offset_left = -236
+	b.offset_right = -36
+	b.offset_top = 108
+	b.offset_bottom = 164
+	b.add_theme_font_size_override("font_size", 21)
+
+	painel_historico = PanelContainer.new()
+	painel_historico.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	painel_historico.offset_left = 360
+	painel_historico.offset_right = -360
+	painel_historico.offset_top = 100
+	painel_historico.offset_bottom = -100
+	painel_historico.add_theme_stylebox_override("panel", Estilo.caixa(Color(0.035, 0.04, 0.035, 0.98), Color("b89c70"), 28))
+	raiz.add_child(painel_historico)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 16)
+	painel_historico.add_child(col)
+	Estilo.texto(col, "HISTÓRICO DA CONVERSA", 38, Color("e8c997"), true)
+	texto_historico = RichTextLabel.new()
+	texto_historico.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	texto_historico.add_theme_font_size_override("normal_font_size", 25)
+	texto_historico.add_theme_color_override("default_color", Estilo.OSSO)
+	col.add_child(texto_historico)
+	Estilo.botao(col, "Fechar [H]", alternar_historico, true)
+	painel_historico.visible = false
+
+
+func alternar_historico() -> void:
+	painel_historico.visible = not painel_historico.visible
+	if painel_historico.visible:
+		texto_historico.text = "\n\n".join(historico)
+		_rolar_historico()
+
+
+func _rolar_historico() -> void:
+	await get_tree().process_frame
+	if is_instance_valid(texto_historico):
+		var barra := texto_historico.get_v_scroll_bar()
+		barra.value = barra.max_value
 
 
 func _imagem() -> TextureRect:
@@ -140,6 +190,12 @@ func abrir(dados: Dictionary) -> void:
 			opcoes.append(op)
 	titulo.text = str(dados.get("titulo", ""))
 	var nome := str(dados.get("imagem", ""))
+	var ao_vivo := bool(dados.get("ao_vivo", false))
+	preto.color = Color(0.02, 0.025, 0.02, 0.25) if ao_vivo else Color("11130f")
+	fundo.visible = not ao_vivo
+	if _animacao and _animacao.is_valid():
+		_animacao.kill()
+	fundo.scale = Vector2.ONE
 	var imagem = _carregar("res://assets/ato1/%s.png" % nome)
 	for extensao in ["jpg", "jpeg", "webp"]:
 		if imagem == null:
@@ -147,6 +203,12 @@ func abrir(dados: Dictionary) -> void:
 	if imagem != null:
 		fundo.texture = imagem
 		fundo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		retrato_h.visible = false
+		retrato_p.visible = false
+		fundo.pivot_offset = raiz.size * 0.5
+		_animacao = create_tween()
+		_animacao.tween_property(fundo, "scale", Vector2(1.035, 1.035), 18.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	elif ao_vivo:
 		retrato_h.visible = false
 		retrato_p.visible = false
 	else:
@@ -221,6 +283,9 @@ func _proxima() -> void:
 	var fala: Dictionary = fila.pop_front()
 	falante.text = str(fala.get("quem", "Narrador"))
 	texto.text = str(fala.get("texto", ""))
+	historico.append(falante.text + "\n" + texto.text)
+	if historico.size() > 100:
+		historico.pop_front()
 	continuar.visible = true
 	var quem := str(fala.get("quem", ""))
 	retrato_h.modulate = Color.WHITE if quem.begins_with("Helena,") or quem == "Narrador" else Color(0.68, 0.68, 0.68)
@@ -230,7 +295,7 @@ func _proxima() -> void:
 
 
 func avancar() -> void:
-	if not visible:
+	if not visible or (painel_historico and painel_historico.visible):
 		return
 	if fila.is_empty() and not opcoes.is_empty():
 		return
@@ -279,6 +344,14 @@ func _clicar_fundo(event: InputEvent) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_H or (event.keycode == KEY_ESCAPE and painel_historico.visible):
+			alternar_historico()
+			get_viewport().set_input_as_handled()
+			return
+	if painel_historico.visible:
+		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:

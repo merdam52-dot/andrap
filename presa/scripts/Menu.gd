@@ -56,7 +56,8 @@ func _ready() -> void:
 	Estilo.paragrafo(info, "WASD ou clique para andar · E para interagir · C para andar em silêncio · F para atirar", 22, Estilo.SUAVE)
 
 	if FileAccess.file_exists(GameState.ARQUIVO_ATO1):
-		Estilo.botao(direita, "Continuar o Ato 1", _iniciar.bind("res://scenes/Ato1.tscn", true), true)
+		var segundo := _salvo_no_ato2()
+		Estilo.botao(direita, "Continuar o Ato 2" if segundo else "Continuar o Ato 1", _iniciar.bind("res://scenes/Ato2.tscn" if segundo else "res://scenes/Ato1.tscn", true), true)
 		Estilo.botao(direita, "Novo jogo — Ato 1", _iniciar.bind("res://scenes/Ato1.tscn", false))
 	else:
 		Estilo.botao(direita, "Começar o Ato 1", _iniciar.bind("res://scenes/Ato1.tscn", false), true)
@@ -70,8 +71,15 @@ func _ready() -> void:
 
 var _iniciando := false
 
+func _salvo_no_ato2() -> bool:
+	if not FileAccess.file_exists(GameState.ARQUIVO_ATO1):
+		return false
+	var d = JSON.parse_string(FileAccess.get_file_as_string(GameState.ARQUIVO_ATO1))
+	return d is Dictionary and str(d.get("etapa", "")).begins_with("ato2")
+
+
 func _jogar() -> void:
-	_iniciar("res://scenes/Ato1.tscn", FileAccess.file_exists(GameState.ARQUIVO_ATO1))
+	_iniciar("res://scenes/Ato2.tscn" if _salvo_no_ato2() else "res://scenes/Ato1.tscn", FileAccess.file_exists(GameState.ARQUIVO_ATO1))
 
 
 func _iniciar(caminho: String, continuar: bool) -> void:

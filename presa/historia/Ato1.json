@@ -93,11 +93,11 @@
       },
       {
         "quem": "Você, 38 anos",
-        "texto": "Tenho 38 anos e passei boa parte da vida dirigindo por esta estrada. Conheço uma saída pela ponte."
+        "texto": "Passei vinte anos dirigindo caminhão por esta estrada. Conheço uma saída pela ponte."
       },
       {
         "quem": "Helena, 36 anos",
-        "texto": "Eu tenho 36. Consertava rádios... esse aqui foi o que me salvou. Meu pai dizia que, enquanto alguém transmite, ainda existe alguém do outro lado."
+        "texto": "Eu consertava rádios... esse aqui foi o que me salvou. Meu pai dizia que, enquanto alguém transmite, ainda existe alguém do outro lado."
       },
       {
         "quem": "Você, 38 anos",
@@ -174,6 +174,11 @@
     "titulo": "Uma cama improvisada",
     "imagem": "ato1-06-cama",
     "falas": [
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "O cobertor que você me trouxe já ajudou. Agora seus dedos também estão tremendo. Senta um pouco depois de terminar?",
+        "se": "cobertor_entregue"
+      },
       {
         "quem": "Narrador",
         "texto": "Vocês colocam o papelão sob a almofada do banco do carro e estendem os cobertores longe da porta."
@@ -389,6 +394,16 @@
         "texto": "Eles foram embora. Obrigada por não ter desistido de vir até aqui."
       },
       {
+        "quem": "Helena, 36 anos",
+        "texto": "Você economizou munição com aquela garrafa. Amanhã ela pode fazer falta na estrada.",
+        "se": "desvio"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Ainda estou com o barulho do tiro na cabeça. Mas a porta resistiu.",
+        "se": "fez_disparo"
+      },
+      {
         "quem": "Você, 38 anos",
         "texto": "Eu disse que vinha."
       },
@@ -480,7 +495,13 @@
       },
       {
         "quem": "Narrador",
-        "texto": "Você permanece de vigia enquanto Helena dorme. O lampião ilumina a porta reforçada, que continua fechada."
+        "texto": "Você permanece de vigia ao lado de Helena, que dorme sob o mesmo cobertor. O lampião ilumina a porta reforçada.",
+        "se": "juntos"
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Você permanece de vigia enquanto Helena dorme. Seu próprio cobertor está dobrado ao lado da porta reforçada.",
+        "se": "separados"
       },
       {
         "quem": "Você, 38 anos",
@@ -606,6 +627,16 @@
         "texto": "Vocês deixam o posto quando o sol já ilumina a estrada. Helena leva o rádio, e você guarda o lampião na mochila."
       },
       {
+        "quem": "Helena, 36 anos",
+        "texto": "Deixei algumas tábuas e uma lata de água perto da porta. Se outra pessoa precisar passar a noite aqui, vai encontrar alguma ajuda.",
+        "se": "sem_caderno"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Antes de sair, deixei um bilhete no depósito: tem água no fundo da loja e a porta fecha por dentro. Se outra pessoa precisar passar a noite aqui, vai encontrar.",
+        "se": "caderno"
+      },
+      {
         "quem": "Rádio",
         "texto": "...clínica... ponte... se alguém estiver ouvindo, não atravessem depois do anoitecer..."
       },
@@ -620,6 +651,21 @@
       {
         "quem": "Helena, 36 anos",
         "texto": "Se o caminho estiver ruim, a gente decide junto o que fazer."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Helena entrelaça os dedos nos seus antes de vocês chegarem à estrada.",
+        "se": "namoro"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Me dá a mochila um pouco? Amigos também dividem o peso.",
+        "se": "amizade"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Vamos com calma. Estou falando da estrada também.",
+        "se": "calma"
       },
       {
         "quem": "Você, 38 anos",

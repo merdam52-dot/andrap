@@ -359,9 +359,10 @@ func _atualizar_abrigo() -> void:
 	if _cama == null:
 		return
 	var pronto := etapa in ["noite", "manha", "fim"]
-	_cama.visible = pronto
-	_lampiao.visible = pronto
-	_barricada.visible = pronto
+	# Os materiais reunidos aparecem no depósito enquanto o jogador prepara o abrigo.
+	_cama.visible = pronto or (int(inventario.get("papelao", 0)) >= 2 and int(inventario.get("almofada", 0)) >= 1 and int(inventario.get("cobertor", 0)) >= 2)
+	_lampiao.visible = pronto or (int(inventario.get("lampiao", 0)) >= 1 and int(inventario.get("pilha", 0)) >= 2)
+	_barricada.visible = pronto or (int(inventario.get("tabua", 0)) >= 2 and int(inventario.get("corrente", 0)) >= 1)
 	if etapa in ["manha", "fim"]:
 		_sol.light_color = Color("ffe0b0")
 		_sol.light_energy = 1.15
@@ -643,6 +644,10 @@ func _coletar(item: Node3D) -> void:
 		marcas["sopa"] = true
 	elif tipo == "municao" and municao >= municao_necessaria and municao - qtd < municao_necessaria:
 		msg += "   •   Você já pode ir ao posto."
+	if etapa == "interior":
+		_atualizar_abrigo()
+		if completo() and NECESSARIOS.has(tipo):
+			msg += "   •   Todos os materiais estão prontos. Volte até Helena."
 	avisar(msg)
 	_salvar()
 
@@ -685,12 +690,20 @@ func _interagir_ponto(p: Node3D) -> void:
 					_salvar()
 					mostrar("06")
 				else:
-					var falas := [
-						"Ainda sinto frio, mas saber que você está por perto ajuda.",
-						"Na oficina tem papelão e uma almofada no carro. Na loja, vi cobertores.",
-						"Se encontrar tábuas, podemos reforçar a porta lateral também.",
-					]
-					avisar("Helena: " + falas[int(tempo) % falas.size()])
+					var falas: Array[String] = []
+					if int(inventario.get("lampiao", 0)) < 1 or int(inventario.get("pilha", 0)) < 2:
+						falas.append("Vi um lampião perto do balcão da loja. As pilhas devem estar na oficina.")
+					if int(inventario.get("papelao", 0)) < 2 or int(inventario.get("almofada", 0)) < 1 or int(inventario.get("cobertor", 0)) < 2:
+						falas.append("Na oficina tem papelão e uma almofada no carro. Na loja, vi cobertores.")
+					if int(inventario.get("tabua", 0)) < 2 or int(inventario.get("corrente", 0)) < 1:
+						falas.append("Precisamos de tábuas e de uma corrente para reforçar a porta.")
+					if marcas.has("cobertor_entregue"):
+						falas.append("Obrigada pelo cobertor. Não precisei nem pedir.")
+					else:
+						falas.append("Ainda sinto frio, mas saber que você está por perto ajuda.")
+					var indice := int(marcas.get("conversas_abrigo", 0))
+					marcas["conversas_abrigo"] = indice + 1
+					avisar("Helena: " + falas[indice % falas.size()])
 
 
 func mostrar(id: String) -> void:
@@ -788,6 +801,12 @@ func condicao(c: String) -> bool:
 			return conforto >= 9
 		"conforto_baixo":
 			return conforto < 9
+		"namoro", "calma", "amizade":
+			return relacionamento == c
+		"separados":
+			return not marcas.has("juntos")
+		"sem_caderno":
+			return not marcas.has("caderno")
 	return bool(marcas.get(c, false))
 
 
@@ -800,6 +819,7 @@ func aplicar_escolha(op: Dictionary) -> void:
 		"brusco":
 			marcas["brusco"] = true
 		"disparo":
+			marcas["fez_disparo"] = true
 			municao = maxi(0, municao - 3)
 			audio.tocar("tiro", -3)
 		"garrafa":
@@ -1229,10 +1249,15 @@ func _mostrar_fim() -> void:
 	elif relacionamento == "calma":
 		final = "Helena caminha ao seu lado. Vocês decidiram dar tempo ao que começaram a sentir."
 	var col := _abrir_modal("FIM DO ATO 1", final + "\n\nPróximo destino: a clínica do outro lado da ponte.")
+	Estilo.botao(col, "Continuar — Ato 2: a clínica", func():
+		_salvar()
+		GameState.ato1_continuar = true
+		_trocar("res://scenes/Ato2.tscn")
+	, true)
 	Estilo.botao(col, "Jogar o Ato 1 novamente", func():
 		GameState.ato1_continuar = false
 		_trocar("res://scenes/Ato1.tscn")
-	, true)
+	)
 	Estilo.botao(col, "Menu inicial", _menu)
 
 

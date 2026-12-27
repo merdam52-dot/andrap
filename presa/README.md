@@ -43,12 +43,21 @@ Para editar o Ato 1, abra `historia/Ato1.json`. Cada cena contém falas e escolh
 - Toque no botão **Helena** para caminhar até ela, perto da tenda do abrigo, e iniciar uma conversa. Você também pode tocar diretamente nela no mapa.
 - No computador, também é possível usar WASD ou as setas. Espaço e Enter avançam as falas.
 
+Durante os diálogos, pressione **H** para ler o histórico da conversa.
+
+## Ato 2: A clínica do outro lado da ponte
+
+Ao terminar o Ato 1, escolha **Continuar — Ato 2: a clínica**. Helena acompanha você pela ponte ou pela passarela, e o jogo mantém seus suprimentos e o relacionamento construído no posto. Converse com a Dra. Marina, procure o fusível e os antibióticos no pátio e entre na clínica para ouvir a gravação de Antônio. A decisão sobre o gerador encerra a abertura do ato.
+
+A cena é `scenes/Ato2.tscn`, controlada por `scripts/ato1/Ato2.gd`. Os diálogos ficam em `historia/Ato2.json` e aparecem sobre o cenário 3D.
+
 ## Cenas
 
 | Cena | O que faz |
 | --- | --- |
 | `scenes/Menu.tscn` | Tela inicial, com o posto ao fundo e o recorde salvo. |
 | `scenes/Ato1.tscn` | Ato 1: coleta de munição, resgate de Helena e noite dentro do posto. |
+| `scenes/Ato2.tscn` | Abertura do Ato 2: travessia do rio e chegada à clínica. |
 | `scenes/ZonaIso.tscn` | Episódio completo: reúne mapa, câmera, personagens, suprimentos e infectados. |
 | `scenes/Cenario.tscn` | Posto, estrada, abrigo, veículos, árvores e iluminação. |
 | `scenes/Jogador.tscn` | Sobrevivente controlado pelo jogador. |
