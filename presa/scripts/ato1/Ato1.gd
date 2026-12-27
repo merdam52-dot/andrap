@@ -1323,6 +1323,8 @@ func _criar_ui() -> void:
 	missao.add_child(mc)
 	Estilo.texto(mc, "ATO 1 — UMA NOITE NO POSTO", 30, Color("e8c997"), true)
 	objetivos = Estilo.paragrafo(mc, "", 22)
+	objetivos.custom_minimum_size.x = 496
+	objetivos.minimum_size_changed.connect(_ajustar_painel_missao, CONNECT_DEFERRED)
 
 	aviso = Estilo.paragrafo(hud, "", 25, Color("f0d6a8"))
 	aviso.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -1362,6 +1364,16 @@ func _criar_ui() -> void:
 	ui.add_child(modal)
 
 
+func _ajustar_painel_missao() -> void:
+	if objetivos == null or not is_instance_valid(objetivos):
+		return
+	var painel := objetivos.get_parent().get_parent() as Control
+	painel.offset_left = -568
+	painel.offset_right = -28
+	painel.offset_top = 26
+	painel.offset_bottom = 26 + painel.get_combined_minimum_size().y
+
+
 func _barra(pai: Node, nome: String, cor: Color) -> ProgressBar:
 	var c := VBoxContainer.new()
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1384,7 +1396,7 @@ func _atualizar_ui() -> void:
 			municao, municao_necessaria,
 			"Vá até a porta dos fundos do posto." if municao >= municao_necessaria else "Procure caixas de munição pela estrada."
 		]
-	else:
+	elif not etapa.begins_with("ato2-"):
 		objetivos.text = "Cama: papelão %d/2 · almofada %d/1\nCobertores: %d/2\nLuz: lampião %d/1 · pilhas %d/2\nProteção: tábuas %d/2 · corrente %d/1\nConforto de Helena: %d/10\n%s" % [
 			int(inventario.get("papelao", 0)), int(inventario.get("almofada", 0)), int(inventario.get("cobertor", 0)),
 			int(inventario.get("lampiao", 0)), int(inventario.get("pilha", 0)),
