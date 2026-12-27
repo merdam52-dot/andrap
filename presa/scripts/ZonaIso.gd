@@ -52,7 +52,7 @@ func _ready() -> void:
 
 func _comecar_exploracao() -> void:
 	fase = Fase.EXPLORAR
-	avisar("Toque no chão para andar. Há uma sobrevivente perto da tenda do abrigo.")
+	avisar("Use WASD ou clique no chão para andar. Há uma sobrevivente perto da tenda do abrigo.")
 
 
 func _criar_grade() -> void:
@@ -213,6 +213,17 @@ func _process(dt: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if fase != Fase.EXPLORAR:
 		_arrastando = false
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_E:
+				interagir()
+			KEY_F:
+				atirar()
+			KEY_C:
+				alternar_furtivo()
+			KEY_TAB, KEY_I:
+				abrir_mochila()
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_arrastando = event.pressed
@@ -563,5 +574,5 @@ func _atualizar_visuais() -> void:
 	var altura_tela := get_viewport().get_visible_rect().size.y
 	for rotulo in find_children("*", "Label3D", true, false):
 		var y := camera.unproject_position(rotulo.global_position).y
-		rotulo.modulate.a = 0.0 if y < 245.0 or y > altura_tela - 210.0 else 1.0
+		rotulo.modulate.a = 0.0 if y < 40.0 or y > altura_tela - 100.0 else 1.0
 		rotulo.outline_modulate.a = 0.0 if rotulo.modulate.a == 0.0 else 0.9

@@ -1,6 +1,30 @@
-# PRESA — Episódio 1: O posto
+# PRESA — Ato 1: Uma noite no posto
 
-RPG zumbi isométrico para celular, em português. Você e Lia procuram suprimentos em um posto abandonado. Os infectados escutam seus passos, e um sobrevivente chamado Rafa precisa do mesmo remédio que Lia.
+RPG zumbi isométrico para PC, em português e em formato paisagem 16:9 (1920 × 1080). No Ato 1, você está sozinho na estrada quando ouve pelo rádio o pedido de ajuda de Helena, que ficou presa em um posto cercado por infectados. O menu também permite jogar o episódio de Lia e Rafa: você e Lia procuram suprimentos, e Rafa precisa do mesmo remédio que Lia.
+
+## Ato 1: Uma noite no posto
+
+1. Reúna pelo menos 12 munições pela estrada e vá até a porta dos fundos do posto.
+2. Converse com Helena e procure materiais na loja, no depósito e na oficina para montar uma cama, acender um lampião e reforçar a porta.
+3. Leve os materiais até Helena para passar a noite. As escolhas determinam como os dois enfrentam o perigo e se descansam juntos para se aquecer.
+4. Pela manhã, depois de confirmar que estão em segurança, escolha como seguir com Helena até a clínica do outro lado da ponte. Helena tem 36 anos e o protagonista tem 38.
+
+O progresso é salvo automaticamente. Use **Continuar o Ato 1** no menu para retomar.
+
+| Controle no Ato 1 | Ação |
+| --- | --- |
+| WASD, setas ou clique no chão | Caminhar |
+| Clique em um item | Caminhar até ele e coletá-lo |
+| E | Interagir |
+| F | Atirar |
+| C | Alternar modo furtivo |
+| Q | Comer |
+| Espaço ou Enter | Avançar diálogo |
+| 1, 2, 3 | Escolher uma resposta |
+| Esc | Pausar |
+| F11 | Alternar tela cheia |
+
+Para editar o Ato 1, abra `historia/Ato1.json`. Cada cena contém falas e escolhas; o campo `imagem` indica o arquivo correspondente em `assets/ato1/`. Use imagens em paisagem nos formatos PNG, JPG ou WebP. Um vídeo `.ogv` com o mesmo nome é reproduzido no início da cena. Quando uma imagem ainda não existe, o jogo mostra os retratos e cenários disponíveis. A quantidade de munição necessária pode ser alterada no Inspetor, no nó principal de `scenes/Ato1.tscn`.
 
 ## Abrir e jogar no Godot
 
@@ -24,6 +48,7 @@ RPG zumbi isométrico para celular, em português. Você e Lia procuram suprimen
 | Cena | O que faz |
 | --- | --- |
 | `scenes/Menu.tscn` | Tela inicial, com o posto ao fundo e o recorde salvo. |
+| `scenes/Ato1.tscn` | Ato 1: coleta de munição, resgate de Helena e noite dentro do posto. |
 | `scenes/ZonaIso.tscn` | Episódio completo: reúne mapa, câmera, personagens, suprimentos e infectados. |
 | `scenes/Cenario.tscn` | Posto, estrada, abrigo, veículos, árvores e iluminação. |
 | `scenes/Jogador.tscn` | Sobrevivente controlado pelo jogador. |

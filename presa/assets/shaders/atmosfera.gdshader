@@ -20,8 +20,8 @@ float ruido(vec2 p) {
 
 void fragment() {
 	vec2 d = (UV - centro) * vec2(aspecto, 1.0);
-	float dist = length(d * vec2(1.0, 0.85));
-	float escuro = smoothstep(0.25 * visao, 0.62 * visao, dist);
+	float dist = length(d * vec2(0.72, 0.85));
+	float escuro = smoothstep(0.30 * visao, 0.85 * visao, dist);
 	float nevoa = ruido(UV * vec2(3.0, 5.0) + vec2(TIME * 0.025, TIME * 0.012));
 	nevoa *= ruido(UV * vec2(6.0, 9.0) - vec2(TIME * 0.018, 0.0));
 	vec2 borda = (UV - 0.5) * vec2(1.25, 1.0);

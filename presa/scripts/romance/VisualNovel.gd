@@ -49,18 +49,19 @@ func _ajustar_retrato(imagem: TextureRect) -> void:
 	if imagem.texture == null:
 		return
 	var tela: Vector2 = $Raiz.size
-	var topo: float = $Raiz/Margem/Coluna/Topo.size.y + 28.0
+	var topo: float = 40.0
 	# A parte inferior do personagem fica atrás da caixa de diálogo.
 	var base: float = dialogo.position.y + 20.0 + minf(80.0, dialogo.size.y * 0.3)
 	var original := imagem.texture.get_size()
 	var altura := maxf(1.0, base - topo)
 	var largura := altura * original.x / original.y
-	if largura > tela.x * 1.15:
-		largura = tela.x * 1.15
+	if largura > tela.x * 0.48:
+		largura = tela.x * 0.48
 		altura = largura * original.y / original.x
 	imagem.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	imagem.size = Vector2(largura, altura)
-	imagem.position = Vector2((tela.x - largura) * 0.5, base - altura)
+	var centro := tela.x * (0.73 if imagem == retrato_jogador else 0.27)
+	imagem.position = Vector2(centro - largura * 0.5, base - altura)
 
 
 func abrir(dados: HistoriaRomance, capitulo: CenaRomance, tipo: String) -> void:
@@ -127,8 +128,10 @@ func _proxima() -> void:
 	var fala_jogador := atual.falante == FalaRomance.Falante.JOGADOR
 	ilustracao.visible = tem_ilustracao
 	ilustracao.texture = atual.ilustracao
-	retrato_jogador.visible = not tem_ilustracao and fala_jogador
-	retrato_npc.visible = not tem_ilustracao and not fala_jogador
+	retrato_jogador.visible = not tem_ilustracao
+	retrato_npc.visible = not tem_ilustracao
+	retrato_jogador.modulate = Color.WHITE if fala_jogador else Color(0.65, 0.65, 0.65)
+	retrato_npc.modulate = Color(0.65, 0.65, 0.65) if fala_jogador else Color.WHITE
 
 	if atual.escolhas.is_empty():
 		continuar.visible = true

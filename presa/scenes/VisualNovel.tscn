@@ -138,6 +138,8 @@ mouse_filter = 2
 theme_override_constants/separation = 12
 
 [node name="Topo" type="PanelContainer" parent="Raiz/Margem/Coluna"]
+custom_minimum_size = Vector2(680, 0)
+size_flags_horizontal = 0
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Topo")
@@ -179,11 +181,15 @@ size_flags_vertical = 3
 mouse_filter = 2
 
 [node name="Escolhas" type="VBoxContainer" parent="Raiz/Margem/Coluna"]
+custom_minimum_size = Vector2(900, 0)
+size_flags_horizontal = 8
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
 [node name="Dialogo" type="PanelContainer" parent="Raiz/Margem/Coluna"]
+custom_minimum_size = Vector2(1440, 0)
+size_flags_horizontal = 4
 layout_mode = 2
 theme_override_styles/panel = SubResource("Dialogo")
 
@@ -200,7 +206,7 @@ text = "Helena, 36 anos"
 autowrap_mode = 3
 
 [node name="Texto" type="Label" parent="Raiz/Margem/Coluna/Dialogo/Conteudo"]
-custom_minimum_size = Vector2(0, 112)
+custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)

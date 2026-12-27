@@ -44,7 +44,13 @@ func iniciar(z: Node3D) -> void:
 	z.add_child(tela)
 	tela.terminou.connect(_terminou)
 
-	atalho = Estilo.botao(z.ui.objetivo.get_parent(), "", _usar_atalho)
+	atalho = Estilo.botao(z.ui.raiz, "", _usar_atalho)
+	atalho.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	atalho.offset_left = -312
+	atalho.offset_right = -32
+	atalho.offset_top = 26
+	atalho.offset_bottom = 86
+	z.ui.raiz.move_child(atalho, z.ui.modal.get_index())
 	atalho.name = "AtalhoHelena"
 	atalho.size_flags_horizontal = Control.SIZE_SHRINK_END
 	atalho.custom_minimum_size = Vector2(280, 60)

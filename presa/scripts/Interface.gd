@@ -22,6 +22,7 @@ var _falas: Array = []
 var _opcoes: Array = []
 var _ao_terminar: Callable
 var _indicador: Button
+var painel_topo: VBoxContainer
 
 
 func iniciar(z: Node3D) -> void:
@@ -39,15 +40,18 @@ func iniciar(z: Node3D) -> void:
 
 	var topo := VBoxContainer.new()
 	topo.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	topo.offset_left = 22
-	topo.offset_right = -22
+	topo.offset_left = 32
+	topo.offset_right = -32
 	topo.offset_top = 26
+	painel_topo = topo
 	topo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	topo.add_theme_constant_override("separation", 10)
 	raiz.add_child(topo)
 
 	var painel := PanelContainer.new()
 	painel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	painel.custom_minimum_size.x = 760
+	painel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	topo.add_child(painel)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
@@ -72,8 +76,8 @@ func iniciar(z: Node3D) -> void:
 
 	lia_texto = Estilo.texto(col, "", 22, Estilo.SUAVE)
 
-	objetivo = Estilo.paragrafo(topo, "", 25)
-	objetivo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	objetivo = Estilo.paragrafo(col, "", 25)
+	objetivo.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	objetivo.add_theme_color_override("font_shadow_color", Color.BLACK)
 	objetivo.add_theme_constant_override("shadow_offset_x", 2)
 	objetivo.add_theme_constant_override("shadow_offset_y", 2)
@@ -91,8 +95,10 @@ func iniciar(z: Node3D) -> void:
 	var baixo := VBoxContainer.new()
 	baixo.name = "Controles"
 	baixo.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	baixo.offset_left = 22
-	baixo.offset_right = -22
+	baixo.anchor_left = 0.5
+	baixo.anchor_right = 0.5
+	baixo.offset_left = -480
+	baixo.offset_right = 480
 	baixo.offset_top = -200
 	baixo.offset_bottom = -28
 	baixo.alignment = BoxContainer.ALIGNMENT_END
@@ -243,6 +249,8 @@ func _painel_modal(centralizado: bool = false) -> VBoxContainer:
 	margem.add_child(alinhamento)
 
 	var painel := PanelContainer.new()
+	painel.custom_minimum_size.x = 1100
+	painel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	alinhamento.add_child(painel)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 16)

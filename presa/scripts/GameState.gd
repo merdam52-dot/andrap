@@ -4,6 +4,8 @@ extends Node
 signal mudou
 
 const ARQUIVO := "user://presa_rpg.cfg"
+const ARQUIVO_ATO1 := "user://presa_ato1.json"
+var ato1_continuar := false
 
 var comida := 1
 var remedios := 0

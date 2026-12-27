@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="PRESA"
-config/description="RPG zumbi isométrico. Saqueie, cuide de Lia e escolha quem merece sobreviver."
+config/description="RPG zumbi isométrico. Sobreviva, resgate Helena e escolha como seguir em frente."
 config/version="0.3.0"
 run/main_scene="res://scenes/Menu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
@@ -23,13 +23,13 @@ GameState="*res://scripts/GameState.gd"
 
 [display]
 
-window/size/viewport_width=720
-window/size/viewport_height=1280
-window/size/window_width_override=450
-window/size/window_height_override=800
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=1
+window/handheld/orientation=0
 
 [internationalization]
 

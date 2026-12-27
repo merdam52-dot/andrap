@@ -4,7 +4,8 @@ extends Node3D
 func _ready() -> void:
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = 22.0
+	camera.keep_aspect = Camera3D.KEEP_HEIGHT
+	camera.size = 16.0
 	camera.position = Vector3(14, 19, 15)
 	add_child(camera)
 	camera.look_at(Vector3(-1, 0, -1), Vector3.UP)
@@ -21,48 +22,66 @@ func _ready() -> void:
 
 	var margem := MarginContainer.new()
 	margem.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margem.add_theme_constant_override("margin_left", 44)
-	margem.add_theme_constant_override("margin_right", 44)
+	margem.add_theme_constant_override("margin_left", 120)
+	margem.add_theme_constant_override("margin_right", 120)
 	margem.add_theme_constant_override("margin_top", 80)
-	margem.add_theme_constant_override("margin_bottom", 64)
+	margem.add_theme_constant_override("margin_bottom", 80)
 	raiz.add_child(margem)
 
+	var linha := HBoxContainer.new()
+	linha.add_theme_constant_override("separation", 100)
+	margem.add_child(linha)
+
 	var col := VBoxContainer.new()
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 18)
-	margem.add_child(col)
-	Estilo.texto(col, "MINHA APOSENTADORIA", 23, Estilo.SUAVE)
-	var espaco := Control.new()
-	espaco.custom_minimum_size.y = 100
-	col.add_child(espaco)
-	Estilo.texto(col, "PRESA", 156, Estilo.OSSO, true)
-	Estilo.paragrafo(col, "Os mortos escutam.\nOs vivos se lembram.", 36, Color("d7b88b"))
-	var flex := Control.new()
-	flex.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col.add_child(flex)
+	linha.add_child(col)
+	Estilo.texto(col, "PRESA", 180, Estilo.OSSO, true)
+	Estilo.paragrafo(col, "Os mortos escutam.\nOs vivos se lembram.", 40, Color("d7b88b"))
+
+	var direita := VBoxContainer.new()
+	direita.alignment = BoxContainer.ALIGNMENT_CENTER
+	direita.custom_minimum_size.x = 760
+	direita.add_theme_constant_override("separation", 16)
+	linha.add_child(direita)
 
 	var painel := PanelContainer.new()
-	col.add_child(painel)
+	direita.add_child(painel)
 	var info := VBoxContainer.new()
 	info.add_theme_constant_override("separation", 12)
 	painel.add_child(info)
-	Estilo.texto(info, "EPISÓDIO 1 — O POSTO", 36, Estilo.OSSO, true)
-	Estilo.paragrafo(info, "Lia está ferida. Encontre comida e remédio, evite os infectados e leve sua companheira de volta ao abrigo.", 25, Estilo.SUAVE)
-	Estilo.paragrafo(info, "Toque ou arraste para caminhar. Use o modo furtivo para passar perto dos infectados.", 23, Estilo.SUAVE)
-	Estilo.botao(col, "Entrar na zona", _jogar, true)
+	Estilo.texto(info, "ATO 1 — UMA NOITE NO POSTO", 40, Estilo.OSSO, true)
+	Estilo.paragrafo(info, "Você está sozinho quando um rádio traz o pedido de ajuda de Helena. Reúna munição, chegue ao posto e ajude os dois a atravessar uma noite de frio intenso.", 26, Estilo.SUAVE)
+	Estilo.paragrafo(info, "WASD ou clique para andar · E para interagir · C para andar em silêncio · F para atirar", 22, Estilo.SUAVE)
+
+	if FileAccess.file_exists(GameState.ARQUIVO_ATO1):
+		Estilo.botao(direita, "Continuar o Ato 1", _iniciar.bind("res://scenes/Ato1.tscn", true), true)
+		Estilo.botao(direita, "Novo jogo — Ato 1", _iniciar.bind("res://scenes/Ato1.tscn", false))
+	else:
+		Estilo.botao(direita, "Começar o Ato 1", _iniciar.bind("res://scenes/Ato1.tscn", false), true)
+	Estilo.botao(direita, "Episódio anterior — Lia e Rafa", _iniciar.bind("res://scenes/ZonaIso.tscn", false))
+	if not OS.has_feature("web"):
+		Estilo.botao(direita, "Sair do jogo", func(): get_tree().quit())
 	if GameState.melhor_tempo > 0:
-		var recorde := Estilo.texto(col, "Recorde: %s    •    Episódios concluídos: %d" % [GameState.formatar_tempo(GameState.melhor_tempo), GameState.episodios_concluidos], 21, Estilo.SUAVE)
+		var recorde := Estilo.texto(direita, "Recorde: %s    •    Episódios concluídos: %d" % [GameState.formatar_tempo(GameState.melhor_tempo), GameState.episodios_concluidos], 21, Estilo.SUAVE)
 		recorde.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
 var _iniciando := false
 
 func _jogar() -> void:
+	_iniciar("res://scenes/Ato1.tscn", FileAccess.file_exists(GameState.ARQUIVO_ATO1))
+
+
+func _iniciar(caminho: String, continuar: bool) -> void:
 	if _iniciando:
 		return
 	_iniciando = true
-	# Aguarda o término do evento de toque antes de trocar a cena.
+	GameState.ato1_continuar = continuar
+	# Aguarda o término do evento antes de trocar a cena.
 	await get_tree().process_frame
-	get_tree().change_scene_to_file("res://scenes/ZonaIso.tscn")
+	get_tree().change_scene_to_file(caminho)
 
 
 func _unhandled_input(event: InputEvent) -> void:
