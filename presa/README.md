@@ -68,3 +68,5 @@ A pasta `web/`, na raiz do repositório, contém uma exportação pronta para ho
 ```bash
 python3 -m http.server 8081 --bind 127.0.0.1 --directory web
 ```
+
+No Godot 4.3, a exportação web sem threads pode deixar de desenhar todo o cenário 3D quando há mais de 1000 objetos visíveis. Por isso, `rendering/limits/spatial_indexer/threaded_cull_minimum_instances` está definido como `100000` em `project.godot`. Mantenha esse valor acima do número de objetos da cena.
