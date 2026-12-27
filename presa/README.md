@@ -112,6 +112,10 @@ Abra `http://localhost:8080`. Para Android, adicione uma predefinição Android 
 
 Modelos e sons criados para este projeto. Os personagens em `assets/visual/` usam uma malha base do MakeHuman sob licença CC0; consulte `assets/visual/LICENSE-MakeHuman-CC0.md`. Fontes Bebas Neue e DM Sans distribuídas sob a SIL Open Font License; as licenças estão em `assets/fonts/`.
 
+## Abrir no Windows com dois cliques
+
+Extraia o ZIP do jogo inteiro e dê dois cliques em `JOGAR.bat`, na raiz da pasta extraída. O jogo abre automaticamente no navegador, sem precisar instalar Python. O iniciador escolhe uma porta local disponível. Mantenha a janela do iniciador aberta durante o jogo e feche-a quando terminar.
+
 ## Versão web pronta para publicar
 
 A pasta `web/`, na raiz do repositório, contém uma exportação pronta para hospedagem estática. Ela não usa threads e não exige cabeçalhos de isolamento de origem. Depois de alterar o jogo, execute `./publicar-web.sh` na raiz do repositório para atualizar essa pasta (use `GODOT=/caminho/para/godot` se o executável tiver outro nome).
