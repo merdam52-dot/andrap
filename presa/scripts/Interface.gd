@@ -213,7 +213,9 @@ func definir_perigo(valor: float) -> void:
 func fechar_modal() -> void:
 	modal.visible = false
 	for c in modal.get_children():
-		modal.remove_child(c)
+		# O botão pode estar processando o próprio toque.
+		# Mantém o nó na árvore até o fim desse evento.
+		c.hide()
 		c.queue_free()
 
 
@@ -323,8 +325,20 @@ func mostrar_final() -> void:
 
 
 func _botoes_fim(col: VBoxContainer, texto_botao: String) -> void:
-	Estilo.botao(col, texto_botao, func(): get_tree().reload_current_scene(), true)
-	Estilo.botao(col, "Menu inicial", func(): get_tree().change_scene_to_file("res://scenes/Menu.tscn"))
+	Estilo.botao(col, texto_botao, func(): _trocar_cena(true), true)
+	Estilo.botao(col, "Menu inicial", func(): _trocar_cena(false))
+
+
+func _trocar_cena(reiniciar: bool) -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	if reiniciar:
+		get_tree().reload_current_scene()
+	else:
+		get_tree().change_scene_to_file("res://scenes/Menu.tscn")
 
 
 func _unhandled_input(event: InputEvent) -> void:

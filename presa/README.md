@@ -60,3 +60,11 @@ Abra `http://localhost:8080`. Para Android, adicione uma predefinição Android 
 ## Créditos
 
 Modelos e sons criados para este projeto. Fontes Bebas Neue e DM Sans distribuídas sob a SIL Open Font License; as licenças estão em `assets/fonts/`.
+
+## Versão web pronta para publicar
+
+A pasta `web/`, na raiz do repositório, contém uma exportação pronta para hospedagem estática. Ela não usa threads e não exige cabeçalhos de isolamento de origem. Depois de alterar o jogo, execute `./publicar-web.sh` na raiz do repositório para atualizar essa pasta (use `GODOT=/caminho/para/godot` se o executável tiver outro nome).
+
+```bash
+python3 -m http.server 8081 --bind 127.0.0.1 --directory web
+```

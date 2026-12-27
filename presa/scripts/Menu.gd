@@ -54,7 +54,14 @@ func _ready() -> void:
 		recorde.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
+var _iniciando := false
+
 func _jogar() -> void:
+	if _iniciando:
+		return
+	_iniciando = true
+	# Aguarda o término do evento de toque antes de trocar a cena.
+	await get_tree().process_frame
 	get_tree().change_scene_to_file("res://scenes/ZonaIso.tscn")
 
 
