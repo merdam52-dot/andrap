@@ -27,6 +27,8 @@ static func superficie(cor: String, forma: String, pos: Vector3, tam: Vector3) -
 	var tipo := 0
 	if cor in ["304e55", "365d65", "64858a"]:
 		tipo = 4
+	elif cor in ["59604a", "5d604b"]:
+		tipo = 0
 	elif forma == "caixa" and tam.x > 5.0 and tam.z > 5.0 and tam.y < 0.6:
 		tipo = 1
 	elif forma == "caixa" and pos.y > 0.0 and tam.y >= 0.6 and (tam.x >= 5.0 or tam.z >= 5.0):

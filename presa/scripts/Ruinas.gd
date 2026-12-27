@@ -155,12 +155,13 @@ static func _mancha(grupos: Dictionary, tipo: String, p: Vector3, raio: float, r
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		grupos[tipo] = st
 	var pontos: Array[Vector3] = []
-	for i in 12:
-		var a := TAU * float(i) / 12.0
-		var r := raio * rng.randf_range(0.55, 1.15)
+	var fase := rng.randf_range(0.0, TAU)
+	for i in 32:
+		var a := TAU * float(i) / 32.0
+		var r := raio * (0.78 + 0.13 * sin(a * 3.0 + fase) + 0.08 * sin(a * 5.0 + fase * 2.0))
 		pontos.append(p + Vector3(cos(a) * r, 0, sin(a) * r * 0.7))
-	for i in 12:
-		_tri(grupos[tipo], p, pontos[i], pontos[(i + 1) % 12])
+	for i in pontos.size():
+		_tri(grupos[tipo], p, pontos[i], pontos[(i + 1) % pontos.size()])
 
 
 static func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> void:
@@ -175,6 +176,9 @@ static func _finalizar(d: Node3D, grupos: Dictionary, cores: Dictionary) -> void
 		m.mesh = (grupos[tipo] as SurfaceTool).commit()
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = Color(cores[tipo])
+		if tipo in ["sangue", "sujeira"]:
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			mat.albedo_color.a = 0.48
 		mat.roughness = 1.0
 		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		m.material_override = mat

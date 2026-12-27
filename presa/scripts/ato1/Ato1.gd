@@ -267,7 +267,11 @@ func _criar_estrada() -> void:
 	var entrada := _ponto("entrada", "Porta dos fundos do posto", Vector3(-1.7, 0, -8.3), "78b5ad")
 	Arte.caixa(entrada, Vector3(-0.65, 1.1, 0), Vector3(0.15, 2.2, 1.3), "4b4034")
 
-	_ponto("cidade", "Rua da cidade abandonada", _posicao_livre(Vector3(10.5, 0, 2.8)), "a9b8cf")
+	var volta := _ponto("cidade", "Rua da cidade abandonada", _posicao_livre(Vector3(10.5, 0, 2.8)), "a9b8cf")
+	for c in volta.get_children():
+		if c is Label3D:
+			c.position.y = 0.6
+			c.font_size = 32
 
 	for pos in [Vector3(-1.5, 0, -3.5), Vector3(0.0, 0, 2.0), Vector3(6.5, 0, -6.5), Vector3(-4.5, 0, 3.0)]:
 		_infectado(pos, false)
