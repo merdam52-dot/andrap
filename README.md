@@ -5,3 +5,5 @@
 Consulte [o guia do PRESA](presa/README.md) para jogar, entender as cenas e exportar o jogo.
 
 No Windows, extraia todos os arquivos e dê dois cliques em `JOGAR.bat` para abrir o jogo no navegador.
+
+Para instalar o ComfyUI e o Blender em um computador Windows, dê dois cliques em `INSTALAR-FERRAMENTAS.bat`. O instalador verifica a placa de vídeo e o espaço em disco, baixa os aplicativos das fontes oficiais e cria atalhos na Área de Trabalho. O download dos modelos de imagem é opcional.

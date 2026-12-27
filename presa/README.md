@@ -137,6 +137,10 @@ Os modelos foram criados para este projeto. Os personagens em `assets/visual/` u
 
 Extraia o ZIP do jogo inteiro e dê dois cliques em `JOGAR.bat`, na raiz da pasta extraída. O jogo abre automaticamente no navegador, sem precisar instalar Python. O iniciador escolhe uma porta local disponível. Mantenha a janela do iniciador aberta durante o jogo e feche-a quando terminar.
 
+## Instalar ComfyUI e Blender no Windows
+
+Dê dois cliques em `INSTALAR-FERRAMENTAS.bat`, na raiz do repositório. O instalador verifica a placa de vídeo e o espaço livre, instala os aplicativos e cria atalhos na Área de Trabalho. É necessária conexão com a internet. Você pode escolher se deseja baixar também os modelos de imagem.
+
 ## Versão web pronta para publicar
 
 A pasta `web/`, na raiz do repositório, contém uma exportação pronta para hospedagem estática. Ela não usa threads e não exige cabeçalhos de isolamento de origem. Depois de alterar o jogo, execute `./publicar-web.sh` na raiz do repositório para atualizar essa pasta (use `GODOT=/caminho/para/godot` se o executável tiver outro nome).
