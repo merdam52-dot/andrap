@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/romance/Helena.gd" id="1"]
+[ext_resource type="Resource" path="res://historia/Helena.tres" id="2"]
+
+[node name="Helena" type="Node3D"]
+script = ExtResource("1")
+aparencia = "helena"
+nome = "Helena"
+historia = ExtResource("2")

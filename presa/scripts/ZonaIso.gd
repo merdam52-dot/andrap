@@ -8,6 +8,7 @@ enum Fase { INTRO, EXPLORAR, DIALOGO, FIM }
 @onready var jogador: Personagem = $Jogador
 @onready var lia: Personagem = $Lia
 @onready var rafa: Personagem = $Rafa
+@onready var helena: Personagem = $Helena
 @onready var camera: Camera3D = $CameraIso
 @onready var infectados: Node3D = $Infectados
 @onready var suprimentos: Node3D = $Suprimentos
@@ -41,6 +42,7 @@ func _ready() -> void:
 	ui.name = "Interface"
 	add_child(ui)
 	ui.iniciar(self)
+	helena.iniciar(self)
 
 	_criar_marcadores()
 	audio.iniciar_ambiente()
@@ -50,7 +52,7 @@ func _ready() -> void:
 
 func _comecar_exploracao() -> void:
 	fase = Fase.EXPLORAR
-	avisar("Toque no chão para andar. Toque em um suprimento para coletá-lo.")
+	avisar("Toque no chão para andar. Há uma sobrevivente perto da tenda do abrigo.")
 
 
 func _criar_grade() -> void:
@@ -187,7 +189,7 @@ func _process(dt: float) -> void:
 		elif jogador.position.distance_to(_pendente.position) < 1.8:
 			var alvo := _pendente
 			_pendente = null
-			if alvo == rafa or alvo == abrigo:
+			if alvo == rafa or alvo == abrigo or alvo == helena:
 				interagir(alvo)
 
 	if fase != Fase.EXPLORAR:
@@ -231,10 +233,11 @@ func tocar(tela: Vector2) -> void:
 		candidatos.append(rafa)
 	else:
 		candidatos.append(abrigo)
+	candidatos.append(helena)
 	var escolhido: Node3D = null
 	var menor := 65.0
 	for c in candidatos:
-		var altura := 1.0 if c == rafa else 0.35
+		var altura := 1.0 if c == rafa or c == helena else 0.35
 		var d := camera.unproject_position(c.global_position + Vector3(0, altura, 0)).distance_to(tela)
 		if d < menor:
 			menor = d
@@ -257,6 +260,11 @@ func mover_para(destino: Vector3) -> void:
 
 
 func alvo_interacao() -> Node3D:
+	if helena.perto():
+		var outro: Node3D = rafa if GameState.escolha == "" else abrigo
+		var distancia_outro: float = jogador.position.distance_to(outro.position)
+		if distancia_outro >= 2.0 or jogador.position.distance_to(helena.position) <= distancia_outro:
+			return helena
 	if GameState.escolha == "" and jogador.position.distance_to(rafa.position) < 2.0:
 		return rafa
 	if GameState.escolha != "" and jogador.position.distance_to(abrigo.position) < 2.0:
@@ -269,7 +277,9 @@ func interagir(alvo: Node3D = null) -> void:
 		return
 	if alvo == null:
 		alvo = alvo_interacao()
-	if alvo == rafa and GameState.escolha == "":
+	if alvo == helena:
+		helena.conversar()
+	elif alvo == rafa and GameState.escolha == "":
 		_congelar()
 		var opcoes := [
 			{"id": "trocar", "texto": "Trocar 1 remédio por 2 comidas", "ativo": GameState.remedios > 0},

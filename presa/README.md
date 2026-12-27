@@ -16,6 +16,7 @@ RPG zumbi isométrico para celular, em português. Você e Lia procuram suprimen
 - Abra **Mochila** para comer, dividir comida com Lia ou usar um remédio.
 - **Atirar** elimina um infectado próximo, mas o barulho atrai outros.
 - Encontre o remédio no posto, converse com Rafa perto da oficina e volte ao abrigo com Lia.
+- Toque no botão **Helena** para caminhar até ela, perto da tenda do abrigo, e iniciar uma conversa. Você também pode tocar diretamente nela no mapa.
 - No computador, também é possível usar WASD ou as setas. Espaço e Enter avançam as falas.
 
 ## Cenas
@@ -28,6 +29,8 @@ RPG zumbi isométrico para celular, em português. Você e Lia procuram suprimen
 | `scenes/Jogador.tscn` | Sobrevivente controlado pelo jogador. |
 | `scenes/Lia.tscn` | Companheira que segue o jogador e avisa sobre perigos. |
 | `scenes/Rafa.tscn` | Sobrevivente com quem você toma uma decisão. |
+| `scenes/Helena.tscn` | Sobrevivente com quem você pode construir um relacionamento. |
+| `scenes/VisualNovel.tscn` | Cena de visual novel em tela cheia, com cenário, retrato grande, caixa de diálogo e escolhas. |
 | `scenes/Infectado.tscn` | Infectado que vagueia, escuta e persegue. |
 | `scenes/Suprimento.tscn` | Item coletável: comida, remédio ou munição. |
 
@@ -40,6 +43,20 @@ RPG zumbi isométrico para celular, em português. Você e Lia procuram suprimen
 5. Veja `scripts/GameState.gd`: é um **Autoload**, ou seja, fica disponível em todas as cenas e guarda inventário, saúde e confiança.
 
 O cenário e os modelos são gerados por código ao carregar as cenas. A anotação `@tool` permite vê-los também no editor. Para mudar o mapa, edite `scripts/Cenario.gd`; para mudar a aparência dos personagens, edite `scripts/Personagem.gd`. A interface é criada por `scripts/Interface.gd`.
+
+## Editar a visual novel de Helena
+
+Helena tem 36 anos e o personagem do jogador tem 38. A história tem cinco capítulos. As escolhas aumentam ou diminuem a confiança dela, e o beijo só acontece depois que o jogador pergunta e Helena concorda. O jogador também pode esperar ou manter a amizade. Depois do último capítulo, novas conversas continuam o relacionamento.
+
+1. No painel **FileSystem**, dê dois cliques em `historia/Helena.tres` para abrir a história no **Inspetor**.
+2. Expanda **Cenas** e abra um capítulo. Em **Fundo**, escolha a imagem do cenário. Em **Confianca Para Avancar**, defina a confiança necessária para concluir o capítulo.
+3. Expanda **Falas** para editar cada texto e definir quem fala: **NPC**, **Jogador** ou **Narrador**. **Retrato** troca a expressão do personagem, e **Ilustracao** mostra uma imagem em tela cheia, como a do beijo.
+4. Expanda **Escolhas** dentro de uma fala para editar as opções, as respostas e **Mudanca Confianca**. **Confianca Minima** bloqueia uma opção até o jogador alcançar esse valor. **Efeito** pode iniciar o beijo, pausar a conversa, manter a amizade ou confirmar o relacionamento.
+5. Salve com **Ctrl+S**.
+
+O mesmo arquivo contém as conversas de reconciliação, as conversas posteriores ao relacionamento, a conversa de amizade e as falas do beijo. Para adicionar um capítulo, aumente o tamanho de **Cenas** e crie um novo recurso `CenaRomance`.
+
+Para mudar onde Helena fica, abra `scenes/ZonaIso.tscn` e mova o nó **Helena**. Para alterar a caixa de diálogo, as cores ou o espaçamento, abra `scenes/VisualNovel.tscn`. As imagens estão em `assets/retratos/`; use imagens com fundo transparente para os retratos.
 
 ## Rodar pelo terminal e exportar para a web
 

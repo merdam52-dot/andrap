@@ -157,7 +157,9 @@ func _atualizar() -> void:
 	raiz.get_node("Controles").visible = explorando
 	var alvo: Node3D = zona.alvo_interacao()
 	botao_acao.visible = alvo != null
-	if alvo == zona.rafa:
+	if alvo == zona.helena:
+		botao_acao.text = "Conversar com %s" % zona.helena.nome
+	elif alvo == zona.rafa:
 		botao_acao.text = "Conversar com Rafa"
 	elif alvo == zona.abrigo:
 		botao_acao.text = "Entrar no abrigo"

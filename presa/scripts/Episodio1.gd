@@ -62,4 +62,8 @@ static func final() -> Dictionary:
 		texto += "\n\nO ferimento de Lia continua aberto. Ela vai precisar de ajuda antes da ponte."
 	if GameState.alimentou_lia:
 		texto += "\n\nLia lembra que você dividiu sua comida com ela."
+	if GameState.helena_relacionamento == "namoro":
+		texto += "\n\nHelena segura sua mão antes da partida. Vocês combinam de seguir juntos, e ela leva o rádio para que nunca percam o contato."
+	elif GameState.helena_relacionamento == "amizade":
+		texto += "\n\nHelena se despede como amiga e promete transmitir notícias pelo rádio."
 	return {"titulo": titulo, "texto": texto}

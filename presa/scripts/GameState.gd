@@ -19,6 +19,11 @@ var episodios_concluidos := 0
 var motivo_morte := ""
 var lia_tratada := false
 var alimentou_lia := false
+var helena_confianca := 0
+var helena_capitulo := 0
+var helena_reconciliando := false
+var helena_relacionamento := ""
+var helena_conversas := 0
 
 
 func _ready() -> void:
@@ -41,6 +46,11 @@ func nova_partida() -> void:
 	motivo_morte = ""
 	lia_tratada = false
 	alimentou_lia = false
+	helena_confianca = 0
+	helena_capitulo = 0
+	helena_reconciliando = false
+	helena_relacionamento = ""
+	helena_conversas = 0
 	mudou.emit()
 
 

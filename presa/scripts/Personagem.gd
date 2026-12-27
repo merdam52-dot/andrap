@@ -4,7 +4,7 @@ extends Node3D
 ## Base dos personagens: monta um corpo articulado e segue caminhos no mapa.
 ## A frente do modelo aponta para +Z.
 
-@export_enum("sobrevivente", "lia", "rafa", "infectado") var aparencia := "sobrevivente"
+@export_enum("sobrevivente", "lia", "rafa", "infectado", "helena") var aparencia := "sobrevivente"
 @export var nome := ""
 
 var modelo: Node3D
@@ -47,6 +47,11 @@ func _montar() -> void:
 			calca = "3d4037"
 			pele = "8e6247"
 			cabelo = "211b16"
+		"helena":
+			casaco = "3f6f6b"
+			calca = "343b3d"
+			pele = "a87555"
+			cabelo = "2b211c"
 		"rafa":
 			casaco = "596b68"
 			calca = "4a4034"
@@ -86,6 +91,10 @@ func _montar() -> void:
 			Arte.esfera(torso, Vector3(0, 0.85, -0.15), Vector3(0.36, 0.52, 0.17), cabelo)
 			Arte.caixa(torso, Vector3(0, 0.32, -0.22), Vector3(0.34, 0.4, 0.17), "6c6045")
 			Arte.caixa(braco_e, Vector3(0, -0.38, 0), Vector3(0.19, 0.15, 0.21), "d8cfb5")
+		"helena":
+			Arte.esfera(torso, Vector3(0, 0.94, -0.19), Vector3(0.27, 0.34, 0.25), cabelo)
+			Arte.caixa(torso, Vector3(0.12, 0.32, 0.17), Vector3(0.09, 0.65, 0.04), "5c4030", Vector3(0, 0, -30))
+			Arte.caixa(braco_e, Vector3(0, -0.62, 0.08), Vector3(0.23, 0.15, 0.12), "33332c")
 		"rafa":
 			Arte.cilindro(torso, Vector3(0, 1.1, 0), 0.2, 0.12, "3e4035")
 			Arte.caixa(torso, Vector3(0, 1.06, 0.17), Vector3(0.32, 0.04, 0.22), "3e4035")

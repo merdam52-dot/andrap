@@ -1,0 +1,225 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/romance/VisualNovel.gd" id="1"]
+[ext_resource type="FontFile" path="res://assets/fonts/BebasNeue-Regular.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/retratos/sobrevivente-sprite.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/retratos/helena-sprite.webp" id="4"]
+[ext_resource type="Texture2D" path="res://assets/retratos/beijo.jpg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/retratos/fundo-tarde.jpg" id="6"]
+
+[sub_resource type="StyleBoxFlat" id="Topo"]
+bg_color = Color(0.04, 0.045, 0.035, 0.72)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="Dialogo"]
+bg_color = Color(0.035, 0.04, 0.035, 0.94)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.61, 0.43, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 24.0
+content_margin_right = 24.0
+content_margin_top = 18.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxFlat" id="BarraFundo"]
+bg_color = Color(1, 1, 1, 0.15)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BarraCheia"]
+bg_color = Color(0.78, 0.43, 0.32, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Continuar"]
+bg_color = Color(0.65, 0.325, 0.196, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.48, 0.31, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="VisualNovel" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+
+[node name="Raiz" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="ColorRect" parent="Raiz"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.035, 0.04, 0.032, 1)
+
+[node name="Cenario" type="TextureRect" parent="Raiz"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="RetratoNPC" type="TextureRect" parent="Raiz"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RetratoJogador" type="TextureRect" parent="Raiz"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ilustracao" type="TextureRect" parent="Raiz"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margem" type="MarginContainer" parent="Raiz"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Coluna" type="VBoxContainer" parent="Raiz/Margem"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Topo" type="PanelContainer" parent="Raiz/Margem/Coluna"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Topo")
+
+[node name="Conteudo" type="VBoxContainer" parent="Raiz/Margem/Coluna/Topo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Titulo" type="Label" parent="Raiz/Margem/Coluna/Topo/Conteudo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.56, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 36
+text = "Uma desconhecida junto ao fogo"
+autowrap_mode = 3
+
+[node name="Confianca" type="Label" parent="Raiz/Margem/Coluna/Topo/Conteudo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.88, 0.78, 1)
+theme_override_font_sizes/font_size = 21
+text = "Confiança de Helena: 0/10"
+autowrap_mode = 3
+
+[node name="Barra" type="ProgressBar" parent="Raiz/Margem/Coluna/Topo/Conteudo"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("BarraFundo")
+theme_override_styles/fill = SubResource("BarraCheia")
+max_value = 10.0
+show_percentage = false
+
+[node name="Espaco" type="Control" parent="Raiz/Margem/Coluna"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Escolhas" type="VBoxContainer" parent="Raiz/Margem/Coluna"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Dialogo" type="PanelContainer" parent="Raiz/Margem/Coluna"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Dialogo")
+
+[node name="Conteudo" type="VBoxContainer" parent="Raiz/Margem/Coluna/Dialogo"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Falante" type="Label" parent="Raiz/Margem/Coluna/Dialogo/Conteudo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.75, 0.51, 1)
+theme_override_font_sizes/font_size = 26
+text = "Helena, 36 anos"
+autowrap_mode = 3
+
+[node name="Texto" type="Label" parent="Raiz/Margem/Coluna/Dialogo/Conteudo"]
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 28
+text = "Diálogo"
+autowrap_mode = 3
+
+[node name="Continuar" type="Button" parent="Raiz/Margem/Coluna/Dialogo/Conteudo"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("Continuar")
+text = "Continuar"
+
+[node name="Transicao" type="ColorRect" parent="Raiz"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/Suprimento.tscn" id="7"]
 [ext_resource type="Script" path="res://scripts/CameraIso.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/Audio.gd" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/Helena.tscn" id="10"]
 
 [node name="ZonaIso" type="Node3D"]
 script = ExtResource("1")
@@ -23,6 +24,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 5.0)
 
 [node name="Rafa" parent="." instance=ExtResource("5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 6.5)
+
+[node name="Helena" parent="." instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8.2)
 
 [node name="CameraIso" type="Camera3D" parent="."]
 script = ExtResource("8")
