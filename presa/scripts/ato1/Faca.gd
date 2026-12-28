@@ -611,59 +611,21 @@ func _animar(t: float) -> void:
 	_atualizar_lamina(t, _dir(direcao_lamina).normalized())
 
 
-func _material(cor: Color, metal := 0.0) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = cor
-	m.roughness = 0.38 if metal > 0.0 else 0.85
-	m.metallic = metal
-	if metal > 0.0:
-		m.emission_enabled = true
-		m.emission = cor * 0.32
-	return m
-
-
-func _peca(pai: Node3D, malha: Mesh, pos: Vector3, mat: Material) -> void:
-	var m := MeshInstance3D.new()
-	m.mesh = malha
-	m.material_override = mat
-	m.position = pos
-	pai.add_child(m)
-
-
 func _criar_faca() -> Node3D:
 	var faca := Node3D.new()
 	faca.name = "FacaNaMao"
-	var cabo := CylinderMesh.new()
-	cabo.top_radius = 0.025
-	cabo.bottom_radius = 0.029
-	cabo.height = 0.14
-	cabo.radial_segments = 10
-	_peca(faca, cabo, Vector3(0, -0.035, 0), _material(Color("493326")))
-
-	var guarda := BoxMesh.new()
-	guarda.size = Vector3(0.13, 0.025, 0.045)
-	_peca(faca, guarda, Vector3(0, 0.045, 0), _material(Color("77736a"), 0.5))
-
-	# Lâmina de seção losangular, com ponta definida.
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var a := Vector3(-0.038, 0.058, 0)
-	var b := Vector3(0.038, 0.058, 0)
-	var c := Vector3(0.034, 0.235, 0)
-	var d := Vector3(-0.030, 0.255, 0)
-	var ponta := Vector3(-0.005, 0.345, 0)
-	var frente := Vector3(0, 0.16, 0.014)
-	var tras := Vector3(0, 0.16, -0.014)
-	var contorno := [a, b, c, ponta, d]
-	for n in contorno.size():
-		var v1: Vector3 = contorno[n]
-		var v2: Vector3 = contorno[(n + 1) % contorno.size()]
-		for v in [frente, v2, v1, tras, v1, v2]:
-			st.add_vertex(v)
-	st.generate_normals()
-	var aco := _material(Color("d5dde0"), 0.65)
-	aco.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_peca(faca, st.commit(), Vector3.ZERO, aco)
+	var modelo_faca := (load("res://assets/visual/faca.glb") as PackedScene).instantiate() as Node3D
+	faca.add_child(modelo_faca)
+	for m in modelo_faca.find_children("*", "MeshInstance3D", true, false):
+		var malha := m as MeshInstance3D
+		for i in malha.mesh.get_surface_count():
+			var original := malha.mesh.surface_get_material(i) as StandardMaterial3D
+			if original:
+				var mat := original.duplicate() as StandardMaterial3D
+				if original.metallic > 0.0:
+					mat.emission_enabled = true
+					mat.emission = original.albedo_color.linear_to_srgb() * 0.32
+				malha.set_surface_override_material(i, mat)
 	return faca
 
 

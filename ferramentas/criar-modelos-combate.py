@@ -490,6 +490,68 @@ def characters():
             export_yup=True,
         )
 
+def preservar_locomocao():
+    # Mantém exatamente os ciclos originais de repouso, caminhada e corrida.
+    import json, struct, copy
+
+    def ler(path):
+        data=open(path,'rb').read()
+        n=struct.unpack_from('<I',data,12)[0]
+        doc=json.loads(data[20:20+n])
+        size=struct.unpack_from('<I',data,20+n)[0]
+        return doc,data[28+n:28+n+size]
+
+    original,ob=ler(os.path.join(OUT,'protagonista.glb'))
+    path=os.path.join(OUT,'bandido.glb')
+    doc,db=ler(path)
+    binary=bytearray(db)
+    nodes={n.get('name'):i for i,n in enumerate(doc['nodes'])}
+    copied={}
+
+    def copiar(index):
+        if index in copied:
+            return copied[index]
+        acc=copy.deepcopy(original['accessors'][index])
+        view=copy.deepcopy(original['bufferViews'][acc['bufferView']])
+        start=view.get('byteOffset',0)
+        while len(binary)%4:
+            binary.append(0)
+        view['byteOffset']=len(binary)
+        binary.extend(ob[start:start+view['byteLength']])
+        acc['bufferView']=len(doc['bufferViews'])
+        doc['bufferViews'].append(view)
+        copied[index]=len(doc['accessors'])
+        doc['accessors'].append(acc)
+        return copied[index]
+
+    for src in original['animations']:
+        if src['name'] not in ('Idle','Walk','Run'):
+            continue
+        anim=copy.deepcopy(src)
+        for sampler in anim['samplers']:
+            sampler['input']=copiar(sampler['input'])
+            sampler['output']=copiar(sampler['output'])
+        for channel in anim['channels']:
+            name=original['nodes'][channel['target']['node']]['name']
+            channel['target']['node']=nodes[name]
+        for i,existing in enumerate(doc['animations']):
+            if existing['name']==src['name']:
+                doc['animations'][i]=anim
+                break
+
+    while len(binary)%4:
+        binary.append(0)
+    doc['buffers'][0]['byteLength']=len(binary)
+    js=json.dumps(doc,separators=(',',':')).encode()
+    js+=b' '*((-len(js))%4)
+    total=12+8+len(js)+8+len(binary)
+    with open(path,'wb') as f:
+        f.write(struct.pack('<III',0x46546c67,2,total))
+        f.write(struct.pack('<II',len(js),0x4e4f534a)+js)
+        f.write(struct.pack('<II',len(binary),0x004e4942)+binary)
+
+
 if __name__ == '__main__':
     weapons()
     characters()
+    preservar_locomocao()

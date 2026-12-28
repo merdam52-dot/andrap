@@ -1,6 +1,6 @@
 extends "res://scripts/Infectado.gd"
 ## Saqueador armado. A linha vermelha avisa antes de cada disparo.
-## Modelo provisório: o modelo definitivo está reservado para o Blender.
+## Usa o modelo próprio do bandido, criado no Blender.
 
 const ALCANCE := 8.5
 const TEMPO_MIRA := 1.25
@@ -24,8 +24,7 @@ func _init() -> void:
 func _ready() -> void:
 	super._ready()
 	for m in _materiais_personagem:
-		m.set_shader_parameter("cor_casaco", Color("8e3027"))
-		m.set_shader_parameter("trocar_casaco", 1.0)
+		m.set_shader_parameter("trocar_casaco", 0.0)
 		m.set_shader_parameter("cor_cabelo", Color("30251f"))
 		m.set_shader_parameter("trocar_cabelo", 1.0)
 	if rotulo:

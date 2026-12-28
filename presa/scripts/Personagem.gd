@@ -70,6 +70,8 @@ func _montar_blender() -> void:
 	var caminho_modelo := "res://assets/visual/%s.glb" % arquivo
 	if aparencia == "infectado":
 		caminho_modelo = "res://assets/visual/sombrios/personagens/%s.glb" % arquivo
+	if get("bandido") == true:
+		caminho_modelo = "res://assets/visual/bandido.glb"
 	var cena: PackedScene = load(caminho_modelo)
 	_velocidades_animacao = VELOCIDADES[arquivo]
 	var corpo := cena.instantiate() as Node3D

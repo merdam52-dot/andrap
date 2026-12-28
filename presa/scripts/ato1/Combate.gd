@@ -1,6 +1,5 @@
 extends Node
-## Pistola equipada, mira e disparos. As armas e animações provisórias
-## serão substituídas pelos recursos produzidos no Blender.
+## Pistola equipada, mira e disparos, com modelos e animações do Blender.
 
 const ALCANCE := 8.5
 const TEMPO_MIRA := 0.42
@@ -15,6 +14,7 @@ var _manter := 0.0
 var _alvo_visual = null
 var _visuais := {}
 var _restaurados: Array = []
+var _clipes := {}
 
 
 class Restaurador extends Node:
@@ -26,6 +26,7 @@ class Restaurador extends Node:
 
 func _ready() -> void:
 	process_priority = 50
+	_carregar_clipes()
 	var r := Restaurador.new()
 	r.combate = self
 	r.process_priority = -100
@@ -234,16 +235,33 @@ func _material(cor: Color, transparente := false) -> StandardMaterial3D:
 	return m
 
 
-func _peca(pai: Node3D, pos: Vector3, tam: Vector3, mat: Material) -> MeshInstance3D:
-	var m := MeshInstance3D.new()
-	var b := BoxMesh.new()
-	b.size = tam
-	m.mesh = b
-	m.material_override = mat
-	m.position = pos
-	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	pai.add_child(m)
-	return m
+func _carregar_clipes() -> void:
+	var cena := (load("res://assets/visual/animacoes-pistola.glb") as PackedScene).instantiate()
+	var players := cena.find_children("*", "AnimationPlayer", true, false)
+	if not players.is_empty():
+		var ap: AnimationPlayer = players[0]
+		for nome in ap.get_animation_list():
+			if not str(nome).begins_with("Pistola"):
+				continue
+			var anim: Animation = ap.get_animation(nome)
+			var trilhas := {}
+			for i in anim.get_track_count():
+				if anim.track_get_type(i) == Animation.TYPE_ROTATION_3D:
+					var osso := str(anim.track_get_path(i).get_concatenated_subnames())
+					if osso in OSSOS:
+						trilhas[osso] = i
+			_clipes[str(nome)] = {"anim": anim, "trilhas": trilhas}
+	cena.free()
+
+
+func _amostra(clipe: String, osso: String, tempo: float, padrao: Quaternion) -> Quaternion:
+	if not _clipes.has(clipe):
+		return padrao
+	var c: Dictionary = _clipes[clipe]
+	if not c["trilhas"].has(osso):
+		return padrao
+	var anim: Animation = c["anim"]
+	return anim.rotation_track_interpolate(int(c["trilhas"][osso]), clampf(tempo, 0.0, 1.0) * anim.length)
 
 
 func _visual(p: Personagem) -> Dictionary:
@@ -254,12 +272,18 @@ func _visual(p: Personagem) -> Dictionary:
 	arma.name = "PistolaNaMao"
 	z.add_child(arma)
 	arma.top_level = true
-	var metal := _material(Color("777b7d"))
-	var escuro := _material(Color("302a25"))
-	_peca(arma, Vector3(0, 0.035, 0.10), Vector3(0.065, 0.075, 0.30), metal)
-	var cabo := _peca(arma, Vector3(0, -0.045, 0.015), Vector3(0.055, 0.14, 0.075), escuro)
-	cabo.rotation.x = -0.18
-	_peca(arma, Vector3(0, -0.015, 0.09), Vector3(0.025, 0.025, 0.10), escuro)
+	var modelo_arma := (load("res://assets/visual/pistola.glb") as PackedScene).instantiate() as Node3D
+	arma.add_child(modelo_arma)
+	for m in modelo_arma.find_children("*", "MeshInstance3D", true, false):
+		var malha := m as MeshInstance3D
+		for i in malha.mesh.get_surface_count():
+			var original := malha.mesh.surface_get_material(i) as StandardMaterial3D
+			if original:
+				var mat := original.duplicate() as StandardMaterial3D
+				mat.metallic *= 0.5
+				mat.emission_enabled = true
+				mat.emission = original.albedo_color.linear_to_srgb() * 0.45
+				malha.set_surface_override_material(i, mat)
 
 	var linha := MeshInstance3D.new()
 	var caixa := BoxMesh.new()
@@ -283,7 +307,8 @@ func _visual(p: Personagem) -> Dictionary:
 	marca.visible = false
 
 	var esqueletos := p.find_children("*", "Skeleton3D", true, false)
-	var v := {"p": p, "arma": arma, "linha": linha, "marca": marca, "peso": 0.0, "recuo": 0.0, "sk": esqueletos[0] if not esqueletos.is_empty() else null}
+	var v := {"p": p, "arma": arma, "linha": linha, "marca": marca, "peso": 0.0, "recuo": 0.0, "sk": esqueletos[0] if not esqueletos.is_empty() else null,
+		"saque": 0.0, "guardar": -1.0, "disparo": -1.0, "mostrava": false, "clipe": ""}
 	_visuais[id] = v
 	return v
 
@@ -374,9 +399,24 @@ func _atualizar_visual(p: Personagem, mostrar: bool, destino: Node3D, dt: float,
 	linha.visible = false
 	marca.visible = false
 	var sk = v["sk"]
+	var anterior := bool(v["mostrava"])
+	v["mostrava"] = mostrar
+	if mostrar and not anterior:
+		v["saque"] = 0.0
+		v["guardar"] = -1.0
+	elif not mostrar and anterior:
+		v["disparo"] = -1.0
+		v["recuo"] = 0.0
+		var guardar: bool = p == z.jogador and not pistola_equipada() and not z.faca.ativo and not p.animacao_especial and z.fase != z.Fase.FIM
+		v["guardar"] = 0.0 if guardar else -1.0
+
 	if not mostrar:
 		v["peso"] = 0.0
-		return
+		if p.animacao_especial or z.faca.ativo or z.fase == z.Fase.FIM or pistola_equipada():
+			v["guardar"] = -1.0
+		if float(v["guardar"]) < 0.0:
+			v["clipe"] = ""
+			return
 	if sk == null or not is_instance_valid(sk):
 		return
 	for nome in OSSOS:
@@ -384,16 +424,32 @@ func _atualizar_visual(p: Personagem, mostrar: bool, destino: Node3D, dt: float,
 			return
 
 	if not pausado:
-		v["peso"] = move_toward(float(v["peso"]), 1.0 if destino != null else 0.0, dt / 0.25)
+		if mostrar:
+			v["saque"] = minf(1.0, float(v["saque"]) + dt / 0.30)
+			var disparando := float(v["disparo"]) >= 0.0
+			v["peso"] = move_toward(float(v["peso"]), 1.0 if destino != null or disparando else 0.0, dt / 0.30)
+			if disparando:
+				v["disparo"] = float(v["disparo"]) + dt / 0.40
+				if float(v["disparo"]) >= 1.0:
+					v["disparo"] = -1.0
+		else:
+			v["guardar"] = float(v["guardar"]) + dt / 0.35
+			if float(v["guardar"]) >= 1.0:
+				v["guardar"] = -1.0
+				v["clipe"] = ""
+				return
 		v["recuo"] = maxf(0.0, float(v["recuo"]) - dt * 6.0)
+
 	var peso := float(v["peso"])
+	var saque := float(v["saque"])
+	var disparo := float(v["disparo"])
+	var guardar_t := float(v["guardar"])
 	var r := {"sk": sk}
 	var f = z.faca
 
 	var frente := p.modelo.global_transform.basis.z
 	frente.y = 0.0
 	frente = frente.normalized()
-	var esquerda := Vector3.UP.cross(frente).normalized()
 	var direcao := frente
 	if destino != null:
 		var ombro_atual: Vector3 = f._osso(r, "upperarm01.R")
@@ -402,33 +458,69 @@ func _atualizar_visual(p: Personagem, mostrar: bool, destino: Node3D, dt: float,
 		if alinhado(p, destino.position):
 			direcao = d.normalized()
 
-	if peso > 0.001 and not p.animacao_especial:
+	var clipe := "PistolaBaixa"
+	if not mostrar:
+		clipe = "PistolaGuardar"
+	elif disparo >= 0.0:
+		clipe = "PistolaAtirar"
+	elif peso > 0.001:
+		clipe = "PistolaMirar"
+	elif saque < 1.0:
+		clipe = "PistolaSacar"
+	v["clipe"] = clipe
+
+	if not p.animacao_especial:
 		var antes := []
 		for nome in OSSOS:
 			var b: int = sk.find_bone(nome)
-			antes.append(sk.get_bone_pose_rotation(b))
-		var ombro_d: Vector3 = f._osso(r, "upperarm01.R")
-		var cotovelo_d: Vector3 = f._osso(r, "lowerarm01.R")
-		var pulso_d: Vector3 = f._osso(r, "wrist.R")
-		var comprimento := ombro_d.distance_to(cotovelo_d) + cotovelo_d.distance_to(pulso_d)
-		var mao_d := ombro_d + direcao * comprimento * (0.90 - 0.12 * float(v["recuo"])) + esquerda * 0.06
-		f._ik(r, "upperarm01.R", "lowerarm01.R", "wrist.R", mao_d, (-esquerda - Vector3.UP * 0.6).normalized(), peso)
-		var mao_e := mao_d + esquerda * 0.055 - direcao * 0.04 - Vector3.UP * 0.035
-		f._ik(r, "upperarm01.L", "lowerarm01.L", "wrist.L", mao_e, (esquerda - Vector3.UP * 0.6).normalized(), peso)
-		f._mao(r, "R", direcao, peso)
+			var base: Quaternion = sk.get_bone_pose_rotation(b)
+			antes.append(base)
+			var q := base
+			if not mostrar:
+				q = _amostra("PistolaGuardar", nome, guardar_t, base)
+				q = q.slerp(base, smoothstep(0.7, 1.0, guardar_t))
+			else:
+				if saque < 1.0:
+					q = _amostra("PistolaSacar", nome, saque, base)
+					q = q.slerp(_amostra("PistolaMirar", nome, 1.0, base), smoothstep(0.0, 1.0, peso))
+				elif peso > 0.001:
+					q = _amostra("PistolaMirar", nome, peso, base)
+				else:
+					q = _amostra("PistolaBaixa", nome, 0.0, base)
+				if disparo >= 0.0:
+					q = q.slerp(_amostra("PistolaAtirar", nome, disparo, base), peso)
+			sk.set_bone_pose_rotation(b, q.normalized())
+
+		# Ajusta a altura da mira ao alvo, preservando as pernas da animação de movimento.
+		if mostrar and peso > 0.001 and direcao.dot(frente) < 0.99999:
+			var ajuste: Quaternion = f._arco(frente, direcao)
+			ajuste = Quaternion.IDENTITY.slerp(ajuste, peso)
+			f._girar_mundo(r, "upperarm01.R", ajuste)
+			f._girar_mundo(r, "upperarm01.L", ajuste)
 		for i in OSSOS.size():
 			var b: int = sk.find_bone(OSSOS[i])
 			_restaurados.append([sk, b, antes[i], sk.get_bone_pose_rotation(b)])
+	else:
+		v["clipe"] = ""
 
 	var pulso: Vector3 = f._osso(r, "wrist.R")
 	var eixo: Vector3 = (sk.global_basis * sk.get_bone_global_pose(sk.find_bone("wrist.R")).basis.y).normalized()
-	var baixa := (frente * 0.65 - Vector3.UP * 0.75).normalized()
+	var baixa := (frente * 0.69 - Vector3.UP * 0.72).normalized()
+	var cintura := (frente * 0.35 - Vector3.UP * 0.9).normalized()
 	var dir_arma := baixa.lerp(direcao, peso).normalized()
+	if not mostrar:
+		arma.visible = guardar_t < 0.5
+		dir_arma = baixa.lerp(cintura, clampf(guardar_t * 2.0, 0.0, 1.0)).normalized()
+	elif saque < 1.0 and peso <= 0.001:
+		arma.visible = saque >= 0.35
+		dir_arma = cintura.lerp(baixa, smoothstep(0.5, 1.0, saque)).normalized()
+	if mostrar and float(v["recuo"]) > 0.0:
+		dir_arma = (dir_arma + Vector3.UP * 0.16 * float(v["recuo"]) * peso).normalized()
 	var palma := pulso + eixo * 0.045
 	_orientar(arma, palma, dir_arma)
 
-	if destino != null and peso > 0.5:
-		var inicio := arma.global_transform * Vector3(0, 0.035, 0.25)
+	if mostrar and destino != null and peso > 0.5:
+		var inicio := arma.global_transform * Vector3(0, 0.039, 0.267)
 		var fim := destino.global_position + Vector3(0, 1.2, 0)
 		if p != z.jogador and bool(p.get("mirando")):
 			fim = z.to_global(p.ponto_mira) + Vector3(0, 1.2, 0)
@@ -443,8 +535,9 @@ func efeito_tiro(p: Personagem, destino: Vector3, cor: Color) -> void:
 	if _visuais.has(p.get_instance_id()):
 		var v: Dictionary = _visuais[p.get_instance_id()]
 		v["recuo"] = 1.0
+		v["disparo"] = 0.0
 		if is_instance_valid(v["arma"]):
-			inicio = (v["arma"] as Node3D).global_transform * Vector3(0, 0.035, 0.26)
+			inicio = (v["arma"] as Node3D).global_transform * Vector3(0, 0.039, 0.267)
 	var traco := MeshInstance3D.new()
 	var b := BoxMesh.new()
 	b.size = Vector3.ONE
