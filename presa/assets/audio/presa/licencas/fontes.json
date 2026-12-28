@@ -1,0 +1,1524 @@
+{
+  "arquivos": {
+    "ambientes/ambiente-cidade.ogg": {
+      "uso": "Ruas abandonadas da cidade e pátio externo do posto. Cachorro distante, metal, correntes, sirene distante e grilos.",
+      "loop": true,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005",
+        "F006",
+        "F007",
+        "F008"
+      ],
+      "sha256": "c7f129e4d92960ed5f5004504d7d4eb8ad1f320b3f5e0af623801735ad83e0ce"
+    },
+    "ambientes/ambiente-clinica.ogg": {
+      "uso": "Interior da clínica no Ato 2. Monitor lento, gotejamento, zumbido elétrico e reverberação de corredor.",
+      "loop": true,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F009",
+        "F010",
+        "F005",
+        "F006",
+        "F011"
+      ],
+      "sha256": "fc76eed5a129131ccf6cb6cbd5eda900b9a4257628bacb31531d059b9d5bd220"
+    },
+    "ambientes/ambiente-posto.ogg": {
+      "uso": "Interior do posto durante o Ato 1. Geladeira, relógio, madeira rangendo, luz elétrica falhando e batidas abafadas na porta.",
+      "loop": true,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F012",
+        "F013",
+        "F014",
+        "F005",
+        "F006",
+        "F007",
+        "F015"
+      ],
+      "sha256": "374d3e7c4bc5683a91bddb63cf5ed3a4e1690217b8c1deb2bb0e0620df6073dc"
+    },
+    "efeitos/arma-recarregar.wav": {
+      "uso": "Recarga opcional da pistola.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F016",
+        "F017",
+        "F018",
+        "F019"
+      ],
+      "sha256": "496a7a5f371949fa9abc7d291bb87642bfb150c254b3959a0a3f67eb14fa3851"
+    },
+    "efeitos/arma-sem-municao.wav": {
+      "uso": "Tentativa de atirar sem munição.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F020"
+      ],
+      "sha256": "8b4f4580c1de907e4386a6369c578aa1dfbb32b25312a34ab2d9df860535f83f"
+    },
+    "efeitos/coleta-comida.wav": {
+      "uso": "Coleta de comida enlatada.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F021",
+        "F022",
+        "F023"
+      ],
+      "sha256": "de0b0cb4107d970ba6342fe077b071fa2a2ce14538c2a5c650cad07e1144cd0d"
+    },
+    "efeitos/coleta-corrente.wav": {
+      "uso": "Coleta de corrente, fusível ou outros objetos metálicos.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F003",
+        "F016"
+      ],
+      "sha256": "9d584804e983e7f71db3ce3ee279b8bef418aa13619528f109ab41a6dd4973d6"
+    },
+    "efeitos/coleta-geral.wav": {
+      "uso": "Coleta genérica e entrega de materiais; substitui coleta.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F016",
+        "F024",
+        "F020"
+      ],
+      "sha256": "8200a22fced714d9f40af313e437ca446dc2f328a48a801e1c1ff39c40cf6285"
+    },
+    "efeitos/coleta-madeira.wav": {
+      "uso": "Coleta de tábuas.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F025",
+        "F016"
+      ],
+      "sha256": "28305500ba058e08f48fccfede359e991ae2f9969b9d0e25494b13c41e33f063"
+    },
+    "efeitos/coleta-municao.wav": {
+      "uso": "Coleta de munição.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F026",
+        "F027",
+        "F028",
+        "F024"
+      ],
+      "sha256": "abe62a3b8a4a2816df56f91051fe78677513d6b92185be53afd02adf2e172bfa"
+    },
+    "efeitos/coleta-papel.wav": {
+      "uso": "Coleta de papelão, leitura de caderno ou documento.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F029",
+        "F030"
+      ],
+      "sha256": "787d85fcee0d810e5e690fedb96ee74f4461938d62b54a347cf916a7ac58059b"
+    },
+    "efeitos/coleta-remedio.wav": {
+      "uso": "Coleta de remédios ou antibióticos.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F031",
+        "F032",
+        "F016"
+      ],
+      "sha256": "3a8abf2c72d45945b3ad84d8c41155ccb99c860b88899efde31f1491e1d2c45d"
+    },
+    "efeitos/coleta-tecido.wav": {
+      "uso": "Coleta de cobertores e almofada.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F033",
+        "F034"
+      ],
+      "sha256": "e5fa1b07ed025dcf3e052ff85bd0ae643ac502c71db8b2298b79364700d9f3d9"
+    },
+    "efeitos/coracao.wav": {
+      "uso": "Batimento cardíaco quando há perigo ou pouca vida; substitui coracao.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [],
+      "sha256": "76b714e1c678f03ad8fd65c48b1d3ae6b69dcff46c94dff96460ee4d0227088f"
+    },
+    "efeitos/dano.wav": {
+      "uso": "Jogador recebe dano; substitui dano.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F035",
+        "F016"
+      ],
+      "sha256": "24d9f58ef9234a8dfce8e8c956f858512b44b19d07502403e7c7dff641de4d2f"
+    },
+    "efeitos/infectado-alerta.wav": {
+      "uso": "Infectado detecta o jogador; substitui o efeito alerta.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F036",
+        "F037"
+      ],
+      "sha256": "9792cd99cdbd5c8c1002a460d518b1123d7b63280ecef390e4e9a7b3d7b9d774"
+    },
+    "efeitos/infectado-ataque.wav": {
+      "uso": "Ataque de um infectado.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F036",
+        "F034"
+      ],
+      "sha256": "cf3f1ca3d69c2a849a3922dd84f4898f3591269ac802d7aedb24e0d2a6d14f49"
+    },
+    "efeitos/infectado-atingido.wav": {
+      "uso": "Infectado é atingido.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F038",
+        "F035"
+      ],
+      "sha256": "2f73d20a05dfbd0aa94df510eca3796261620eff1adf21ab0f690c40efa03fda"
+    },
+    "efeitos/infectado-gemido-01.wav": {
+      "uso": "Gemido ocasional de infectado vagando ou procurando o jogador.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F036"
+      ],
+      "sha256": "5b1c16ecfda2725a98afc205215c2801b3696eb648db41864648b236b8395337"
+    },
+    "efeitos/infectado-gemido-02.wav": {
+      "uso": "Gemido ocasional de infectado vagando ou procurando o jogador.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F037"
+      ],
+      "sha256": "0ee65a8f80c3f89b55d2f95f27f8c45f4b782e3f0eb5d3a9640758e1b8e72ee4"
+    },
+    "efeitos/infectado-gemido-03.wav": {
+      "uso": "Gemido ocasional de infectado vagando ou procurando o jogador.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F002"
+      ],
+      "sha256": "e2ed23c014883acc46457ae64ff40b107db06a902d85bf54f6ba0e4d7d120788"
+    },
+    "efeitos/infectado-morte.wav": {
+      "uso": "Morte e queda de um infectado.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F039",
+        "F040"
+      ],
+      "sha256": "508007ea6ef5c20d8ae9c08acecec09fa7edbb29d17ff07b439d4747492027a1"
+    },
+    "efeitos/passo-clinica-01.wav": {
+      "uso": "Passo em piso cerâmico; interior da clínica.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F033",
+        "F041"
+      ],
+      "sha256": "1cfeb777ebaf9ceccc0b6632f76119e04023aabf6b95b1a86fd26fa85a1291fe"
+    },
+    "efeitos/passo-clinica-02.wav": {
+      "uso": "Passo em piso cerâmico; interior da clínica.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F016",
+        "F042"
+      ],
+      "sha256": "64e1c68a4def269b4f7d20e4039cbf1a168901f68a376e8394ca672a508254bc"
+    },
+    "efeitos/passo-clinica-03.wav": {
+      "uso": "Passo em piso cerâmico; interior da clínica.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F023",
+        "F043"
+      ],
+      "sha256": "dc2fa441b4652c71d9e2c9634548d7adc941c34fd7e888ca4d33f7d4186d0773"
+    },
+    "efeitos/passo-clinica-04.wav": {
+      "uso": "Passo em piso cerâmico; interior da clínica.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F027",
+        "F044"
+      ],
+      "sha256": "2c2d7f4052de394656674d996a1fb16ef3a8e1d7e9508d78aee38486aca661f7"
+    },
+    "efeitos/passo-concreto-01.wav": {
+      "uso": "Passo em concreto ou asfalto; cidade e pátio do posto.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F045",
+        "F041",
+        "F033"
+      ],
+      "sha256": "73e8a4605c35c8f734d0268021c1746ad4076e280204fda2d3169751e756995c"
+    },
+    "efeitos/passo-concreto-02.wav": {
+      "uso": "Passo em concreto ou asfalto; cidade e pátio do posto.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F046",
+        "F042",
+        "F016"
+      ],
+      "sha256": "1b0e64e4d2810d30cd396e326e753526e1d277b7af71c75d4fbd614016ff9d0b"
+    },
+    "efeitos/passo-concreto-03.wav": {
+      "uso": "Passo em concreto ou asfalto; cidade e pátio do posto.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F045",
+        "F043",
+        "F023"
+      ],
+      "sha256": "3c92e66a543786758c7c54ec3601793e96aa8620e72fb301a1e90433f7e014b5"
+    },
+    "efeitos/passo-concreto-04.wav": {
+      "uso": "Passo em concreto ou asfalto; cidade e pátio do posto.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F046",
+        "F044",
+        "F027"
+      ],
+      "sha256": "8d715df9abc9ec04ad088e582deed5b2bd8309d87eaa62cf5e6abd9ef16c1e95"
+    },
+    "efeitos/passo-madeira-01.wav": {
+      "uso": "Passo em madeira; interior do posto.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F047",
+        "F033"
+      ],
+      "sha256": "20e7b9aed64e03eb9a7a48322c1ee1f41340a52927ddbf5ebca4aa5ef53d1642"
+    },
+    "efeitos/passo-madeira-02.wav": {
+      "uso": "Passo em madeira; interior do posto.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F048",
+        "F016"
+      ],
+      "sha256": "6f6af7e703fcfec6fbebe1348274945c6aca30542cba7ceecd13eee9a6a8bb55"
+    },
+    "efeitos/passo-madeira-03.wav": {
+      "uso": "Passo em madeira; interior do posto.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F049",
+        "F023"
+      ],
+      "sha256": "c9a5c36227879dfe15d8116c8209d479afed154265cdfb08d38fead26a278e24"
+    },
+    "efeitos/passo-madeira-04.wav": {
+      "uso": "Passo em madeira; interior do posto.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F050",
+        "F027"
+      ],
+      "sha256": "786f2be1ff3dc9130c9b0e77c3b621debfc5b9e2e75ae8a2f94f39bf6ffb02cf"
+    },
+    "efeitos/porta-abrir.wav": {
+      "uso": "Abrir a porta do posto ou da clínica.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F051"
+      ],
+      "sha256": "098545a8b99f1d72427c4981b01c5b318f98f7fec156b8d83c1c8c233870a090"
+    },
+    "efeitos/porta-fechar.wav": {
+      "uso": "Fechar uma porta.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F011"
+      ],
+      "sha256": "ccc4cef845ecedc737f2a361d7ad9a8435937466a6dab813cd1c63388160b887"
+    },
+    "efeitos/tiro-externo-01.wav": {
+      "uso": "Disparo de pistola na cidade ou no pátio; substitui tiro.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F052"
+      ],
+      "sha256": "c0dfba137ce07ece948008e09bf807e3586319d295e307bfc98d7465d92ea8a7"
+    },
+    "efeitos/tiro-externo-02.wav": {
+      "uso": "Disparo de pistola na cidade ou no pátio; substitui tiro.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F052"
+      ],
+      "sha256": "ffe8a29cf0ac99264a4a657f91e352f4c03a6be2ad1f18accfd8826079bb1f34"
+    },
+    "efeitos/tiro-externo-03.wav": {
+      "uso": "Disparo de pistola na cidade ou no pátio; substitui tiro.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F053"
+      ],
+      "sha256": "f2c7082a287105a5426c55deecfa9a5222a6c4b9f76f9a8120154be957ed27f2"
+    },
+    "efeitos/tiro-interno-01.wav": {
+      "uso": "Disparo de pistola dentro do posto ou da clínica.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F052"
+      ],
+      "sha256": "10a2db0039a5ec7f211f70142b41f9a2805be35504321ce634c4d68cd358cf5f"
+    },
+    "efeitos/tiro-interno-02.wav": {
+      "uso": "Disparo de pistola dentro do posto ou da clínica.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F052"
+      ],
+      "sha256": "cd9dc9110d7f3301ced776830d748f7a404a3ab4b912cdc50b89811c55d646ba"
+    },
+    "efeitos/tiro-interno-03.wav": {
+      "uso": "Disparo de pistola dentro do posto ou da clínica.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F053"
+      ],
+      "sha256": "4a18cba0029730be1fbf1cd6935d9066fc530938d8333c7652ecb15b835fab57"
+    },
+    "efeitos/ui-abrir.wav": {
+      "uso": "Abrir mochila, pausa ou painel.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F054"
+      ],
+      "sha256": "f0090a1478e09e2ff4a52cc5d9a87e795abb17db5851e36e8406f149c8d7654a"
+    },
+    "efeitos/ui-clique.wav": {
+      "uso": "Clique em botão.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F055"
+      ],
+      "sha256": "a469c1cc159a732967dbf044f6a7447b170d44f9d18a449eca842a9f2b1650fe"
+    },
+    "efeitos/ui-confirmar.wav": {
+      "uso": "Confirmar uma escolha ou avançar no diálogo.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F056"
+      ],
+      "sha256": "2d54a663c26b690df4910b740aaeeadbccff50d2134523f02fee837dc87ba7d6"
+    },
+    "efeitos/ui-erro.wav": {
+      "uso": "Ação indisponível ou recursos insuficientes.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F057"
+      ],
+      "sha256": "d0fa5a5a757c7d7b624543f5869ed47cffc8920439bd3a5dae022d7cc0604198"
+    },
+    "efeitos/ui-fechar.wav": {
+      "uso": "Fechar mochila, pausa ou painel.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F058"
+      ],
+      "sha256": "120ba7417be187cd6b8e499cfe65067cfef125fb6400ac36c2f3b55237877ffb"
+    },
+    "efeitos/ui-mover.wav": {
+      "uso": "Passar o cursor ou mover o foco entre opções.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F059"
+      ],
+      "sha256": "6add37cca4fe48a907bba141ee793c0d9beba255a5a793c41d4ffe349390e9d6"
+    },
+    "efeitos/ui-voltar.wav": {
+      "uso": "Voltar ou cancelar.",
+      "loop": false,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F060"
+      ],
+      "sha256": "6cae470fa00582b6bd9f68d1ca6d8fcb145360d9c8af2877045c617e8869e045"
+    },
+    "musica/musica-combate.ogg": {
+      "uso": "Combate e perseguição por infectados. Loop de 48 segundos, 120 BPM.",
+      "loop": true,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F061",
+        "F062",
+        "F063",
+        "F064",
+        "F065",
+        "F066",
+        "F067",
+        "F068",
+        "F069",
+        "F070",
+        "F071",
+        "F072",
+        "F073",
+        "F074",
+        "F075",
+        "F076",
+        "F077",
+        "F078",
+        "F079",
+        "F080",
+        "F081",
+        "F082",
+        "F083",
+        "F084",
+        "F085",
+        "F086",
+        "F087",
+        "F088",
+        "F089",
+        "F090",
+        "F091",
+        "F092",
+        "F093"
+      ],
+      "sha256": "7c7c8a65a6f000811cf1d0291881af0f0f27b7bcf7c56c7c00d8689adcea6745"
+    },
+    "musica/musica-romance.ogg": {
+      "uso": "Cenas românticas e momentos de descanso com Helena. Loop de 60 segundos, 64 BPM.",
+      "loop": true,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F094",
+        "F095",
+        "F096",
+        "F097",
+        "F098",
+        "F099",
+        "F100",
+        "F101",
+        "F102",
+        "F103",
+        "F104",
+        "F105",
+        "F082",
+        "F083",
+        "F106",
+        "F107",
+        "F108",
+        "F109",
+        "F110",
+        "F111",
+        "F088",
+        "F089"
+      ],
+      "sha256": "61e859abb1e044f0af98fa069e0c38477a3576f28fe87e52e2e98e122dec64d7"
+    },
+    "musica/musica-tensao.ogg": {
+      "uso": "Exploração, menu inicial e diálogos tensos. Loop de 64 segundos, 60 BPM.",
+      "loop": true,
+      "licenca": "CC0-1.0",
+      "fontes": [
+        "F061",
+        "F094",
+        "F095",
+        "F096",
+        "F097",
+        "F098",
+        "F099",
+        "F100",
+        "F112",
+        "F067",
+        "F068",
+        "F101",
+        "F102",
+        "F103",
+        "F113",
+        "F114",
+        "F115",
+        "F105",
+        "F082",
+        "F083",
+        "F084",
+        "F085",
+        "F090",
+        "F091",
+        "F092",
+        "F093"
+      ],
+      "sha256": "a4f14231507d4e00cb016ca70b03d327fc30056aa42f51a0e3a7b737fd6d74fc"
+    }
+  },
+  "fontes": {
+    "F001": {
+      "grupo": "Freesound/OpenGameArt",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/AntumLuanti/mod-sounds/b5b9f68389a264d39733331e0a1d89ddc8ce77f8/sounds_src/sounds_dog_bark.flac",
+      "repositorio": "https://github.com/AntumLuanti/mod-sounds/tree/b5b9f68389a264d39733331e0a1d89ddc8ce77f8",
+      "arquivo": "sounds_src/sounds_dog_bark.flac",
+      "sha256": "ec740b0868c02a450e97a1b3d97ef4b4dcad8cda618fe26adea69803aea33dbe"
+    },
+    "F002": {
+      "grupo": "Freesound/OpenGameArt",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/AntumLuanti/mod-sounds/b5b9f68389a264d39733331e0a1d89ddc8ce77f8/sounds_src/sounds_zombie_growl_03.flac",
+      "repositorio": "https://github.com/AntumLuanti/mod-sounds/tree/b5b9f68389a264d39733331e0a1d89ddc8ce77f8",
+      "arquivo": "sounds_src/sounds_zombie_growl_03.flac",
+      "sha256": "f353ff22016b1da1afb8e3699c3c958898046932bc6f2dda5b6f899e8fa314f2"
+    },
+    "F003": {
+      "grupo": "Coleção CC0",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/80-CC0-RPG-SFX/chain_03.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/80-CC0-RPG-SFX/chain_03.ogg",
+      "sha256": "ae2247dc68aa85bca15d87355353b5858441644b6a65172e9659f4d0819b42d6"
+    },
+    "F004": {
+      "grupo": "Ben Burnes",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/Micro%20Pack%20-%20Small%20Can/Small%20Crushed%20Can%20-%20Clatter.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/Micro Pack - Small Can/Small Crushed Can - Clatter.wav",
+      "sha256": "3e30f34a78f60250a41e5391005ae3005cdf947b6a24fb116a61421a43aa0d93"
+    },
+    "F005": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/creak1.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/creak1.ogg",
+      "sha256": "8a346186fd297254248cab8e8117060a52a5cf2a84f603153a762108550ea95e"
+    },
+    "F006": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/creak2.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/creak2.ogg",
+      "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a"
+    },
+    "F007": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/creak3.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/creak3.ogg",
+      "sha256": "f9638787f95004b9d2d06f8eff8e99d4e594c21b51947daf562856fbcec905d1"
+    },
+    "F008": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/BrakeDrum1_Hammer_v1_Sum.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Percussion/BrakeDrum1_Hammer_v1_Sum.wav",
+      "sha256": "57b9a40fd0cefdb37e8f3491a4f3d90c0c1c663c2fa318f8adaae170f00b9328"
+    },
+    "F009": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactGlass_light_000.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactGlass_light_000.ogg",
+      "sha256": "d750cf88097d0c3e69920e6e14496e1444e1a9da01aa4cca8f5ec8cb44c57b4f"
+    },
+    "F010": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_light_001.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_light_001.ogg",
+      "sha256": "fba69c467ddd85da7b1d82e259f936b876d9ba6a3d6f1b24bdd10468e46bfe08"
+    },
+    "F011": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/doorClose_1.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/doorClose_1.ogg",
+      "sha256": "834d29c60a8a8bfb50b158cdb6b7dfa8f02812a408a1ee9703d038dfab0b1aeb"
+    },
+    "F012": {
+      "grupo": "Freesound/OpenGameArt",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/AntumLuanti/mod-sounds/b5b9f68389a264d39733331e0a1d89ddc8ce77f8/sounds_src/sounds_clock_tick.flac",
+      "repositorio": "https://github.com/AntumLuanti/mod-sounds/tree/b5b9f68389a264d39733331e0a1d89ddc8ce77f8",
+      "arquivo": "sounds_src/sounds_clock_tick.flac",
+      "sha256": "7aec5f75ed755199479e4389ccaf098281e89e64bc7b06e64425c4085731c2dd"
+    },
+    "F013": {
+      "grupo": "Coleção CC0",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/80-CC0-RPG-SFX/chain_01.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/80-CC0-RPG-SFX/chain_01.ogg",
+      "sha256": "d376caf0f61384b1d2e0b447f64f06be56d0ee0622ba70dd01cfdd78b3a10687"
+    },
+    "F014": {
+      "grupo": "Ben Burnes",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/bb%20-%20Fans%20and%20Drones%20%28Jul%202021%29/Refridgerator.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/bb - Fans and Drones (Jul 2021)/Refridgerator.wav",
+      "sha256": "5b94a45694c90c16086b750e8255e521edbf279c658d5a03afca2b1cb5a17db3"
+    },
+    "F015": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/metalLatch.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/metalLatch.ogg",
+      "sha256": "ba9ba60b172b3ebc131a940f25793cd2e207aca7af73dc80d637277f060f1708"
+    },
+    "F016": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth2.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth2.ogg",
+      "sha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201"
+    },
+    "F017": {
+      "grupo": "Freesound/OpenGameArt",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/AntumLuanti/mod-sounds/b5b9f68389a264d39733331e0a1d89ddc8ce77f8/sounds_src/sounds_pistol_cock_01.flac",
+      "repositorio": "https://github.com/AntumLuanti/mod-sounds/tree/b5b9f68389a264d39733331e0a1d89ddc8ce77f8",
+      "arquivo": "sounds_src/sounds_pistol_cock_01.flac",
+      "sha256": "4eec58836e297eb3f3cd599cb1184a71efec9182645812c55ad49eb1624b5bc2"
+    },
+    "F018": {
+      "grupo": "Freesound/OpenGameArt",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/AntumLuanti/mod-sounds/b5b9f68389a264d39733331e0a1d89ddc8ce77f8/sounds_src/sounds_pistol_cock_02.flac",
+      "repositorio": "https://github.com/AntumLuanti/mod-sounds/tree/b5b9f68389a264d39733331e0a1d89ddc8ce77f8",
+      "arquivo": "sounds_src/sounds_pistol_cock_02.flac",
+      "sha256": "d6e5f610046671b379d16a194bba4660b752fc1d6c87df6c79d77c45487733ba"
+    },
+    "F019": {
+      "grupo": "Freesound/OpenGameArt",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/AntumLuanti/mod-sounds/b5b9f68389a264d39733331e0a1d89ddc8ce77f8/sounds_src/sounds_pistol_cock_03.flac",
+      "repositorio": "https://github.com/AntumLuanti/mod-sounds/tree/b5b9f68389a264d39733331e0a1d89ddc8ce77f8",
+      "arquivo": "sounds_src/sounds_pistol_cock_03.flac",
+      "sha256": "300a06e009307dc089149b8482553d56ecf1044dcfb73f0ab0e2f41c5d297904"
+    },
+    "F020": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/metalClick.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/metalClick.ogg",
+      "sha256": "9851a69d0c613e13bceef08060ecc4148f098ef487927cbebe270d642398a3b3"
+    },
+    "F021": {
+      "grupo": "Ben Burnes",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/Micro%20Pack%20-%20Small%20Can/Small%20Can%20-%20Flick%20Tab.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/Micro Pack - Small Can/Small Can - Flick Tab.wav",
+      "sha256": "59766e56c4f5d598bb8a5d4f1a8c8720d77ab325eaa14b8e6834a127a4174ef1"
+    },
+    "F022": {
+      "grupo": "Ben Burnes",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/Micro%20Pack%20-%20Small%20Can/Small%20Can%20-%20Tap%20on%20Tile.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/Micro Pack - Small Can/Small Can - Tap on Tile.wav",
+      "sha256": "ab9809d6e048af11e6603a1736615ed407735244debb1925ac638e7e48122bb8"
+    },
+    "F023": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth3.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth3.ogg",
+      "sha256": "a48632d17a4f1416541d261a32a31612e01267144c407fa3ecab3ff410f0085b"
+    },
+    "F024": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather.ogg",
+      "sha256": "ae3cbf695aa0a8b98b5a80a835be5a3ccbd5446a24db2235cd4c3cd6fc92ed96"
+    },
+    "F025": {
+      "grupo": "Coleção CC0",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/80-CC0-RPG-SFX/item_wood_01.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/80-CC0-RPG-SFX/item_wood_01.ogg",
+      "sha256": "86c961b9d266911d76e307486bee3c3a7734a200e2e59db10c59e5fc80181e45"
+    },
+    "F026": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_light_002.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_light_002.ogg",
+      "sha256": "25a96f90a9a1f88a531e824e126f0519504625e5635e65a72e4f31611428db29"
+    },
+    "F027": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth4.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth4.ogg",
+      "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+    },
+    "F028": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/handleCoins2.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/handleCoins2.ogg",
+      "sha256": "4b857968d64f9ac9336a10ffac6694d7547e1f01566ad6857b30bc8db3ee6c32"
+    },
+    "F029": {
+      "grupo": "Coleção CC0",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/100-CC0-SFX/paper_01.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/100-CC0-SFX/paper_01.ogg",
+      "sha256": "b2b2b55e44761c7a45283bce0196f41f72207180fb08c970d7dcf93b705d280c"
+    },
+    "F030": {
+      "grupo": "Coleção CC0",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/100-CC0-SFX/paper_02.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/100-CC0-SFX/paper_02.ogg",
+      "sha256": "4d0c68b367bd3fbdf9817e764908e5524b2cad6536eb0911fc74f6ab4f60c50a"
+    },
+    "F031": {
+      "grupo": "Ben Burnes",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/bb%20-%20Pill%20Bottles%20%28Jun%202021%29/Cap%20Click%201.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/bb - Pill Bottles (Jun 2021)/Cap Click 1.wav",
+      "sha256": "a6043d92640756e1443fbaa546b896a27df7a699529824c9a81d09ef16d1ff82"
+    },
+    "F032": {
+      "grupo": "Ben Burnes",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/bb%20-%20Pill%20Bottles%20%28Jun%202021%29/Prescription%20-%20Shake%201.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/bb - Pill Bottles (Jun 2021)/Prescription - Shake 1.wav",
+      "sha256": "09f8ce4533add6b2cbcf020bc7de9328efa55c5afb76a9d88f73185e4fcaa8c5"
+    },
+    "F033": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth1.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/cloth1.ogg",
+      "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d"
+    },
+    "F034": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/clothBelt.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/clothBelt.ogg",
+      "sha256": "f29560a2aea95bbfeb643e1e8f56ec2b6f7e32f32ce4e140645a36db81de3253"
+    },
+    "F035": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_000.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_000.ogg",
+      "sha256": "486988aa2d6440ffc4c62a0e8ccf3c23673ba84424bd4723378d451b7255eb5c"
+    },
+    "F036": {
+      "grupo": "Freesound/OpenGameArt",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/AntumLuanti/mod-sounds/b5b9f68389a264d39733331e0a1d89ddc8ce77f8/sounds_src/sounds_zombie_growl_01.flac",
+      "repositorio": "https://github.com/AntumLuanti/mod-sounds/tree/b5b9f68389a264d39733331e0a1d89ddc8ce77f8",
+      "arquivo": "sounds_src/sounds_zombie_growl_01.flac",
+      "sha256": "9f155c7f33c2aaaad26040cfa2f4ecb4374500d0237bcd78a5a14f7ef1752515"
+    },
+    "F037": {
+      "grupo": "Freesound/OpenGameArt",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/AntumLuanti/mod-sounds/b5b9f68389a264d39733331e0a1d89ddc8ce77f8/sounds_src/sounds_zombie_growl_02.flac",
+      "repositorio": "https://github.com/AntumLuanti/mod-sounds/tree/b5b9f68389a264d39733331e0a1d89ddc8ce77f8",
+      "arquivo": "sounds_src/sounds_zombie_growl_02.flac",
+      "sha256": "8916623b6917e16aa5f9e5ea260fc26f4ab3fe51c7901b49f1930bdc5d6a9741"
+    },
+    "F038": {
+      "grupo": "Freesound/OpenGameArt",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/AntumLuanti/mod-sounds/b5b9f68389a264d39733331e0a1d89ddc8ce77f8/sounds_src/sounds_zombie_damage.flac",
+      "repositorio": "https://github.com/AntumLuanti/mod-sounds/tree/b5b9f68389a264d39733331e0a1d89ddc8ce77f8",
+      "arquivo": "sounds_src/sounds_zombie_damage.flac",
+      "sha256": "3a5799d8ac2fc159ad67621385e67c943f0e41e516bd9e349d2ef34e8cf8c3fb"
+    },
+    "F039": {
+      "grupo": "Freesound/OpenGameArt",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/AntumLuanti/mod-sounds/b5b9f68389a264d39733331e0a1d89ddc8ce77f8/sounds/sounds_zombie_death.ogg",
+      "repositorio": "https://github.com/AntumLuanti/mod-sounds/tree/b5b9f68389a264d39733331e0a1d89ddc8ce77f8",
+      "arquivo": "sounds/sounds_zombie_death.ogg",
+      "sha256": "c02074d38ae5b27cdac1665ebdb2c96c5443204afa8439b1fbeee30d19943528"
+    },
+    "F040": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/dropLeather.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/dropLeather.ogg",
+      "sha256": "097e1d3b74949b0145fda0519d40b7e0773ab82ec4858727f95be830927e1a45"
+    },
+    "F041": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_000.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_000.ogg",
+      "sha256": "d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe"
+    },
+    "F042": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_001.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_001.ogg",
+      "sha256": "507a75eb19b897087855a3be3cf11a12d7fa37d143ad535eeebe0b8031c7325d"
+    },
+    "F043": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_002.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_002.ogg",
+      "sha256": "b21fa546d74941196b25da8a20b7010abd8c05c4fcf93545d1f344e66a664e13"
+    },
+    "F044": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_003.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_003.ogg",
+      "sha256": "8b513c2f0316324060b9174b8f28df6c2147418c506e6a53b77f18e149a5547b"
+    },
+    "F045": {
+      "grupo": "Coleção CC0",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_stones_01.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_stones_01.ogg",
+      "sha256": "20d293a892e1fa6330da2569065aa260a822198bddce2b183f8c11642e7deb4d"
+    },
+    "F046": {
+      "grupo": "Coleção CC0",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_stones_02.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_stones_02.ogg",
+      "sha256": "23f8c7335eb656ea759899946ed665712ec41f4572656f421f7f5652bea66279"
+    },
+    "F047": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_wood_000.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_wood_000.ogg",
+      "sha256": "5f1c252942a220d658121bd9417448cd19649ded9fff2ff15f6e50899373ce8e"
+    },
+    "F048": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_wood_001.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_wood_001.ogg",
+      "sha256": "e4f68e1c9fd55b4dc8ca89ed2bbab6f200171bc54bdc18aa96b80d8e7336f462"
+    },
+    "F049": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_wood_002.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_wood_002.ogg",
+      "sha256": "9ff095b05cee5eec40b081defe3f0eef7232bb16d4865ce03b9f6dbab875cfdd"
+    },
+    "F050": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_wood_003.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_wood_003.ogg",
+      "sha256": "2a68a083daa9eda08fed0ea5da5280dfbe0de226196c576be02f95259dd139d9"
+    },
+    "F051": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/doorOpen_1.ogg",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/lavender-cc0-sounds/kenney_rpgaudio/Audio/doorOpen_1.ogg",
+      "sha256": "4ab93bab96522d8eb109ff96dc57cb6765deb02448fe14c10472084be5bb2a0b"
+    },
+    "F052": {
+      "grupo": "Armas",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/buddingmonkey/FreeFirearmsSFXLibrary/beb2f4041f3d6740fa0aeaf0e71159bd65a78c1b/Prepared%20SFX/1911/A_42P.wav",
+      "repositorio": "https://github.com/buddingmonkey/FreeFirearmsSFXLibrary/tree/beb2f4041f3d6740fa0aeaf0e71159bd65a78c1b",
+      "arquivo": "Prepared SFX/1911/A_42P.wav",
+      "sha256": "8e84438e771c157155a6a1ff47a6a7a7d81b6f39b185d41e426c57337a82254a"
+    },
+    "F053": {
+      "grupo": "Armas",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/buddingmonkey/FreeFirearmsSFXLibrary/beb2f4041f3d6740fa0aeaf0e71159bd65a78c1b/Prepared%20SFX/Walther%20PPQ/X_31P.wav",
+      "repositorio": "https://github.com/buddingmonkey/FreeFirearmsSFXLibrary/tree/beb2f4041f3d6740fa0aeaf0e71159bd65a78c1b",
+      "arquivo": "Prepared SFX/Walther PPQ/X_31P.wav",
+      "sha256": "b6439228ca46b37c00463265028094559ae5c9896c796b5d40ea4f33247f149c"
+    },
+    "F054": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/kenney-interface-sounds/open_001.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/kenney-interface-sounds/open_001.wav",
+      "sha256": "c69aab75d09d98363934c68cda0e9d050973eb5c3ab9987ce8fd5d336a8f7fbd"
+    },
+    "F055": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/kenney-interface-sounds/click_001.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/kenney-interface-sounds/click_001.wav",
+      "sha256": "ea67c9d78750e5a356bf53ef8c2063b52cc3ccdae6ae8afeec87f97f79ae692d"
+    },
+    "F056": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/kenney-interface-sounds/select_001.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/kenney-interface-sounds/select_001.wav",
+      "sha256": "3d9e86003f8ebd1a3f6f3d8af65b6b682562a46d532ccd204dcba21305b950ff"
+    },
+    "F057": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/kenney-interface-sounds/error_001.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/kenney-interface-sounds/error_001.wav",
+      "sha256": "d77546b0baa89f37eca6b86f59b54a654ce5afe3d5a73492d0963168cc4ab5bf"
+    },
+    "F058": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/kenney-interface-sounds/close_001.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/kenney-interface-sounds/close_001.wav",
+      "sha256": "423ae3dd2981045649bed82653e43f9770c2baad6da7582d004f9161ef9b0439"
+    },
+    "F059": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/kenney-ui-audio/rollover1.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/kenney-ui-audio/rollover1.wav",
+      "sha256": "97de1348d22990014d9b5da4a2dedb6a070b324bb5966f7b4819eafa616b4a0c"
+    },
+    "F060": {
+      "grupo": "Kenney",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/Robj1925/free-sfx-library/813cc8a0956de622a273504a2d173e1462894e3b/sounds/kenney-interface-sounds/back_001.wav",
+      "repositorio": "https://github.com/Robj1925/free-sfx-library/tree/813cc8a0956de622a273504a2d173e1462894e3b",
+      "arquivo": "sounds/kenney-interface-sounds/back_001.wav",
+      "sha256": "6fb44d6dc1fd0bbc1e7abb586bab4a838719f91428af2648a37d4acdc7530617"
+    },
+    "F061": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/F%20Horn/sus/MOHorn_sus_A2_v2_1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Brass/F Horn/sus/MOHorn_sus_A2_v2_1.wav",
+      "sha256": "8fab29daee8570e8a272b373e7ad906bbe6b4845c1994897e45112e71233c708"
+    },
+    "F062": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/F%20Horn/sus/MOHorn_sus_C3_v2_1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav",
+      "sha256": "c0c0b157dcde094c4417b7c165d645897cde9ea6d74247bbab0c0e75355e78c3"
+    },
+    "F063": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_010.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn2_rr1_010.wav",
+      "sha256": "324c53abf03b2b32ff74f52886806ab5d4a7a37f6eb9c746558799037d7e12da"
+    },
+    "F064": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_012.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn2_rr1_012.wav",
+      "sha256": "9accd92b779985736589d7bf25b93f1d6d508830d2f2aad3e76a481549cc1ca2"
+    },
+    "F065": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_014.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn2_rr1_014.wav",
+      "sha256": "0bdf66b89c2cd8042118b2cf9898aab334820fff7538b8553655a3d11d2ba107"
+    },
+    "F066": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_016.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn2_rr1_016.wav",
+      "sha256": "87b90b8161b5ddac5f1e81cce7895c726aff220e735586059c7ed684a5ae82dc"
+    },
+    "F067": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_018.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn2_rr1_018.wav",
+      "sha256": "fb39ae501f7dde4aa3626d2e382b3709962cbe5d48b6c001ba7c911d1ffb6aeb"
+    },
+    "F068": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_020.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn2_rr1_020.wav",
+      "sha256": "dc314226819e7af0768cd7fc08933f5e5b550083145e05af630fd7556f4d3913"
+    },
+    "F069": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/BDrumNewhit_v3_rr1_Sum.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Percussion/BDrumNewhit_v3_rr1_Sum.wav",
+      "sha256": "a2d8829e8b2b59e8afb12fa396b01758827059339c2a84ad066d17b36c82d1ff"
+    },
+    "F070": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/BDrumNewhit_v5_rr1_Sum.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Percussion/BDrumNewhit_v5_rr1_Sum.wav",
+      "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+    },
+    "F071": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Conga-HitN_v2_rr1_Sum.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Percussion/Conga-HitN_v2_rr1_Sum.wav",
+      "sha256": "13d322c0e7a830cdbcbdc5a6e05566dfe3f5a073b7b82a3262d3f6fc10f96764"
+    },
+    "F072": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Snare2-HitNS_v3_rr1_Sum.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Percussion/Snare2-HitNS_v3_rr1_Sum.wav",
+      "sha256": "c3f813560bd8a9bcdb8d5384a4237ba9fd143e5a99653afeb0f1348fbab08352"
+    },
+    "F073": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Snare2-taps_v2_rr1_Sum.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Percussion/Snare2-taps_v2_rr1_Sum.wav",
+      "sha256": "a6a1bad6298434123bd8a9b6c77438ef30668a1009a0bbe132dec193717b007a"
+    },
+    "F074": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Timpani/Timpani2_Hit_v3_rr1_Sum.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Percussion/Timpani/Timpani2_Hit_v3_rr1_Sum.wav",
+      "sha256": "69e5d604effd3f29c86117d22ad2335f73e43f5d47868dc57d8fa593975ee241"
+    },
+    "F075": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/spic/spic_A2_v2_RR1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/spic/spic_A2_v2_RR1.wav",
+      "sha256": "a0f0d6a225e5a31debd902b518b96987b322e064bd38c29f891196c06ed4b7be"
+    },
+    "F076": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/spic/spic_B1_v2_RR1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/spic/spic_B1_v2_RR1.wav",
+      "sha256": "3883a65c6d301bf6f61b21d5ec6e27f9740ba219b5b022a9e5f3a67c62aeaa2a"
+    },
+    "F077": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/spic/spic_C3_v2_RR1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/spic/spic_C3_v2_RR1.wav",
+      "sha256": "278a14177cd3ffffc5418e403d9583af22778a8ce8fc548f88ea707e044a62d4"
+    },
+    "F078": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/spic/spic_D2_v2_RR1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/spic/spic_D2_v2_RR1.wav",
+      "sha256": "c647723304b5f4b2d3af02739017e38bc4e85244c15355ebd6f8443c1445b5ab"
+    },
+    "F079": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/spic/spic_E3_v2_RR1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/spic/spic_E3_v2_RR1.wav",
+      "sha256": "1daf39c60a6c83dfa941418a2ab51328f79ae738fe7c3e302e8395774eac8681"
+    },
+    "F080": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/spic/spic_F2_v2_RR1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/spic/spic_F2_v2_RR1.wav",
+      "sha256": "840ea94753ece4334d62da823cd74a83c3fc8ff28166ff8a71f589d75fc6e591"
+    },
+    "F081": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/susvib/susvib_B1_v1_1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+      "sha256": "4f95c087c4b8d87ee591e9d39c3c9caf085c6f1b9125eac3ca9e4e637da628ee"
+    },
+    "F082": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/susvib/susvib_D2_v1_1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+      "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8"
+    },
+    "F083": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/susvib/susvib_F2_v1_1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+      "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901"
+    },
+    "F084": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_C1_v1_rr1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_C1_v1_rr1.wav",
+      "sha256": "c930941735e707b109878f4734110412ebe26b983c2b3e300510175aedf5e61c"
+    },
+    "F085": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_E1_v1_rr1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E1_v1_rr1.wav",
+      "sha256": "90428ce30d89c2eab94187a2d2c589758bc7027b8f0c8d3e2cce165972f60e21"
+    },
+    "F086": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Viola%20Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+      "sha256": "7cea6482a8f67536e3108f01b688d54d198e5820ffcd0ac5a49652d38f6ec065"
+    },
+    "F087": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Viola%20Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+      "sha256": "144ec7666be1b3b4da50937db4b1fc3675ca34bc2e871264707d83b8a0d526e6"
+    },
+    "F088": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Viola%20Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+      "sha256": "61ab4cfc0ea90c683433a7c50b3bb4fa86a81c9d4854589562707d54ed028349"
+    },
+    "F089": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Viola%20Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+      "sha256": "7a37f00ecb58fcaa5c32427a5ffb30950787b40c247409a8e18cfe0880955fd8"
+    },
+    "F090": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Violin%20Section/Trem/VlnEns_Trem_A3_v1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Violin Section/Trem/VlnEns_Trem_A3_v1.wav",
+      "sha256": "5c9d8ec551a3b871de7825a98422dbf085e558edf315c1679f9cc7c392fb3265"
+    },
+    "F091": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Violin%20Section/Trem/VlnEns_Trem_C4_v1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Violin Section/Trem/VlnEns_Trem_C4_v1.wav",
+      "sha256": "5131207ccce04e0e0869efdac89bf2caa33a19aa75c40f51e4a91a67849afaa5"
+    },
+    "F092": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Violin%20Section/Trem/VlnEns_Trem_E4_v1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Violin Section/Trem/VlnEns_Trem_E4_v1.wav",
+      "sha256": "9cccda56045581dce0f325cb62379d088b210eebe6ae252f72634caada264062"
+    },
+    "F093": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Violin%20Section/Trem/VlnEns_Trem_G4_v1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Violin Section/Trem/VlnEns_Trem_G4_v1.wav",
+      "sha256": "a3196a9c61fcb5d1460641d7410a977cafb679a6b07b600b0d5779f05683d216"
+    },
+    "F094": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn1_rr1_010.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn1_rr1_010.wav",
+      "sha256": "6bdbe8457f7b921ddfd2456aa5dd5932e60a687ca6fb255b3b80ffc6eecbd199"
+    },
+    "F095": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn1_rr1_012.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn1_rr1_012.wav",
+      "sha256": "16be23a8378185f1b392600d3fa800a206945543866548640f7573534f76faf2"
+    },
+    "F096": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn1_rr1_014.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn1_rr1_014.wav",
+      "sha256": "f3d00b63bb178680fdd4d9ed7ea43d1df1cf29e00b567ccb022c2bd411a20607"
+    },
+    "F097": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn1_rr1_016.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn1_rr1_016.wav",
+      "sha256": "f1a3a542cf70a13aa865ce130d50d72cd735449e605d1c5a45dc06b5a60b27fd"
+    },
+    "F098": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn1_rr1_018.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn1_rr1_018.wav",
+      "sha256": "01387cb5318c5abf11410ae8e2f4ef6aa83ec03254b4bccfe865aba262a2e412"
+    },
+    "F099": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn1_rr1_020.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn1_rr1_020.wav",
+      "sha256": "08242e8d1c865c8cdc794cc7921d3d9663bedb5a12bfefe0de13aaa86fd23133"
+    },
+    "F100": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn1_rr1_022.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn1_rr1_022.wav",
+      "sha256": "660e57ad8fd868ed9c56fe36e4862a6aff1cb65b7838a568d4c4f2f0865ad1ab"
+    },
+    "F101": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_022.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn2_rr1_022.wav",
+      "sha256": "9a4e03fa389b7e59ea6b3a6719eef52be8d607844283c7163662030f57b60942"
+    },
+    "F102": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_024.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn2_rr1_024.wav",
+      "sha256": "a00ae1a2b2a78c154b067a9709afc1ce2d3be9f08d9f4ad3c9c869a7db80eb75"
+    },
+    "F103": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_026.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn2_rr1_026.wav",
+      "sha256": "4e668e75c3922c79ef06bd46806224dbf8dbfa0be1569847a1cd17e573a967ec"
+    },
+    "F104": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn2_rr1_028.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn2_rr1_028.wav",
+      "sha256": "84fe87bd24dc93d354213f730517a29f485c40715d5959af97976b364110b70a"
+    },
+    "F105": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/susvib/susvib_A2_v1_1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+      "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+    },
+    "F106": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_A4_mf.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Harp/KSHarp_A4_mf.wav",
+      "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
+    },
+    "F107": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_C5_mf.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Harp/KSHarp_C5_mf.wav",
+      "sha256": "7c8b862f6fd3f1442ed87537af976d84bda8c05a5b4900e8907d570b5202a517"
+    },
+    "F108": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_D4_mf.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Harp/KSHarp_D4_mf.wav",
+      "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+    },
+    "F109": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_F4_mf.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Harp/KSHarp_F4_mf.wav",
+      "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
+    },
+    "F110": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C5_p.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_p.wav",
+      "sha256": "77a2133b5f97e1ec0edb759c0c552fc3efa7caf4ce1e0a4aa22625cf4c9da130"
+    },
+    "F111": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G5_p.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G5_p.wav",
+      "sha256": "537df6072b0922a0231a6b3fad117e84bcaaa3e60ca68c665776a83c9bd9062d"
+    },
+    "F112": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Upright%20Piano/Player_dyn1_rr1_024.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Keys/Upright Piano/Player_dyn1_rr1_024.wav",
+      "sha256": "916c3ec2d61fb421e74fb4866ef75d3ef17e9d88e9dc858da24159846489d33f"
+    },
+    "F113": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav",
+      "sha256": "8b39a785901d08dee14dd89914bdf2201e16ee418965e4d903fdb8e280a14d24"
+    },
+    "F114": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/pizzT/pizzT_D2_v1_RR1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+      "sha256": "434925e6b7d154cfa7c17e89ccc8e4a126e01a970cabee22fe09a9fb0e462bb6"
+    },
+    "F115": {
+      "grupo": "VSCO",
+      "licenca": "CC0-1.0",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/pizzT/pizzT_F2_v1_RR1.wav",
+      "repositorio": "https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2",
+      "arquivo": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+      "sha256": "ff44e135372083b7c7989fc741c2ebc97bf91f11c5ba7d3c99bcf2c967f6c4e8"
+    }
+  }
+}

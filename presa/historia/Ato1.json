@@ -1,0 +1,1060 @@
+{
+  "01": {
+    "titulo": "Uma cidade em silêncio",
+    "imagem": "ato1-01-estrada",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Fazia onze dias que você não ouvia uma voz que não fosse a sua. A noite chegava, e você precisava encontrar um lugar para se abrigar."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Quase sem munição. É melhor atravessar a cidade sem chamar a atenção."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Entre os carros abandonados, alguns infectados vagam pela rua. A farmácia do outro lado ainda parece ter alguma coisa nas prateleiras."
+      }
+    ]
+  },
+  "02": {
+    "titulo": "A porta dos fundos",
+    "imagem": "ato1-02-municao",
+    "falas": [
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Helena? Sou eu. Ouvi você gritando lá da cidade."
+      },
+      {
+        "quem": "Helena (atrás da porta)",
+        "texto": "Estou aqui. A porta já está destrancada. Entre rápido, antes que eles voltem."
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Ir ao posto",
+        "acao": "entrar",
+        "resposta": [],
+        "conforto": 0
+      },
+      {
+        "texto": "Continuar procurando",
+        "acao": "voltar",
+        "resposta": [],
+        "conforto": 0
+      }
+    ]
+  },
+  "03": {
+    "titulo": "A porta dos fundos",
+    "imagem": "ato1-03-porta",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Você empurra a porta. Ela se abre apenas o suficiente para você passar."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Rápido! Entra e passa a trava."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Tranquei. Você está ferida?"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Não. Só estou com muito frio. A energia acabou ontem, e a temperatura continua caindo."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Do lado de fora, alguma coisa arrasta os pés junto à parede. Os dois ficam em silêncio até o som se afastar."
+      }
+    ]
+  },
+  "04": {
+    "titulo": "O encontro com Helena",
+    "imagem": "ato1-04-encontro",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "No depósito, Helena segura o rádio contra o peito. Há marcas de lápis na parede: quatro dias contados desde que ela se escondeu ali."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Ela observa você em silêncio, ainda sem saber se pode confiar no desconhecido que acabou de entrar."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Passei vinte anos dirigindo caminhão por esta estrada. Conheço uma saída pela ponte."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Eu consertava rádios... esse aqui foi o que me salvou. Meu pai dizia que, enquanto alguém transmite, ainda existe alguém do outro lado."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Hoje ele acertou."
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Vou ficar aqui. Me diga do que você precisa.",
+        "acao": "",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Obrigada por perguntar. Queria conseguir descansar um pouco. E sentir as mãos de novo, de preferência."
+          },
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Então vamos começar por isso."
+          }
+        ],
+        "conforto": 1
+      },
+      {
+        "texto": "Posso verificar a porta primeiro, se você preferir.",
+        "acao": "",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Prefiro. Eu me sinto melhor sabendo que ela está bem fechada."
+          },
+          {
+            "quem": "Você, 38 anos",
+            "texto": "A trava está firme. Vou reforçá-la assim que encontrar madeira."
+          }
+        ],
+        "conforto": 1
+      },
+      {
+        "texto": "Não temos tempo para conversar.",
+        "acao": "brusco",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Tudo bem... mas fala comigo com calma, por favor. Passei quatro dias tentando não entrar em pânico."
+          }
+        ],
+        "conforto": 0
+      }
+    ]
+  },
+  "05": {
+    "titulo": "Procurando materiais",
+    "imagem": "ato1-05-materiais",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Você percorre a loja com a mochila nas costas. As prateleiras estão quase vazias, e o balcão acumula poeira."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Vou procurar alguma coisa para montar uma cama e iluminar o depósito."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Olha nas gavetas da oficina. Vi alguém guardando pilhas lá. A loja e a oficina dão para este corredor; tranquei as portas da frente."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Boa ideia. Se ouvir qualquer coisa diferente, me chama pelo rádio."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Pode deixar. Vou separar o que já temos aqui."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Um infectado entrou pela janela da oficina. Não fiz barulho para ele não me encontrar. Antônio guardou tábuas, a corrente e as pilhas no armário de lá."
+      }
+    ]
+  },
+  "06": {
+    "titulo": "Uma cama improvisada",
+    "imagem": "ato1-06-cama",
+    "falas": [
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "O cobertor que você me trouxe já ajudou. Agora seus dedos também estão tremendo. Senta um pouco depois de terminar?",
+        "se": "cobertor_entregue"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Na cidade, encontrei os suprimentos de uma família. Levei tudo o que havia lá.",
+        "se": "levou_familia"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Espero que eles encontrem outra coisa. Amanhã, se pudermos, deixamos alguma ajuda no caminho de volta.",
+        "se": "levou_familia"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Você me contou que deixou comida para aquela família da cidade. Ainda existe gente que pensa nos outros.",
+        "se": "deixou_familia"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Foi justo dividir os suprimentos com aquela família. Ninguém deveria ficar sem nada.",
+        "se": "dividiu_familia"
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Vocês se ajoelham no chão frio e estendem os cobertores sobre o papelão e a almofada do banco do carro."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Com o papelão, o frio do chão já diminui bastante. Você aprendeu isso na estrada?"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Aprendi dormindo na cabine de um caminhão quebrado em julho. A cabine era menos confortável que isto aqui."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Então vou considerar este lugar um hotel."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Desculpa pelo jeito que falei quando cheguei.",
+        "se": "brusco"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Obrigada. Foi um dia difícil para nós dois.",
+        "se": "brusco"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "A cama é sua. Eu posso ficar de vigia perto da porta."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Você também precisa descansar. A gente divide a vigia."
+      }
+    ]
+  },
+  "07": {
+    "titulo": "A luz do lampião",
+    "imagem": "ato1-07-lampiao",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "O lampião acende com um pequeno estalo. Pela primeira vez desde que você entrou, dá para ver o depósito inteiro."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Helena se enrola no cobertor claro e segura uma caneca com as duas mãos. Você se senta diante dela, com o lampião entre vocês."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "É estranho como uma luz pequena faz diferença."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Achei uma lata de sopa. Está fria, mas dá para dividir.",
+        "se": "sopa"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Sopa fria... o serviço de quarto deste hotel deixa a desejar.",
+        "se": "sopa"
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Helena ri baixinho e divide a sopa em duas canecas.",
+        "se": "sopa"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Esse caderno era do dono do posto?",
+        "se": "caderno"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Era do Seu Antônio. Ele escreveu que levou a família para a clínica do outro lado da ponte.",
+        "se": "caderno"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Então talvez a gente encontre mais gente por lá.",
+        "se": "caderno"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Guardei dentro da capa deste rádio um papel com o nome de cada pessoa que consegui ouvir. Você é a sétima."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "E as outras seis?"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Duas não responderam mais. As outras estão tentando chegar a algum lugar, como a gente."
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Quando tudo isso acabar, o que você quer fazer primeiro?",
+        "acao": "",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Tomar um café quente sem olhar para a porta a cada minuto. E abrir uma oficina com uma janela grande."
+          },
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Eu escolheria uma estrada só porque quero ver onde ela vai dar."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Se essa estrada passar pela minha oficina, o café fica por minha conta."
+          }
+        ],
+        "conforto": 1
+      },
+      {
+        "texto": "Quer me contar como você chegou até aqui?",
+        "acao": "",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Eu estava levando um rádio consertado para uma senhora da cidade. Quando vi os infectados, corri para cá."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Deixei o rádio dela na minha mochila. Ainda pretendo entregar."
+          },
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Então vamos cuidar para que ele chegue inteiro."
+          }
+        ],
+        "conforto": 1
+      },
+      {
+        "texto": "Tenta descansar. Eu fico de olho na porta.",
+        "acao": "",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Tudo bem. Me acorda se precisar de ajuda."
+          }
+        ],
+        "conforto": 0
+      }
+    ]
+  },
+  "08": {
+    "titulo": "Infectados na porta",
+    "imagem": "ato1-08-infectados",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "No meio da noite, três batidas fortes sacodem a porta lateral reforçada com tábuas. Vocês se levantam imediatamente."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Tem alguns na porta lateral."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "A barricada está segurando. Abaixa um pouco a luz do lampião."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "A janela do outro lado abre para o pátio. Se fizermos barulho lá, talvez eles se afastem."
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Jogar uma garrafa pela outra janela",
+        "acao": "garrafa",
+        "resposta": [
+          {
+            "quem": "Narrador",
+            "texto": "A garrafa se quebra no pátio. Os passos se afastam da porta e seguem o som."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Funcionou. Você tem boa pontaria para quem diz que só dirigia caminhão."
+          },
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Na estrada, a gente aprende um pouco de tudo."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Disparar pela janela",
+        "acao": "disparo",
+        "resposta": [
+          {
+            "quem": "Narrador",
+            "texto": "Você dispara pela janela e afasta os infectados que pressionavam a porta. O eco se espalha pelo pátio."
+          },
+          {
+            "quem": "Narrador",
+            "texto": "Helena segura a barra da própria jaqueta até o último passo desaparecer."
+          },
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Acabou. Eles foram embora."
+          }
+        ],
+        "conforto": 0,
+        "se": "tem_municao"
+      }
+    ]
+  },
+  "08b": {
+    "titulo": "Depois do perigo",
+    "imagem": "ato1-08-infectados",
+    "falas": [
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Eles foram embora. Obrigada por não ter desistido de vir até aqui."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Você economizou munição com aquela garrafa. Amanhã ela pode fazer falta na estrada.",
+        "se": "desvio"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Ainda estou com o barulho do tiro na cabeça. Mas a porta resistiu.",
+        "se": "fez_disparo"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Eu disse que vinha."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Ontem eu não conseguia fechar os olhos. Hoje tem uma cama, uma luz e alguém com quem dividir a vigia. Estou bem melhor.",
+        "se": "conforto_alto"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Ainda estou um pouco apreensiva, mas agora consigo respirar. Obrigada por ter preparado este lugar.",
+        "se": "conforto_baixo"
+      },
+      {
+        "quem": "Narrador",
+        "texto": "O vento entra pelas frestas da janela. A geada já cobre o vidro por dentro."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Está ficando mais frio. Você se importa se eu deitar mais perto de você para a gente se aquecer?"
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Também quero ficar perto. Vamos dividir os cobertores.",
+        "acao": "juntos",
+        "resposta": [
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Claro. Se ficar desconfortável, é só me falar."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Vale para você também."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Vou deixar você descansar com mais espaço.",
+        "acao": "separados",
+        "resposta": [
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Fica com este cobertor. Eu uso o outro e descanso aqui ao lado."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Tudo bem. Obrigada por cuidar de tudo hoje."
+          }
+        ],
+        "conforto": 0
+      }
+    ]
+  },
+  "09": {
+    "titulo": "Depois do perigo",
+    "imagem": "ato1-noite-01-depois-do-perigo",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Vocês se deitam lado a lado sobre a cama improvisada, ainda vestidos, e dividem o cobertor marrom. O lampião ilumina a porta presa pela corrente."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Minhas mãos só agora começaram a parar de tremer. Quando aquela porta sacudiu, achei que tinha acabado."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Eu também tive medo. Passei onze dias sozinho achando que já não tinha nada a perder. Hoje descobri que tinha."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Faz só algumas horas que a gente se conhece... e eu já não consigo imaginar esta noite sem você aqui."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Lá fora, algumas sombras atravessam a neve. Helena puxa o cobertor e sorri, cansada."
+      }
+    ]
+  },
+  "09-02": {
+    "titulo": "A mão sobre o cobertor",
+    "imagem": "ato1-noite-02-maos",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Helena estende a mão por cima do cobertor. Você entrelaça os dedos nos dela, devagar."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Sua mão está quente. Eu tinha esquecido como era bom tocar em alguém sem ter medo."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Se quiser, pode ficar assim o tempo que precisar."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Eu quero. Só não ri de mim se eu apertar demais."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Então não ri de mim também. Estou nervoso desde que você riu pela primeira vez hoje."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Você ficou nervoso só porque eu ri?"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Queria fazer você rir de novo."
+      }
+    ]
+  },
+  "09-03": {
+    "titulo": "O que Helena guardou",
+    "imagem": "ato1-noite-03-confissao",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "O sorriso de Helena desaparece aos poucos. Uma lágrima escorre até o travesseiro."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Todas as noites, antes de dormir, eu chamava meu pai pelo rádio. Sabia que ele não ia responder. Mesmo assim, deixava o aparelho ligado."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Hoje eu não chamei. E agora me sinto culpada por estar feliz aqui com você."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Você não precisa escolher entre sentir saudade dele e continuar vivendo, Helena."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Eu tinha tanto medo de morrer sem que ninguém soubesse... Obrigada por ter me escutado."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Eu senti a mesma coisa na estrada. Passei a falar em voz alta só para lembrar que ainda estava vivo."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Então, daqui pra frente, quando um de nós esquecer... o outro lembra."
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Posso tocar no seu rosto?",
+        "acao": "noite_aproximar",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Pode. Eu também quero ficar mais perto de você."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Vamos só descansar. Fico aqui com você.",
+        "acao": "noite_recusar",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Claro. Obrigada por me ouvir. Só de saber que você está aqui, já consigo descansar."
+          }
+        ],
+        "conforto": 0
+      }
+    ]
+  },
+  "09-04": {
+    "titulo": "Mais perto",
+    "imagem": "ato1-noite-04-permissao",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Você enxuga a lágrima com o polegar e deixa a mão repousar no rosto dela. Helena inclina a cabeça contra a sua palma."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "É engraçado... meu rosto está pegando fogo, e ainda tem geada na janela."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Acho que eu também esqueci do frio."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Você está olhando para mim de um jeito que vai me fazer perder a coragem."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Coragem para quê?"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Para admitir que estou com vontade de te beijar."
+      }
+    ]
+  },
+  "09-05": {
+    "titulo": "Antes do beijo",
+    "imagem": "ato1-noite-05-testas",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Helena fecha os olhos e encosta a testa na sua. Por um instante, vocês dividem a mesma respiração sob o cobertor."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Não quero que isso aconteça só porque estamos com medo lá fora."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Então vamos fazer porque nós dois queremos. E podemos parar quando qualquer um quiser."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Eu quero você aqui. Não como alguém que veio me salvar. Quero você."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "E eu quero ficar com você, Helena."
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Eu também quero te beijar.",
+        "acao": "noite_beijo",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Então vem... devagar."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Prefiro parar aqui por hoje.",
+        "acao": "noite_recusar",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Tudo bem. Gostei de estar assim com você."
+          },
+          {
+            "quem": "Narrador",
+            "texto": "Você se afasta um pouco, e Helena ajeita o próprio cobertor. Nenhum dos dois precisa dar explicações."
+          }
+        ],
+        "conforto": 0
+      }
+    ]
+  },
+  "09-06": {
+    "titulo": "Um beijo no meio do inverno",
+    "imagem": "ato1-noite-06-beijo",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Helena se aproxima primeiro. Os lábios de vocês se encontram num beijo tímido, que logo se torna mais demorado."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Ela segura o cobertor junto ao peito. Quando se afastam, continua tão perto que você sente o calor da respiração dela."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Acho que eu vou lembrar disso mesmo quando esquecer o nome deste posto."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Eu já estou tentando gravar cada detalhe."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Então guarda este também."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Ela volta a beijar você, agora sorrindo."
+      }
+    ]
+  },
+  "09-07": {
+    "titulo": "Uma mão na janela",
+    "imagem": "ato1-noite-07-interrupcao",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Um estalo seco interrompe o silêncio. Uma mão pálida se espalma contra o vidro da janela."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Não se mexe... tem um ali."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Estou vendo. A janela ainda está inteira."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Vocês prendem a respiração e olham para a janela. As unhas do infectado riscam a geada, uma vez, duas vezes."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Vai embora... por favor, vai embora."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Depois de alguns segundos intermináveis, a mão escorrega para fora do vidro. Os passos se perdem na neve."
+      }
+    ]
+  },
+  "09-08": {
+    "titulo": "Ainda estamos aqui",
+    "imagem": "ato1-noite-08-abraco",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Helena se aproxima e você passa o braço ao redor dos ombros dela. Ela fecha os olhos, encostada em você."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Meu coração está disparado de novo."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "O meu também. Quer que eu confira a janela?"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Daqui a pouco. Agora só fica assim mais um instante."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Fico."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Se amanhã o mundo continuar horrível, eu quero acordar lembrando que hoje eu escolhi abraçar você."
+      }
+    ]
+  },
+  "09-09": {
+    "titulo": "Antes de amanhecer",
+    "imagem": "ato1-noite-09-penumbra",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "A luz do lampião diminui. Vocês descansam de mãos dadas enquanto as primeiras sombras da madrugada passam longe da janela."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Promete uma coisa? Quando a gente chegar a um lugar seguro, não vai agir como se esta noite não tivesse acontecido."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Prometo. E ainda vamos tomar um café quente juntos."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Duas xícaras. Vou fazer questão de encontrar duas xícaras inteiras."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Helena adormece com a mão na sua. Você permanece acordado mais um pouco, ouvindo a respiração tranquila dela, até que ela desperta e assume a vigia."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Pode dormir agora. Eu fico de olho na porta."
+      }
+    ]
+  },
+  "09-recusa": {
+    "titulo": "Descansar sem pressa",
+    "imagem": "ato1-10-madrugada",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Vocês ajeitam os cobertores e deixam um espaço confortável entre os dois. Helena se acomoda para dormir, e você fica de vigia perto da porta."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Boa noite. E obrigada por respeitar o nosso tempo."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Boa noite, Helena. Amanhã a gente continua juntos até a ponte."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Mais tarde, um ruído na janela faz você levantar a cabeça. Uma sombra passa pelo vidro e desaparece. A porta continua trancada."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Algumas horas depois, Helena acorda e assume a vigia para que você também durma."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Pode dormir. Eu aviso se precisar."
+      }
+    ]
+  },
+  "10": {
+    "titulo": "A madrugada tranquila",
+    "imagem": "ato1-10-madrugada",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Pela primeira vez naquela noite, só se ouve o vento."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Você permanece de vigia ao lado de Helena, que dorme sob o mesmo cobertor. O lampião ilumina a porta reforçada.",
+        "se": "juntos"
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Você permanece de vigia enquanto Helena dorme. Seu próprio cobertor está dobrado ao lado da porta reforçada.",
+        "se": "separados"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Sete vozes... tomara que amanhã a gente encontre a oitava."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Algumas horas depois, Helena acorda e assume a vigia para que você também durma."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Pode dormir. Eu aviso se precisar."
+      }
+    ]
+  },
+  "11": {
+    "titulo": "A manhã em segurança",
+    "imagem": "ato1-11-manha",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Ao amanhecer, você para junto à porta aberta. A luz da manhã entra no depósito, e Helena espera do outro lado com o rádio na mão."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Verifiquei tudo. Eles foram embora. O caminho até a ponte está livre."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Então a gente conseguiu passar a noite."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Conseguimos. E você ajudou bastante."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Ontem eu não sabia se chegaria a ver esta manhã. Agora estou até com pena de deixar este hotel."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Você me fez sentir segura ontem. Hoje, com a cabeça mais tranquila, percebi que gosto de estar com você."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Acordei antes de você sair e lembrei do nosso beijo. Fiquei com medo de ter sido só um sonho.",
+        "se": "noite_beijou"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Não foi. Eu também acordei pensando em você.",
+        "se": "noite_beijou"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Dormi melhor sabendo que podia confiar em você, sem precisar apressar nada.",
+        "se": "noite_recusou"
+      }
+    ]
+  },
+  "12": {
+    "titulo": "Uma escolha dos dois",
+    "imagem": "ato1-12-escolha",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Do lado de fora do posto, sob a luz da manhã, Helena segura as suas mãos."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Antes de ir, quero te dizer uma coisa. Eu gostaria de continuar ao seu lado. Não só porque preciso de companhia na estrada."
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Eu também gosto de você. Posso te beijar?",
+        "acao": "beijo",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Pode. Eu também quero."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Eu gosto de você, mas quero ir com calma.",
+        "acao": "calma",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Eu também não tenho pressa. Podemos descobrir isso juntos."
+          },
+          {
+            "quem": "Você, 38 anos",
+            "texto": "O que aconteceu ontem foi importante para mim. Quero continuar, só preciso de tempo.",
+            "se": "noite_beijou"
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Prefiro que a gente continue como amigos.",
+        "acao": "amizade",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Tudo bem. Gosto da sua amizade, e continuo querendo ir com você até a ponte."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "O beijo de ontem não obriga nenhum de nós a nada. Podemos seguir como amigos.",
+            "se": "noite_beijou"
+          }
+        ],
+        "conforto": 0
+      }
+    ]
+  },
+  "13a": {
+    "titulo": "O beijo",
+    "imagem": "ato1-13a-beijo",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Sob a cobertura do posto, Helena apoia a mão no seu ombro. Vocês trocam um beijo carinhoso, agora sem o medo da noite anterior."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Gostei de começar o dia assim."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Eu também. Vamos juntos até a ponte?"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Vamos. Quero muito tomar um café quente com você."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Ontem eu tinha medo de que a noite nunca acabasse. Hoje queria guardar um pedacinho dela.",
+        "se": "noite_beijou"
+      }
+    ]
+  },
+  "13b": {
+    "titulo": "Partida juntos",
+    "imagem": "ato1-13b-partida",
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Vocês deixam o posto quando o sol já ilumina a estrada. Helena leva o rádio, e você ajusta as alças da mochila com o lampião guardado."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Deixei algumas tábuas e uma lata de água perto da porta. Se outra pessoa precisar passar a noite aqui, vai encontrar alguma ajuda.",
+        "se": "sem_caderno"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Antes de sair, deixei um bilhete no depósito: tem água no fundo da loja e a porta fecha por dentro. Se outra pessoa precisar passar a noite aqui, vai encontrar.",
+        "se": "caderno"
+      },
+      {
+        "quem": "Rádio",
+        "texto": "...clínica... ponte... se alguém estiver ouvindo, não atravessem depois do anoitecer..."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Ouviu isso? A transmissão veio da clínica do outro lado da ponte."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Ouvi. Vamos até lá e descobrimos o que aconteceu."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Se o caminho estiver ruim, a gente decide junto o que fazer."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Helena entrelaça os dedos nos seus antes de vocês chegarem à estrada.",
+        "se": "namoro"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Me dá a mochila um pouco? Amigos também dividem o peso.",
+        "se": "amizade"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Vamos com calma. Estou falando da estrada também.",
+        "se": "calma"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Juntos."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Fim do Ato 1."
+      }
+    ]
+  }
+}

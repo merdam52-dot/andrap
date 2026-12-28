@@ -1,0 +1,614 @@
+[gd_resource type="Resource" script_class="HistoriaRomance" load_steps=87 format=3]
+
+[ext_resource type="Script" path="res://scripts/romance/CenaRomance.gd" id="1_trx7k"]
+[ext_resource type="Script" path="res://scripts/romance/FalaRomance.gd" id="2_5a1ou"]
+[ext_resource type="Script" path="res://scripts/romance/EscolhaRomance.gd" id="3_ywd56"]
+[ext_resource type="Texture2D" path="res://assets/retratos/helena-sorrindo-sprite.webp" id="4_pn8vq"]
+[ext_resource type="Texture2D" path="res://assets/retratos/beijo.jpg" id="5_k48rd"]
+[ext_resource type="Texture2D" path="res://assets/retratos/sobrevivente-sprite.webp" id="6_31ejx"]
+[ext_resource type="Texture2D" path="res://assets/retratos/helena-sprite.webp" id="7_x35ha"]
+[ext_resource type="Script" path="res://scripts/romance/HistoriaRomance.gd" id="8_ktqsh"]
+
+[ext_resource type="Texture2D" path="res://assets/retratos/fundo-tarde.jpg" id="fundo_tarde"]
+[ext_resource type="Texture2D" path="res://assets/retratos/fundo-noite.jpg" id="fundo_noite"]
+
+[sub_resource type="Resource" id="Resource_nr6qf"]
+script = ExtResource("2_5a1ou")
+falante = 2
+texto = "Perto da tenda do abrigo, uma mulher guarda um rádio no colo. Quando ouve seus passos, ela se levanta."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_bktxp"]
+script = ExtResource("3_ywd56")
+texto = "Mostrar as mãos e manter distância"
+mudanca_confianca = 2
+confianca_minima = 0
+resposta_jogador = "Está tudo bem. Vou ficar aqui, sem me aproximar."
+resposta_npc = "Obrigada. Faz tempo que ninguém respeita um pedido desses."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_pur6s"]
+script = ExtResource("3_ywd56")
+texto = "Apresentar-se e falar de Lia"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Estou viajando com a Lia. Ela está ferida, e a gente só procura um lugar seguro."
+resposta_npc = "Vi vocês chegando. Ela confia em você, pelo jeito."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_q1x48"]
+script = ExtResource("3_ywd56")
+texto = "Exigir que ela entregue seus suprimentos"
+mudanca_confianca = -2
+confianca_minima = 0
+resposta_jogador = "Se você tem alguma coisa útil, é melhor entregar logo."
+resposta_npc = "Então é assim? Não vou entregar nada. E você vai continuar aí."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_n3f0i"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Fica onde está, por favor. Quero ver suas mãos antes de você chegar mais perto."
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_bktxp"), SubResource("Resource_pur6s"), SubResource("Resource_q1x48")])
+
+[sub_resource type="Resource" id="Resource_er4ut"]
+script = ExtResource("2_5a1ou")
+falante = 1
+texto = "Tenho 38 anos. Antes de tudo isso, eu dirigia caminhão pela estrada. Agora cada pessoa que encontro parece um risco."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_wisvg"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Eu tenho 36. Sou Helena. Passei quinze anos consertando rádios, e este aqui é o último que consegui salvar."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_2peap"]
+script = ExtResource("3_ywd56")
+texto = "Oferecer ajuda com o rádio"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Não entendo muito de rádio, mas posso segurar a lanterna ou procurar peças."
+resposta_npc = "Ajuda de verdade? Então volta daqui a pouco. Vou tentar abrir a tampa sem quebrar mais nada."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_tw71d"]
+script = ExtResource("3_ywd56")
+texto = "Perguntar por que o rádio é importante"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Você está esperando notícias de alguém?"
+resposta_npc = "De qualquer pessoa viva. É bom saber que o mundo não acabou inteiro."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_8naj8"]
+script = ExtResource("3_ywd56")
+texto = "Dizer que o rádio é perda de tempo"
+mudanca_confianca = -1
+confianca_minima = 0
+resposta_jogador = "Eu deixaria esse rádio para lá. Ninguém mais transmite."
+resposta_npc = "Pode ser. Mas ainda não estou pronta para desistir dele."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_qgrg0"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Toda tarde eu tento ouvir alguma transmissão do outro lado da ponte. Até agora, só chiado."
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_2peap"), SubResource("Resource_tw71d"), SubResource("Resource_8naj8")])
+
+[sub_resource type="Resource" id="Resource_emf1g"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Vou continuar aqui por enquanto. Se quiser conversar de novo, é só voltar."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_eukra"]
+script = ExtResource("1_trx7k")
+titulo = "Uma desconhecida junto ao fogo"
+fundo = ExtResource("fundo_tarde")
+confianca_para_avancar = 2
+falas = Array[ExtResource("2_5a1ou")]([SubResource("Resource_nr6qf"), SubResource("Resource_n3f0i"), SubResource("Resource_er4ut"), SubResource("Resource_wisvg"), SubResource("Resource_qgrg0"), SubResource("Resource_emf1g")])
+recompensa = "nenhuma"
+quantidade_recompensa = 0
+
+[sub_resource type="Resource" id="Resource_ui0aq"]
+script = ExtResource("2_5a1ou")
+falante = 2
+texto = "Helena está tentando encaixar um fio solto no rádio. Desta vez, ela não se levanta assustada quando você chega."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_iswky"]
+script = ExtResource("3_ywd56")
+texto = "Ajudar a ajustar a antena"
+mudanca_confianca = 2
+confianca_minima = 0
+resposta_jogador = "Me mostra o que fazer. Sigo suas instruções."
+resposta_npc = "Segura aqui, com cuidado... Isso! Você aprende rápido."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_cjhae"]
+script = ExtResource("3_ywd56")
+texto = "Ficar de vigia enquanto ela trabalha"
+mudanca_confianca = 2
+confianca_minima = 0
+resposta_jogador = "Pode se concentrar no rádio. Eu fico de olho nos infectados."
+resposta_npc = "Isso ajuda muito. É difícil trabalhar olhando por cima do ombro o tempo todo."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_p2ijf"]
+script = ExtResource("3_ywd56")
+texto = "Pegar o rádio sem pedir"
+mudanca_confianca = -2
+confianca_minima = 0
+resposta_jogador = "Deixa que eu resolvo isso do meu jeito."
+resposta_npc = "Não mexe nas minhas coisas sem perguntar. Por favor, me devolve."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_xf7wv"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Você voltou. Consegui fazer o rádio acender, mas a antena continua falhando."
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_iswky"), SubResource("Resource_cjhae"), SubResource("Resource_p2ijf")])
+
+[sub_resource type="Resource" id="Resource_ww6d1"]
+script = ExtResource("2_5a1ou")
+falante = 2
+texto = "Por um instante, uma melodia fraca sai do alto-falante. Helena fica imóvel, escutando."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_ca85p"]
+script = ExtResource("3_ywd56")
+texto = "Escutar a música em silêncio com ela"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Podemos ficar um pouco aqui, só ouvindo."
+resposta_npc = "Sim... só mais um minuto. Obrigada por não estragar esse momento."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_e86dg"]
+script = ExtResource("3_ywd56")
+texto = "Contar uma lembrança sua"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Eu também sentia falta das músicas que tocavam na cabine do caminhão."
+resposta_npc = "Então você entende. Às vezes, uma coisa pequena devolve a gente para casa."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_xeop8"]
+script = ExtResource("3_ywd56")
+texto = "Sugerir desligar para economizar bateria"
+mudanca_confianca = -1
+confianca_minima = 0
+resposta_jogador = "Desliga isso. Estamos gastando bateria à toa."
+resposta_npc = "Você tem um pouco de razão. Mesmo assim, eu queria ouvir até o fim."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_42dee"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Meu pai ouvia essa música quando eu voltava para casa depois do trabalho. Eu achava que nunca mais ia escutá-la."
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_ca85p"), SubResource("Resource_e86dg"), SubResource("Resource_xeop8")])
+
+[sub_resource type="Resource" id="Resource_3ulrc"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Toma. Encontrei isto guardado e quero dividir com você e com a Lia. Acho que posso confiar um pouco mais em você."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_jlhlb"]
+script = ExtResource("1_trx7k")
+titulo = "A frequência perdida"
+fundo = ExtResource("fundo_tarde")
+confianca_para_avancar = 4
+falas = Array[ExtResource("2_5a1ou")]([SubResource("Resource_ui0aq"), SubResource("Resource_xf7wv"), SubResource("Resource_ww6d1"), SubResource("Resource_42dee"), SubResource("Resource_3ulrc")])
+recompensa = "comida"
+quantidade_recompensa = 1
+
+[sub_resource type="Resource" id="Resource_55top"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Eu estava esperando você voltar. É estranho admitir isso depois de tanto tempo sozinha."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_68d1t"]
+script = ExtResource("2_5a1ou")
+falante = 1
+texto = "Também fiquei pensando em você enquanto procurava suprimentos."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_y57aq"]
+script = ExtResource("3_ywd56")
+texto = "Dizer que ela ainda pode contar com você"
+mudanca_confianca = 2
+confianca_minima = 0
+resposta_jogador = "Não posso prometer que o caminho será seguro. Mas pode contar comigo."
+resposta_npc = "Prefiro uma promessa honesta a uma promessa bonita. E acredito em você."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_40vye"]
+script = ExtResource("3_ywd56")
+texto = "Perguntar o que ela faria se tudo melhorasse"
+mudanca_confianca = 2
+confianca_minima = 0
+resposta_jogador = "Se um dia a gente encontrar um lugar tranquilo, o que você gostaria de fazer?"
+resposta_npc = "Abrir uma oficina com uma janela grande. E plantar alguma coisa. Você estaria convidado para o café."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_t067c"]
+script = ExtResource("3_ywd56")
+texto = "Dizer que sentimentos são uma fraqueza"
+mudanca_confianca = -2
+confianca_minima = 0
+resposta_jogador = "É melhor não se apegar a ninguém. Só atrapalha a sobrevivência."
+resposta_npc = "Talvez seja mais fácil pensar assim. Mas não é assim que eu quero viver."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_ub357"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Antes, eu tinha um apartamento pequeno e uma oficina. Perdi os dois. O que mais me assusta é perder a vontade de me importar com alguém."
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_y57aq"), SubResource("Resource_40vye"), SubResource("Resource_t067c")])
+
+[sub_resource type="Resource" id="Resource_oliqj"]
+script = ExtResource("3_ywd56")
+texto = "Admitir que gosta da companhia dela"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Consigo, principalmente quando estou conversando com você."
+resposta_npc = "Eu gosto da sua companhia também. Mais do que esperava."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_1vhic"]
+script = ExtResource("3_ywd56")
+texto = "Ser sincero sobre o próprio medo"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Tenho medo de perder outras pessoas. Por isso demoro a me aproximar."
+resposta_npc = "A gente pode ir com calma. Não precisa esconder isso de mim."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_46vka"]
+script = ExtResource("3_ywd56")
+texto = "Mudar de assunto"
+mudanca_confianca = 0
+confianca_minima = 0
+resposta_jogador = "É melhor falarmos sobre a viagem."
+resposta_npc = "Tudo bem. Podemos conversar sobre isso em outra hora."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_ely82"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "E você? Ainda consegue imaginar alguma coisa boa para depois?"
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_oliqj"), SubResource("Resource_1vhic"), SubResource("Resource_46vka")])
+
+[sub_resource type="Resource" id="Resource_qreun"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Volta antes de escurecer? Quero te dizer uma coisa."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_d0cac"]
+script = ExtResource("1_trx7k")
+titulo = "O que ainda vale a pena"
+fundo = ExtResource("fundo_tarde")
+confianca_para_avancar = 6
+falas = Array[ExtResource("2_5a1ou")]([SubResource("Resource_55top"), SubResource("Resource_68d1t"), SubResource("Resource_ub357"), SubResource("Resource_ely82"), SubResource("Resource_qreun")])
+recompensa = "nenhuma"
+quantidade_recompensa = 0
+
+[sub_resource type="Resource" id="Resource_yllaj"]
+script = ExtResource("2_5a1ou")
+falante = 2
+texto = "A luz do fim da tarde ilumina o rosto de Helena. O rádio toca baixinho ao lado dela."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_0w1go"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Quando nos conhecemos, eu não sabia se podia confiar em você. Agora, é a primeira pessoa que procuro quando acontece alguma coisa."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_ev5fi"]
+script = ExtResource("3_ywd56")
+texto = "Perguntar se pode beijá-la"
+mudanca_confianca = 1
+confianca_minima = 6
+resposta_jogador = "Posso te beijar, Helena?"
+resposta_npc = "Pode. Eu também quero."
+efeito = 1
+
+[sub_resource type="Resource" id="Resource_3ue8x"]
+script = ExtResource("3_ywd56")
+texto = "Pedir para esperar mais um pouco"
+mudanca_confianca = 0
+confianca_minima = 0
+resposta_jogador = "Gosto de você, mas queria ir mais devagar."
+resposta_npc = "Claro. Não temos pressa. Conversa comigo quando quiser."
+efeito = 2
+
+[sub_resource type="Resource" id="Resource_mfkg1"]
+script = ExtResource("3_ywd56")
+texto = "Dizer que prefere manter a amizade"
+mudanca_confianca = 0
+confianca_minima = 0
+resposta_jogador = "Você é importante para mim, mas prefiro que a gente continue como amigos."
+resposta_npc = "Obrigada por ser sincero. Nossa amizade continua de pé."
+efeito = 3
+
+[sub_resource type="Resource" id="Resource_hpm6s"]
+script = ExtResource("2_5a1ou")
+falante = 1
+texto = "Eu sinto o mesmo. E tem uma coisa que eu queria te perguntar."
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_ev5fi"), SubResource("Resource_3ue8x"), SubResource("Resource_mfkg1")])
+
+[sub_resource type="Resource" id="Resource_aqcvl"]
+script = ExtResource("1_trx7k")
+titulo = "Antes de escurecer"
+fundo = ExtResource("fundo_tarde")
+confianca_para_avancar = 6
+falas = Array[ExtResource("2_5a1ou")]([SubResource("Resource_yllaj"), SubResource("Resource_0w1go"), SubResource("Resource_hpm6s")])
+recompensa = "nenhuma"
+quantidade_recompensa = 0
+
+[sub_resource type="Resource" id="Resource_vub8i"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Fiquei imaginando como vai ser acordar amanhã e saber que você está por perto."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_ohqpi"]
+script = ExtResource("2_5a1ou")
+falante = 1
+texto = "Gostei dessa ideia."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_cqsnu"]
+script = ExtResource("3_ywd56")
+texto = "Convidar Helena para seguir juntos"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Vem com a gente. Vamos decidir o caminho juntos."
+resposta_npc = "Juntos, então. E quando encontrarmos um lugar seguro, ainda te devo aquele café."
+efeito = 4
+
+[sub_resource type="Resource" id="Resource_ugee0"]
+script = ExtResource("3_ywd56")
+texto = "Combinar um encontro depois da ponte"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Vamos combinar um sinal no rádio, caso a gente se separe."
+resposta_npc = "Três toques curtos. Eu vou reconhecer. E vou esperar por você."
+efeito = 4
+
+[sub_resource type="Resource" id="Resource_eg3tl"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Quero ir com você e com a Lia até a ponte. Posso levar o rádio e ajudar a encontrar uma rota segura."
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_cqsnu"), SubResource("Resource_ugee0")])
+
+[sub_resource type="Resource" id="Resource_02nfe"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Toma esta munição. Quero que você chegue inteiro ao nosso próximo encontro."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_i6e1g"]
+script = ExtResource("1_trx7k")
+titulo = "O caminho de amanhã"
+fundo = ExtResource("fundo_noite")
+confianca_para_avancar = 0
+falas = Array[ExtResource("2_5a1ou")]([SubResource("Resource_vub8i"), SubResource("Resource_ohqpi"), SubResource("Resource_eg3tl"), SubResource("Resource_02nfe")])
+recompensa = "municao"
+quantidade_recompensa = 1
+
+[sub_resource type="Resource" id="Resource_cr3tf"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Que bom te ver. O rádio continua funcionando, e separei algumas notícias para você e para a Lia."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_vww8t"]
+script = ExtResource("2_5a1ou")
+falante = 1
+texto = "Obrigado, Helena. É bom saber que posso contar com uma amiga."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_d0n14"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Sempre. Vamos nos ajudar até a ponte."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_4mjrx"]
+script = ExtResource("1_trx7k")
+titulo = "Amigos de estrada"
+fundo = ExtResource("fundo_tarde")
+confianca_para_avancar = 0
+falas = Array[ExtResource("2_5a1ou")]([SubResource("Resource_cr3tf"), SubResource("Resource_vww8t"), SubResource("Resource_d0n14")])
+recompensa = "nenhuma"
+quantidade_recompensa = 0
+
+[sub_resource type="Resource" id="Resource_58c7h"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Consegui sintonizar aquela música de novo. Guardei este lugar ao seu lado."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_1gre6"]
+script = ExtResource("3_ywd56")
+texto = "Segurar a mão dela"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Posso segurar sua mão?"
+resposta_npc = "Pode. Fica mais um pouco comigo."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_mu0es"]
+script = ExtResource("3_ywd56")
+texto = "Perguntar sobre os planos dela"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "O que vamos fazer quando chegarmos à ponte?"
+resposta_npc = "Primeiro, procurar água. Depois, encontrar um teto onde a gente possa descansar juntos."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_pqcjf"]
+script = ExtResource("2_5a1ou")
+falante = 1
+texto = "Acho que vou me acostumar a voltar para perto de você."
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_1gre6"), SubResource("Resource_mu0es")])
+
+[sub_resource type="Resource" id="Resource_seaoo"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Até já. Não demora muito."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_26ohg"]
+script = ExtResource("1_trx7k")
+titulo = "Uma música para dois"
+fundo = ExtResource("fundo_noite")
+confianca_para_avancar = 0
+falas = Array[ExtResource("2_5a1ou")]([SubResource("Resource_58c7h"), SubResource("Resource_pqcjf"), SubResource("Resource_seaoo")])
+recompensa = "nenhuma"
+quantidade_recompensa = 0
+
+[sub_resource type="Resource" id="Resource_mdn6d"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Estive pensando naquela oficina com janela grande. Acho que cabe uma cadeira para você também."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_fq7qk"]
+script = ExtResource("3_ywd56")
+texto = "Brincar sobre construir uma casa"
+mudanca_confianca = 0
+confianca_minima = 0
+resposta_jogador = "Posso construir uma mesa. Não prometo que ela vai ficar reta."
+resposta_npc = "Se ficar torta, a gente conserta juntos. Como quase tudo agora."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_7qk36"]
+script = ExtResource("3_ywd56")
+texto = "Dizer que está feliz ao lado dela"
+mudanca_confianca = 1
+confianca_minima = 0
+resposta_jogador = "Mesmo com tudo isso, estou feliz por ter encontrado você."
+resposta_npc = "Eu também estou feliz. Vamos cuidar um do outro."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_q7qir"]
+script = ExtResource("2_5a1ou")
+falante = 1
+texto = "Só uma cadeira?"
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_fq7qk"), SubResource("Resource_7qk36")])
+
+[sub_resource type="Resource" id="Resource_bb3yt"]
+script = ExtResource("1_trx7k")
+titulo = "Planos para depois da ponte"
+fundo = ExtResource("fundo_noite")
+confianca_para_avancar = 0
+falas = Array[ExtResource("2_5a1ou")]([SubResource("Resource_mdn6d"), SubResource("Resource_q7qir")])
+recompensa = "nenhuma"
+quantidade_recompensa = 0
+
+[sub_resource type="Resource" id="Resource_5qax8"]
+script = ExtResource("2_5a1ou")
+falante = 2
+texto = "Helena se aproxima e apoia a mão no seu ombro. Vocês trocam um beijo carinhoso, enquanto o rádio continua tocando baixinho."
+ilustracao = ExtResource("5_k48rd")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_dtypw"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Eu queria fazer isso desde a tarde em que ouvimos aquela música."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_s7mi7"]
+script = ExtResource("2_5a1ou")
+falante = 1
+texto = "Eu também. E gostaria que isso fosse só o começo."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_uak5c"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Para mim, é o começo. Volta aqui depois? Quero conversar sobre o que vamos fazer juntos."
+retrato = ExtResource("4_pn8vq")
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_nj0d3"]
+script = ExtResource("2_5a1ou")
+falante = 0
+texto = "Você voltou. Ainda estou desconfortável com o jeito que nossa conversa terminou."
+escolhas = Array[ExtResource("3_ywd56")]([])
+
+[sub_resource type="Resource" id="Resource_7b0kp"]
+script = ExtResource("3_ywd56")
+texto = "Pedir desculpas com sinceridade"
+mudanca_confianca = 4
+confianca_minima = 0
+resposta_jogador = "Desculpa. Eu passei dos limites e quero respeitar você."
+resposta_npc = "Aceito suas desculpas. Vamos recomeçar com mais calma."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_1bv4q"]
+script = ExtResource("3_ywd56")
+texto = "Perguntar como reparar a situação"
+mudanca_confianca = 4
+confianca_minima = 0
+resposta_jogador = "O que posso fazer para você se sentir segura comigo?"
+resposta_npc = "Comece me ouvindo. Acho que você está tentando de verdade."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_i0re1"]
+script = ExtResource("3_ywd56")
+texto = "Insistir que não fez nada de errado"
+mudanca_confianca = -1
+confianca_minima = 0
+resposta_jogador = "Você está exagerando. Não fiz nada demais."
+resposta_npc = "Então é melhor cada um ficar no seu canto por enquanto."
+efeito = 0
+
+[sub_resource type="Resource" id="Resource_vax4q"]
+script = ExtResource("2_5a1ou")
+falante = 1
+texto = "Eu pensei no que aconteceu."
+escolhas = Array[ExtResource("3_ywd56")]([SubResource("Resource_7b0kp"), SubResource("Resource_1bv4q"), SubResource("Resource_i0re1")])
+
+[sub_resource type="Resource" id="Resource_jpwvc"]
+script = ExtResource("1_trx7k")
+titulo = "Reconstruindo a confiança"
+fundo = ExtResource("fundo_tarde")
+confianca_para_avancar = 0
+falas = Array[ExtResource("2_5a1ou")]([SubResource("Resource_nj0d3"), SubResource("Resource_vax4q")])
+recompensa = "nenhuma"
+quantidade_recompensa = 0
+
+[resource]
+script = ExtResource("8_ktqsh")
+nome_npc = "Helena"
+idade_npc = 36
+nome_jogador = "Você"
+idade_jogador = 38
+retrato_npc = ExtResource("7_x35ha")
+retrato_jogador = ExtResource("6_31ejx")
+fundo_padrao = ExtResource("fundo_tarde")
+cenas = Array[ExtResource("1_trx7k")]([SubResource("Resource_eukra"), SubResource("Resource_jlhlb"), SubResource("Resource_d0cac"), SubResource("Resource_aqcvl"), SubResource("Resource_i6e1g")])
+reconciliacao = SubResource("Resource_jpwvc")
+depois_do_relacionamento = Array[ExtResource("1_trx7k")]([SubResource("Resource_26ohg"), SubResource("Resource_bb3yt")])
+depois_da_amizade = SubResource("Resource_4mjrx")
+falas_do_beijo = Array[ExtResource("2_5a1ou")]([SubResource("Resource_5qax8"), SubResource("Resource_dtypw"), SubResource("Resource_s7mi7"), SubResource("Resource_uak5c")])

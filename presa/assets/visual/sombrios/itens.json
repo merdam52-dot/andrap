@@ -1,0 +1,198 @@
+{
+  "municao": {
+    "name": "Munição",
+    "file": "itens/municao.webp",
+    "world_width": 0.85,
+    "bottom_padding": 0.0625
+  },
+  "comida": {
+    "name": "Comida",
+    "file": "itens/comida.webp",
+    "world_width": 0.75,
+    "bottom_padding": 0.0625
+  },
+  "remedio": {
+    "name": "Remédio",
+    "file": "itens/remedio.webp",
+    "world_width": 0.8,
+    "bottom_padding": 0.0625
+  },
+  "papelao": {
+    "name": "Papelão",
+    "file": "itens/papelao.webp",
+    "world_width": 1.05,
+    "bottom_padding": 0.0625
+  },
+  "almofada": {
+    "name": "Almofada",
+    "file": "itens/almofada.webp",
+    "world_width": 0.85,
+    "bottom_padding": 0.0625
+  },
+  "cobertor": {
+    "name": "Cobertor",
+    "file": "itens/cobertor.webp",
+    "world_width": 0.9,
+    "bottom_padding": 0.0625
+  },
+  "lampiao": {
+    "name": "Lampião",
+    "file": "itens/lampiao.webp",
+    "world_width": 0.65,
+    "bottom_padding": 0.0625
+  },
+  "pilha": {
+    "name": "Pilhas",
+    "file": "itens/pilha.webp",
+    "world_width": 0.65,
+    "bottom_padding": 0.0625
+  },
+  "tabua": {
+    "name": "Tábuas",
+    "file": "itens/tabua.webp",
+    "world_width": 1.15,
+    "bottom_padding": 0.0625
+  },
+  "corrente": {
+    "name": "Corrente",
+    "file": "itens/corrente.webp",
+    "world_width": 0.8,
+    "bottom_padding": 0.0625
+  },
+  "sopa": {
+    "name": "Sopa",
+    "file": "itens/sopa.webp",
+    "world_width": 0.7,
+    "bottom_padding": 0.0625
+  },
+  "caderno": {
+    "name": "Caderno",
+    "file": "itens/caderno.webp",
+    "world_width": 0.7,
+    "bottom_padding": 0.0625
+  },
+  "fusivel": {
+    "name": "Fusível",
+    "file": "itens/fusivel.webp",
+    "world_width": 0.7,
+    "bottom_padding": 0.0625
+  },
+  "antibioticos": {
+    "name": "Antibióticos",
+    "file": "itens/antibioticos.webp",
+    "world_width": 0.7,
+    "bottom_padding": 0.0625
+  },
+  "carta": {
+    "name": "Carta",
+    "file": "itens/carta.webp",
+    "world_width": 0.75,
+    "bottom_padding": 0.0625
+  },
+  "mochila": {
+    "name": "Mochila abandonada",
+    "file": "itens/mochila.webp",
+    "world_width": 0.85,
+    "bottom_padding": 0.0625
+  },
+  "remedios": {
+    "name": "Remédio",
+    "file": "itens/remedio.webp",
+    "world_width": 0.8,
+    "bottom_padding": 0.0625,
+    "alias_of": "remedio"
+  },
+  "fusível": {
+    "name": "Fusível",
+    "file": "itens/fusivel.webp",
+    "world_width": 0.7,
+    "bottom_padding": 0.0625,
+    "alias_of": "fusivel"
+  },
+  "antibióticos": {
+    "name": "Antibióticos",
+    "file": "itens/antibioticos.webp",
+    "world_width": 0.7,
+    "bottom_padding": 0.0625,
+    "alias_of": "antibioticos"
+  },
+  "memoria_cidade": {
+    "name": "Mochila abandonada",
+    "file": "itens/mochila.webp",
+    "world_width": 0.85,
+    "bottom_padding": 0.0625,
+    "alias_of": "mochila"
+  },
+  "abrigo-cama": {
+    "name": "Cama do abrigo",
+    "file": "abrigo/abrigo-cama.webp",
+    "world_width": 2.8,
+    "bottom_padding": 0.0625
+  },
+  "abrigo-lampiao": {
+    "name": "Lampião do abrigo",
+    "file": "abrigo/abrigo-lampiao.webp",
+    "world_width": 1.2,
+    "bottom_padding": 0.0625
+  },
+  "abrigo-barricada": {
+    "name": "Barricada",
+    "file": "abrigo/abrigo-barricada.webp",
+    "world_width": 2.2,
+    "bottom_padding": 0.0625
+  },
+  "faca": {
+    "name": "Faca",
+    "file": "itens/faca.webp",
+    "world_width": 0.65,
+    "bottom_padding": 0.06
+  },
+  "bandagens": {
+    "name": "Bandagem",
+    "file": "itens/bandagens.webp",
+    "world_width": 0.6,
+    "bottom_padding": 0.06
+  },
+  "tecido": {
+    "name": "Tecido",
+    "file": "itens/tecido.webp",
+    "world_width": 0.65,
+    "bottom_padding": 0.06
+  },
+  "pedras": {
+    "name": "Pedras",
+    "file": "itens/pedras.webp",
+    "world_width": 0.6,
+    "bottom_padding": 0.06
+  },
+  "corda": {
+    "name": "Corda",
+    "file": "itens/corda.webp",
+    "world_width": 0.8,
+    "bottom_padding": 0.06
+  },
+  "casaco": {
+    "name": "Casaco de inverno",
+    "file": "itens/casaco.webp",
+    "world_width": 0.85,
+    "bottom_padding": 0.06
+  },
+  "insulina": {
+    "name": "Insulina",
+    "file": "itens/insulina.webp",
+    "world_width": 0.55,
+    "bottom_padding": 0.06
+  },
+  "fotografia": {
+    "name": "Fotografia de Clara",
+    "file": "itens/fotografia.webp",
+    "world_width": 0.6,
+    "bottom_padding": 0.06
+  },
+  "pistola": {
+    "name": "Pistola",
+    "file": "itens/pistola.webp",
+    "world_width": 0.6,
+    "bottom_padding": 0.06
+  }
+}
