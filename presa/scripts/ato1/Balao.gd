@@ -199,6 +199,9 @@ static func obter_retrato(s: String) -> Texture2D:
 	elif k in ["voce", "jogador", "protagonista", "sobrevivente"]:
 		arquivo = "sobrevivente-sprite.webp"
 		regiao = Rect2(0.247, 0.088, 0.495, 0.435)
+	elif k in ["bandido", "bandidos"]:
+		arquivo = "bandido-sprite.webp"
+		regiao = Rect2(0.235, 0.065, 0.53, 0.465)
 	else:
 		var slug := k.replace(" ", "-").replace("/", "-")
 		for extensao in ["webp", "png", "jpg"]:

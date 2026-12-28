@@ -381,7 +381,7 @@ func abrir(dados: Dictionary, id: String = "") -> void:
 	_proxima()
 
 
-# As ilustrações são geradas no ComfyUI, no outro computador.
+# Ilustrações dos quadrinhos, carregadas automaticamente quando existem.
 # Consulte PENDENCIAS-OUTRO-COMPUTADOR.md na raiz do repositório.
 var _id_gibi := ""
 var _manifesto_gibi: Dictionary = {}

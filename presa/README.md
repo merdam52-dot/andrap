@@ -32,7 +32,7 @@ O progresso é salvo automaticamente. Use **Continuar o Ato 1** no menu para ret
 
 Os itens no chão aparecem com um brilho discreto. O inventário mostra os itens próximos, os equipamentos e a mochila, onde é possível arrastar, usar, equipar ou largar objetos. A arma de fogo faz barulho e atrai infectados; prefira passar despercebido ou distrair os infectados.
 
-Para editar o Ato 1, abra `historia/Ato1.json`. Cada cena contém falas e escolhas. As conversas comuns usam retrato e balão de fala. As cenas importantes mostram uma página de quadrinhos centralizada sobre o jogo e acrescentam quadros conforme o diálogo avança. O campo `"captura": true` em uma cena também ativa os quadrinhos. As ilustrações serão geradas no ComfyUI no outro computador; até lá, os quadros usam imagens capturadas do mapa. Consulte [as tarefas reservadas](../PENDENCIAS-OUTRO-COMPUTADOR.md).
+Para editar o Ato 1, abra `historia/Ato1.json`. Cada cena contém falas e escolhas. As conversas comuns usam retrato e balão de fala. As cenas importantes mostram uma página de quadrinhos centralizada sobre o jogo e acrescentam quadros conforme o diálogo avança. O campo `"captura": true` em uma cena também ativa os quadrinhos. Os quadrinhos usam ilustrações salvas em `assets/gibi/`. Consulte [o registro das tarefas de arte](../PENDENCIAS-OUTRO-COMPUTADOR.md).
 
 ## Bandidos armados
 

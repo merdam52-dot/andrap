@@ -42,6 +42,9 @@ func alertar() -> void:
 	if novo and zona and is_instance_valid(zona.jogador):
 		if position.distance_to(zona.jogador.position) < 14.0:
 			zona.avisar("Um bandido viu você! Use carros e paredes para se proteger ou atire com a pistola [F].")
+			var dialogo = zona.get("dialogo")
+			if is_instance_valid(dialogo) and dialogo.has_method("balao_ambiente"):
+				dialogo.balao_ambiente("Bandido", "Para aí! Essa área é minha.", 2.5)
 
 
 func distrair(local: Vector3) -> void:
