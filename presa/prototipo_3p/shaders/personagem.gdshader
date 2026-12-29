@@ -1,7 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
-uniform bool rosto = false;
 uniform bool texturizado = false;
 uniform sampler2D textura : source_color, filter_linear_mipmap, hint_default_white;
 uniform float preenchimento = 0.06;
@@ -13,7 +12,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 c = (rosto || texturizado) ? texture(textura, UV).rgb : COLOR.rgb;
+	vec3 c = texturizado ? texture(textura, UV).rgb : COLOR.rgb;
 	float cinza = dot(c, vec3(0.299, 0.587, 0.114));
 	c = mix(vec3(cinza), c, 0.8);
 	float sujeira = sin(local.x * 31.0 + sin(local.y * 17.0)) * sin(local.y * 23.0 + local.z * 29.0);

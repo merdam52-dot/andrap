@@ -19,6 +19,6 @@ void sky() {
 	c = mix(c, c * 0.6 + brasa * b * 0.3, nuvem * 0.7);
 	vec3 lua = normalize(vec3(0.45, 0.42, -0.78));
 	float l = max(dot(d, lua), 0.0);
-	c += vec3(0.5, 0.6, 0.75) * (smoothstep(0.9993, 0.9996, l) * 0.8 + pow(l, 60.0) * 0.12 + pow(l, 8.0) * 0.04) * (1.0 - nuvem * 0.6);
+	c += vec3(0.5, 0.6, 0.75) * (smoothstep(0.99975, 0.99985, l) * 0.6 + pow(l, 60.0) * 0.12 + pow(l, 8.0) * 0.04) * (1.0 - nuvem * 0.6);
 	COLOR = c;
 }

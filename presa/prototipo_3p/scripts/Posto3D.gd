@@ -326,11 +326,11 @@ func _liso(nome: String, cor: Color, rug := 0.8, metal := 0.0, emissao := 0.0) -
 
 
 func _materiais() -> void:
-	_sup("parede", "reboco", {"escala": 0.28, "tinta": Color(0.95, 0.9, 0.8), "saturacao": 0.55, "sujeira": 0.8})
+	_sup("parede", "reboco", {"escala": 0.28, "tinta": Color(0.85, 0.82, 0.74), "saturacao": 0.3, "sujeira": 0.9})
 	_sup("concreto", "concreto", {"escala": 0.35, "saturacao": 0.3, "ganho": 1.5, "sujeira": 0.5})
 	_sup("concreto_escuro", "concreto", {"escala": 0.35, "saturacao": 0.3, "ganho": 0.9})
 	_sup("vermelho", "metal", {"escala": 0.8, "tinta": Color(0.48, 0.11, 0.07), "pintura": 1.0, "desgaste": 0.35, "rugosidade": 0.9, "relevo": 0.5})
-	_sup("branco", "metal", {"escala": 0.8, "tinta": Color(0.62, 0.6, 0.55), "pintura": 1.0, "desgaste": 0.3, "sujeira": 0.7, "relevo": 0.5})
+	_sup("branco", "metal", {"escala": 0.8, "tinta": Color(0.62, 0.6, 0.55), "pintura": 1.0, "desgaste": 0.18, "sujeira": 0.8, "relevo": 0.5})
 	_sup("azul", "metal", {"escala": 0.8, "tinta": Color(0.12, 0.2, 0.3), "pintura": 1.0, "desgaste": 0.3, "relevo": 0.5})
 	_sup("amarelo", "metal", {"escala": 1.0, "tinta": Color(0.6, 0.42, 0.08), "pintura": 1.0, "desgaste": 0.45})
 	_sup("aco", "metal", {"escala": 1.0, "tinta": Color(0.16, 0.17, 0.18), "pintura": 1.0, "desgaste": 0.25, "metal": 0.4, "rugosidade": 0.8})
@@ -338,16 +338,16 @@ func _materiais() -> void:
 	_sup("telha", "telha", {"escala": 0.6, "tinta": Color(0.7, 0.72, 0.72), "saturacao": 0.5, "metal": 0.3, "sujeira": 0.7})
 	_sup("madeira", "madeira", {"escala": 0.9, "tinta": Color(1.0, 0.9, 0.8), "ganho": 1.6, "sujeira": 0.4})
 	_sup("casca", "casca", {"escala": 1.2, "saturacao": 0.4, "ganho": 0.8, "sujeira": 0.2})
-	_sup("carro_a", "metal", {"escala": 0.7, "tinta": Color(0.36, 0.1, 0.07), "pintura": 1.0, "desgaste": 0.5, "rugosidade": 0.7, "relevo": 0.3, "local_uv": true, "sujeira": 0.8})
-	_sup("carro_b", "metal", {"escala": 0.7, "tinta": Color(0.25, 0.32, 0.36), "pintura": 1.0, "desgaste": 0.45, "rugosidade": 0.7, "relevo": 0.3, "local_uv": true, "sujeira": 0.8})
-	_sup("carro_c", "metal", {"escala": 0.7, "tinta": Color(0.45, 0.42, 0.33), "pintura": 1.0, "desgaste": 0.55, "rugosidade": 0.7, "relevo": 0.3, "local_uv": true, "sujeira": 0.8})
+	_sup("carro_a", "metal", {"escala": 0.7, "tinta": Color(0.36, 0.1, 0.07), "pintura": 1.0, "desgaste": 0.25, "rugosidade": 0.6, "relevo": 0.3, "local_uv": true, "sujeira": 0.8})
+	_sup("carro_b", "metal", {"escala": 0.7, "tinta": Color(0.25, 0.32, 0.36), "pintura": 1.0, "desgaste": 0.22, "rugosidade": 0.6, "relevo": 0.3, "local_uv": true, "sujeira": 0.8})
+	_sup("carro_c", "metal", {"escala": 0.7, "tinta": Color(0.45, 0.42, 0.33), "pintura": 1.0, "desgaste": 0.3, "rugosidade": 0.6, "relevo": 0.3, "local_uv": true, "sujeira": 0.8})
 	_liso("borracha", Color(0.03, 0.03, 0.03), 0.9)
 	_liso("escuro", Color(0.02, 0.02, 0.02), 1.0)
 	_liso("vidro", Color(0.04, 0.06, 0.07), 0.12, 0.6)
 	_liso("cromo", Color(0.5, 0.5, 0.5), 0.35, 0.8)
 	_liso("farol", Color(0.55, 0.55, 0.5), 0.2, 0.3)
 	_liso("lanterna_carro", Color(0.3, 0.02, 0.02), 0.3)
-	_liso("janela_acesa", Color(0.9, 0.5, 0.2), 0.5, 0.0, 0.7)
+	_liso("janela_acesa", Color(0.75, 0.4, 0.16), 0.5, 0.0, 0.45)
 	_liso("visor", Color(0.3, 0.8, 0.5), 0.5, 0.0, 0.8)
 
 
@@ -398,7 +398,7 @@ func _atmosfera() -> void:
 	ambiente.fog_enabled = true
 	ambiente.fog_light_color = Color(0.16, 0.19, 0.23)
 	ambiente.fog_light_energy = 1.0
-	ambiente.fog_density = 0.028
+	ambiente.fog_density = 0.032
 	ambiente.fog_sky_affect = 0.35
 	ambiente.adjustment_enabled = true
 	ambiente.adjustment_contrast = 1.08
@@ -410,7 +410,7 @@ func _atmosfera() -> void:
 	sol = DirectionalLight3D.new()
 	sol.rotation_degrees = Vector3(-38, 150, 0)
 	sol.light_color = Color(0.55, 0.66, 0.9)
-	sol.light_energy = 0.55
+	sol.light_energy = 0.4
 	sol.shadow_enabled = true
 	sol.directional_shadow_max_distance = 40.0
 	sol.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -535,10 +535,10 @@ func _cobertura() -> void:
 			if acesa:
 				var pos := Vector3(x, h - 0.2, z)
 				var luz := _spot(pos, fria, 5.0, 11.0, 62.0, i == 1)
-				var f := _feixe(pos, h - 0.2, 2.6, fria, 0.10)
+				var f := _feixe(pos, h - 0.2, 2.6, fria, 0.22)
 				var halo := _halo(pos - Vector3(0, 0.1, 0), 2.4, fria)
 				if i == 5:
-					_pisca.append({"luz": luz, "energia": 5.0, "mat": mat, "feixe": f, "forca": 0.10, "halo": halo, "fase": 0.0})
+					_pisca.append({"luz": luz, "energia": 5.0, "mat": mat, "feixe": f, "forca": 0.22, "halo": halo, "fase": 0.0})
 			i += 1
 	_omni(Vector3(-1.0, 2.6, 0.5), fria, 0.9, 9.0)
 
@@ -751,9 +751,9 @@ func _carro(pos: Vector3, ang: float, mat: String) -> void:
 		_cx(g, Vector3(s * 0.905, 0.62, -0.3), Vector3(0.01, 0.55, 0.02), "escuro")
 		_cx(g, Vector3(s * 0.98, 0.98, 0.7), Vector3(0.14, 0.1, 0.08), mat)
 		for z in [-1.35, 1.35]:
-			_cil(g, Vector3(s * 0.86, 0.36, z), 0.4, 0.1, "escuro", Vector3(0, 0, 90))
-			_cil(g, Vector3(s * 0.84, 0.33, z), 0.33, 0.24, "borracha", Vector3(0, 0, 90))
-			_cil(g, Vector3(s * 0.85, 0.33, z), 0.19, 0.24, "ferrugem", Vector3(0, 0, 90))
+			_cil(g, Vector3(s * 0.86, 0.37, z), 0.38, 0.1, "escuro", Vector3(0, 0, 90))
+			_cil(g, Vector3(s * 0.82, 0.33, z), 0.33, 0.22, "borracha", Vector3(0, 0, 90))
+			_cil(g, Vector3(s * 0.83, 0.33, z), 0.18, 0.22, "aco", Vector3(0, 0, 90))
 	_cx(g, Vector3(0, 0.58, 2.2), Vector3(0.6, 0.12, 0.04), "escuro")
 	_cx(g, Vector3(0, 0.4, 2.22), Vector3(1.6, 0.14, 0.14), "aco")
 	_cx(g, Vector3(0, 0.42, -2.22), Vector3(1.6, 0.14, 0.14), "aco")
@@ -846,9 +846,9 @@ func _objetos() -> void:
 	_cx(self, pp + Vector3(0, 6.53, 2.0), Vector3(0.28, 0.03, 0.6), lm)
 	var lp := pp + Vector3(0, 6.45, 2.0)
 	var luz := _spot(lp, sodio, 6.0, 14.0, 55.0)
-	var fx := _feixe(lp, 6.45, 3.4, sodio, 0.12)
+	var fx := _feixe(lp, 6.45, 3.4, sodio, 0.25)
 	var hl := _halo(lp, 3.0, sodio)
-	_pisca.append({"luz": luz, "energia": 6.0, "mat": lm, "feixe": fx, "forca": 0.12, "halo": hl, "fase": 3.3})
+	_pisca.append({"luz": luz, "energia": 6.0, "mat": lm, "feixe": fx, "forca": 0.25, "halo": hl, "fase": 3.3})
 	bloquear(pp + Vector3(0, 3, 0), Vector3(0.25, 6, 0.25))
 
 	# Postes de energia ao longo da estrada.
@@ -1069,7 +1069,7 @@ func _vegetacao() -> void:
 			var lista: Array[Transform3D] = []
 			lista.assign(par[1][tipo])
 			var malha := _cruz(6.0, 12.0, 2) if tipo == "pinheiro" else _cruz(9.0, 9.0, 2)
-			_espalhar(par[0], malha, _veg(tipo, Color(0.9, 0.9, 0.9), 0.03, 0.15), lista)
+			_espalhar(par[0], malha, _veg(tipo, Color(0.45, 0.5, 0.5), 0.03, 0.05), lista)
 
 
 func _nevoa() -> void:

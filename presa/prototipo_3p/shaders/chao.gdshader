@@ -42,7 +42,7 @@ void fragment() {
 
 	vec2 ua = p / 3.0;
 	vec3 ca = mix(texture(asfalto_cor, ua).rgb, texture(asfalto_cor, vec2(ua.y, -ua.x) * 0.61 + 0.3).rgb, smoothstep(0.4, 0.6, n2.r));
-	ca = dessat(ca, 0.5) * (0.62 + 0.5 * n1.g);
+	ca = dessat(ca, 0.5) * (0.5 + 0.35 * n1.g);
 	vec3 na = texture(asfalto_nor, ua).rgb;
 
 	vec2 uc = p / 4.5;
@@ -75,17 +75,17 @@ void fragment() {
 	n = mix(n, nt, terra);
 
 	// Poças e asfalto úmido.
-	float campo = n1.b * 0.55 + n2.r * 0.45;
-	float umido = smoothstep(0.46, 0.56, campo) * (1.0 - terra * 0.7);
-	float poca = smoothstep(0.565, 0.585, campo) * (1.0 - terra);
-	c *= mix(1.0, 0.62, umido);
-	c *= mix(1.0, 0.55, poca);
+	float campo = n1.b * 0.7 + n2.r * 0.3;
+	float umido = smoothstep(0.47, 0.6, campo) * (1.0 - terra * 0.7);
+	float poca = smoothstep(0.6, 0.63, campo) * (1.0 - terra);
+	c *= mix(1.0, 0.78, umido);
+	c *= mix(1.0, 0.7, poca);
 
 	ALBEDO = c;
 	NORMAL_MAP = mix(n, vec3(0.5, 0.5, 1.0), poca);
 	NORMAL_MAP_DEPTH = 0.9;
-	ROUGHNESS = mix(mix(0.88, 0.5, umido), 0.08, poca);
-	SPECULAR = mix(0.35, 0.7, poca);
+	ROUGHNESS = mix(mix(0.9, 0.62, umido), 0.18, poca);
+	SPECULAR = mix(0.25, 0.5, poca);
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
-	EMISSION = reflexo * (poca * (0.08 + 0.9 * fres) + umido * fres * 0.12);
+	EMISSION = reflexo * (poca * (0.03 + 0.45 * fres));
 }
