@@ -10,6 +10,7 @@ var tempo_mira := 0.0
 var ponto_mira := Vector3.ZERO
 var disparos := 0
 var acertos := 0
+var negociando := false
 var _espera_tiro := 0.0
 var _memoria := 0.0
 var _voltando := false
@@ -80,6 +81,12 @@ func _ir(destino: Vector3, dt: float, velocidade: float) -> void:
 
 func atualizar(dt: float) -> void:
 	if not vivo or zona == null or animacao_especial:
+		return
+	if negociando:
+		parar()
+		mirando = false
+		tempo_mira = 0.0
+		_sinal.visible = false
 		return
 	var j: Personagem = zona.jogador
 	var dist := position.distance_to(j.position)

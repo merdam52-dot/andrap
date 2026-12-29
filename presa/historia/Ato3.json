@@ -1,0 +1,351 @@
+{
+  "a3-01": {
+    "titulo": "O sino tocou cedo",
+    "imagem": "",
+    "ao_vivo": true,
+    "captura": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "A clínica ainda cheira a gerador quente. Do outro lado da cidade, o sino da estação toca de novo — uma vez, depois outra, fora de hora."
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "Antônio escreveu para não atravessar depois do anoitecer. Ninguém escreveu o que fazer quando o sino toca de dia. Eu não tenho mais combustível para adivinhar."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Se alguém está tocando, alguém ainda consegue levantar o braço. Se ninguém está tocando, o sino virou isca. Nos dois casos, esperar até amanhã pode ser tarde."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "A gente vai agora, com luz. Sem tocar em sino nenhum até entender quem está do outro lado da corda."
+      },
+      {
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "A família dele está aqui. Se encontrarem Antônio vivo, tragam. Se encontrarem só o caderno, não mintam para a menina. Eu já menti uma vez."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "O rádio fica comigo. Se a clínica chamar, eu respondo. Se a estação chamar, eu anoto o nome."
+      }
+    ]
+  },
+  "a3-02": {
+    "titulo": "Quem voltou pela estrada",
+    "imagem": "",
+    "ao_vivo": true,
+    "captura": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "Na estrada de cascalho depois da clínica, o homem de casaco vermelho espera sentado num dormente. Desta vez ele não cobra pedágio. Ele aponta para a estação com o queixo.",
+        "se": "bandido_poupado"
+      },
+      {
+        "quem": "Bandido",
+        "texto": "Vocês me deixaram vivo. Eu não virei santo. Só descobri que a estação está pior do que a ponte. Tem gente minha lá dentro — e tem gente que não é minha, gritando atrás de uma porta.",
+        "se": "bandido_poupado"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Você quer o quê? Comida de novo? Ou quer que a gente limpe o caminho para o seu grupo?",
+        "se": "bandido_poupado"
+      },
+      {
+        "quem": "Bandido",
+        "texto": "Quero atravessar o pátio sem levar tiro nas costas. Vocês querem achar o homem do rádio. Eu não entro naquela sala. Eu só não atrapalho, se vocês não me entregarem para os infectados.",
+        "se": "bandido_poupado"
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Na estrada de cascalho, outro casaco vermelho bloqueia o caminho. Este não estava na ponte. Ele reconhece o silêncio de quem já atirou em alguém do grupo dele.",
+        "se": "bandido_vinganca"
+      },
+      {
+        "quem": "Bandido",
+        "texto": "Você matou o meu irmão de ponte. Eu podia atirar agora. Não atiro porque preciso de gente que saiba abrir porta. Depois, a conta volta.",
+        "se": "bandido_vinganca"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "A gente não veio negociar vingança. Vamos à estação. Se você atirar, o sino não vai ser o único barulho desta tarde.",
+        "se": "bandido_vinganca"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Ele vai seguir a gente. Homem com conta aberta não fica parado no cascalho.",
+        "se": "bandido_vinganca"
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Aceitar a trégua e seguir juntos até o pátio",
+        "acao": "a3_tregua",
+        "se": "bandido_poupado",
+        "resposta": [
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Você anda na frente, mãos visíveis. Se apontar a arma para a gente, a trégua acaba."
+          },
+          {
+            "quem": "Bandido",
+            "texto": "Justo. Eu também não confio em vocês. Confio menos nos mortos da plataforma."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Mandar o bandido embora e seguir sozinhos",
+        "acao": "a3_expulsar",
+        "se": "bandido_poupado",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "A gente não leva você até uma porta com gente presa. Some da estrada."
+          },
+          {
+            "quem": "Bandido",
+            "texto": "Então vocês vão achar o pátio do jeito difícil. Eu avisei. Aviso não é ajuda."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Oferecer passagem se ele baixar a arma",
+        "acao": "a3_passar",
+        "se": "bandido_vinganca",
+        "resposta": [
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Abaixa a arma e sai da frente. A conta do seu irmão não se paga com a gente morto no cascalho."
+          },
+          {
+            "quem": "Bandido",
+            "texto": "Hoje eu abaixo. Hoje. Não promete o anoitecer."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Não negociar e seguir pelo acostamento",
+        "acao": "a3_evitar",
+        "se": "bandido_vinganca",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "A gente não deve conversa a quem veio cobrar sangue. O acostamento é mais longo. Também é nosso."
+          },
+          {
+            "quem": "Narrador",
+            "texto": "Vocês desviam pelo mato. Atrás, o homem não atira. Ele só anota o caminho com os olhos."
+          }
+        ],
+        "conforto": 0
+      }
+    ]
+  },
+  "a3-03": {
+    "titulo": "A plataforma vazia",
+    "imagem": "",
+    "ao_vivo": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "A estação aparece depois de um vagão tombado. O relógio da plataforma está parado em 4:17. No alto, o sino ainda balança, como se alguém tivesse soltado a corda às pressas."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Tem marcas de unha na porta da sala de espera. Por dentro. Quem está lá não conseguiu sair — ou não quis abrir para o pátio."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Primeiro a gente vê o pátio. Depois a porta. Se o sino tocar de novo enquanto a gente estiver no meio, o rio inteiro vem pela linha do trem."
+      },
+      {
+        "quem": "Rádio",
+        "texto": "...se alguém estiver na estação... não toquem o sino... Antônio... a sala de espera..."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Essa voz não é gravação. Está fraca, mas está ao vivo. Alguém ainda tem pilha — e medo."
+      }
+    ]
+  },
+  "a3-04": {
+    "titulo": "A corda do sino",
+    "imagem": "",
+    "ao_vivo": true,
+    "captura": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "A corda do sino desce até a plataforma, gasta e escura. Ao lado, um bilhete preso com um prego: \"Não tocar. Eles vêm pelo som.\" A letra é de Antônio. O papel está rasgado na última linha."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Se a gente tocar, quem estiver escondido na cidade pode achar que ainda tem horário, ordem, alguém no comando. Também pode trazer o que está no mato."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Se a gente cortar a corda, ninguém usa o sino como isca. E ninguém usa o sino como pedido de socorro. A escolha não devolve o que o toque de hoje já chamou."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Da sala de espera, três batidas fracas respondem — o mesmo sinal de Helena. Alguém ouviu vocês chegar."
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Tocar o sino uma vez para chamar quem ainda estiver vivo",
+        "acao": "a3_tocar",
+        "resposta": [
+          {
+            "quem": "Narrador",
+            "texto": "O sino responde alto demais. A plataforma vibra. No mato além dos trilhos, várias cabeças se viram ao mesmo tempo."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Alguém na sala bateu de volta. Eles ouviram. Agora a gente precisa abrir a porta antes que o pátio encha."
+          },
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Foi escolha nossa. Então a pressa também é. Sem tiro, se der. Com tiro, se não der."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Cortar a corda e manter o silêncio",
+        "acao": "a3_cortar",
+        "resposta": [
+          {
+            "quem": "Narrador",
+            "texto": "A corda cede com um estalo curto. O sino fica mudo, pesado, inútil. O pátio continua quieto. Quietinho demais."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Ninguém mais vai chamar socorro com isso. Nem ninguém mais vai usar o som contra a clínica. Eu só espero que quem está preso não ache que a gente foi embora."
+          },
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Então a gente bate na porta. Três vezes. Como o rádio. Sem sino."
+          }
+        ],
+        "conforto": 0
+      }
+    ]
+  },
+  "a3-05": {
+    "titulo": "A sala de espera",
+    "imagem": "",
+    "ao_vivo": true,
+    "captura": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "A porta da sala de espera cede depois da terceira batida. Lá dentro, uma mulher segura um rádio com as duas mãos. Atrás dela, um homem de barba grisalha tenta se levantar e não consegue. É Antônio. A perna dele está amarrada com um cinto."
+      },
+      {
+        "quem": "Antônio",
+        "texto": "Vocês... a clínica? Marina ainda está de pé? Eu saí para buscar a Rita. Achei a Rita. Não achei o caminho de volta. O sino... eu não toquei de manhã. Alguém tocou por mim."
+      },
+      {
+        "quem": "Rita",
+        "texto": "Eu falei com a Helena pelo rádio, dias atrás. Depois a pilha acabou. Quando o sino tocou de dia, eu achei que fosse socorro. Era gente querendo ver quem ainda respondia."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Você é a voz da estação. Eu guardei o seu nome. Agora a gente tira vocês daqui. Devagar. A perna dele não aguenta heroísmo."
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "Marina pediu para não mentir. Então eu não vou dizer que o caminho está limpo. Eu vou dizer que a gente atravessa juntos, e que ninguém fica para trás nesta sala."
+      },
+      {
+        "quem": "Antônio",
+        "texto": "Se o sino tocou, eles já estão vindo. Levem a Rita primeiro. Eu fecho a porta por dentro se precisar. Não discutam. Eu já discuti comigo mesmo a noite inteira."
+      }
+    ],
+    "escolhas": [
+      {
+        "texto": "Levar Rita e Antônio juntos, mesmo mais devagar",
+        "acao": "a3_juntos",
+        "resposta": [
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Ninguém fecha porta por dentro hoje. Se a gente se separar, o pátio escolhe quem pega."
+          },
+          {
+            "quem": "Antônio",
+            "texto": "Então me deem um ombro. Eu ainda sei xingar o bastante para andar."
+          },
+          {
+            "quem": "Narrador",
+            "texto": "Vocês saem em quatro. O caminho fica mais lento. Também fica inteiro."
+          }
+        ],
+        "conforto": 0
+      },
+      {
+        "texto": "Levar Rita agora e voltar depois por Antônio",
+        "acao": "a3_dividir",
+        "resposta": [
+          {
+            "quem": "Você, 38 anos",
+            "texto": "Rita sai primeiro com Helena. Eu fico com Antônio e a gente volta pela linha, mais baixo."
+          },
+          {
+            "quem": "Rita",
+            "texto": "Eu não quero deixar ele. Mas se eu ficar, os dois grupos andam no mesmo medo. Vai. Só não demorem."
+          },
+          {
+            "quem": "Helena, 36 anos",
+            "texto": "Eu levo ela até a clínica. Se o rádio falhar, eu volto. Não some desta sala, Antônio."
+          }
+        ],
+        "conforto": 0
+      }
+    ]
+  },
+  "a3-06": {
+    "titulo": "O caminho de volta",
+    "imagem": "",
+    "ao_vivo": true,
+    "captura": true,
+    "falas": [
+      {
+        "quem": "Narrador",
+        "texto": "No cascalho da volta, o rádio da clínica chia. Marina pergunta se acharam alguém. Helena responde com os nomes, um de cada vez, como quem não quer perder nenhum no caminho."
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "A gente tocou o sino. A clínica precisa saber que o pátio pode receber visita depois do som.",
+        "se": "a3_tocou"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "A corda foi cortada. Ninguém mais toca aquele sino. Também ninguém mais usa ele para pedir ajuda. Marina precisa saber disso antes de ouvir o silêncio e achar que deu tudo certo.",
+        "se": "a3_cortou"
+      },
+      {
+        "quem": "Antônio",
+        "texto": "Diz para a minha filha que eu estou voltando. Não diz que eu estou inteiro. Diz que eu estou voltando.",
+        "se": "a3_juntos"
+      },
+      {
+        "quem": "Helena, 36 anos",
+        "texto": "Rita está comigo. Antônio ficou com ele na sala. Eu não gosto dessa frase. Vou repetir no rádio mesmo assim, para Marina não abrir a porta no escuro.",
+        "se": "a3_dividiu"
+      },
+      {
+        "quem": "Você, 38 anos",
+        "texto": "A estação não acabou. Só deixou de ser um mistério. O próximo problema vai ter nome, fome e, se a gente azarar, um casaco vermelho no caminho."
+      },
+      {
+        "quem": "Narrador",
+        "texto": "Fim do Ato 3."
+      }
+    ]
+  }
+}

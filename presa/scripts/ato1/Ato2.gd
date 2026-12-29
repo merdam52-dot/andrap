@@ -6,6 +6,10 @@ var _seguir := 0.0
 var _titulo_missao: Label
 
 
+func _etapa_mapa() -> String:
+	return "ato2-ponte"
+
+
 func _ready() -> void:
 	audio = preload("res://scripts/Audio.gd").new()
 	add_child(audio)
@@ -322,6 +326,8 @@ func _interagir_ponto(p: Node3D) -> void:
 	if enigmas.interagir(p):
 		return
 	match str(p.get_meta("id")):
+		"bandido_ponte":
+			_abrir_negociacao()
 		"clinica":
 			if not marcas.has("marina"):
 				mostrar("a2-02")
@@ -396,6 +402,10 @@ func _dialogo_terminou(acao: String) -> void:
 			etapa = "ato2-fim"
 			_salvar()
 			_mostrar_fim()
+		"neg-01":
+			_resolver_negociacao(acao)
+		"neg-02", "neg-03":
+			_resolver_veredito(acao)
 
 
 func condicao(c: String) -> bool:
@@ -473,4 +483,96 @@ func _mostrar_fim() -> void:
 		texto = "A mensagem chegou à estação de trem. Alguém respondeu pelo rádio."
 	audio.narracao.efeito(self, texto, "narracao/radio.ogg" if marcas.get("transmitir", false) else "narracao/gerador.ogg")
 	var col := _abrir_modal("A CLÍNICA", texto + "\n\nPróximo destino: a estação de trem.\nVocê concluiu a abertura do Ato 2.")
-	Estilo.botao(col, "Menu inicial", _menu, true)
+	Estilo.botao(col, "Continuar — Ato 3: o sino da estação", func():
+		_salvar()
+		GameState.ato1_continuar = true
+		_trocar("res://scenes/Ato3.tscn")
+	, true)
+	Estilo.botao(col, "Menu inicial", _menu)
+
+
+func _abrir_negociacao() -> void:
+	if marcas.get("negociou_bandido", false):
+		return
+	mostrar("neg-01")
+
+
+func _bandido_ponte() -> Node:
+	if mundo == null:
+		return null
+	return mundo._achar_bandido("bandido_ponte")
+
+
+func _alertar_perto() -> void:
+	for inf in infectados.get_children():
+		if is_instance_valid(inf) and inf.vivo and not inf.get_meta("decorativo", false):
+			if inf.position.distance_to(jogador.position) < 16.0:
+				inf.alertar()
+	jogador.ruido = 1.0
+
+
+func _resolver_negociacao(acao: String) -> void:
+	marcas["neg_caminho"] = acao
+	match acao:
+		"neg_comida":
+			comida = maxi(0, comida - 1)
+			conforto = clampi(conforto - 1, 0, 10)
+			mostrar("neg-02")
+		"neg_municao":
+			municao = maxi(0, municao - 2)
+			conforto = clampi(conforto - 1, 0, 10)
+			mostrar("neg-02")
+		"neg_blefe":
+			if municao >= 3:
+				mostrar("neg-02")
+			else:
+				vida = maxf(1.0, vida - 12.0)
+				dano = 1
+				conforto = clampi(conforto - 1, 0, 10)
+				avisar("O blefe falhou. O bandido acertou de raspão.")
+				mostrar("neg-03")
+		"neg_recusar", "neg_sem_comida":
+			vida = maxf(1.0, vida - 14.0)
+			dano = 1
+			_alertar_perto()
+			mostrar("neg-03")
+		_:
+			_explorar()
+	_salvar()
+
+
+func _resolver_veredito(acao: String) -> void:
+	marcas["negociou_bandido"] = true
+	var b = _bandido_ponte()
+	if acao == "neg_matar":
+		marcas["bandido_morto"] = true
+		marcas["bandido_poupado"] = false
+		if municao > 0:
+			municao -= 1
+			audio.tocar("tiro", -3)
+			_alertar_perto()
+		if b != null and is_instance_valid(b) and b.vivo:
+			b.eliminar()
+			mundo.registrar_bandidos()
+		else:
+			if not marcas.has("mortos"):
+				marcas["mortos"] = {}
+			marcas["mortos"]["bandido_ponte"] = true
+		municao += 2
+		conforto = clampi(conforto - 1, 0, 10)
+		avisar("O bandido caiu. Você recuperou munição, mas o tiro — ou o corpo — não passou despercebido.")
+	else:
+		marcas["bandido_poupado"] = true
+		marcas["bandido_morto"] = false
+		if b != null and is_instance_valid(b):
+			b.negociando = false
+			b.vivo = false
+			b.visible = false
+			b.queue_free()
+		conforto = mini(10, conforto + 1)
+		avisar("O bandido foi embora. Ele pode voltar quando a fome apertar.")
+		if str(marcas.get("neg_caminho", "")) in ["neg_recusar", "neg_sem_comida", "neg_blefe"]:
+			vida = maxf(1.0, vida - 6.0)
+			dano = 1
+	_salvar()
+	_explorar()

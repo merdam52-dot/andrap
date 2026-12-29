@@ -22,15 +22,20 @@ var _contador := 0
 
 
 func ato2() -> bool:
-	return str(z.etapa).begins_with("ato2")
+	var e := str(z.etapa)
+	return e.begins_with("ato2") or e.begins_with("ato3")
+
+
+func ato3() -> bool:
+	return str(z.etapa).begins_with("ato3")
 
 
 func externo() -> bool:
-	return str(z.etapa) in ["cidade", "estrada", "ato2-ponte"]
+	return str(z.etapa) in ["cidade", "estrada", "ato2-ponte", "ato3-mapa"]
 
 
 func submundo() -> bool:
-	return str(z.etapa) in ["farmacia", "casa"]
+	return str(z.etapa) in ["farmacia", "casa", "ato3-estacao"]
 
 
 func feito(chave: String) -> bool:
@@ -44,11 +49,13 @@ func regiao_em(p: Vector3) -> String:
 		return "canal"
 	if p.x < 21.0:
 		return "posto"
-	return "ponte"
+	if p.x < 44.0:
+		return "ponte"
+	return "estacao"
 
 
 func nome_regiao(r: String) -> String:
-	return str({"cidade": "Cidade abandonada", "canal": "Estrada do canal", "posto": "Posto da estrada velha", "ponte": "Ponte e clínica"}.get(r, ""))
+	return str({"cidade": "Cidade abandonada", "canal": "Estrada do canal", "posto": "Posto da estrada velha", "ponte": "Ponte e clínica", "estacao": "Estação de trem"}.get(r, ""))
 
 
 func livre(p: Vector3) -> bool:
@@ -56,8 +63,12 @@ func livre(p: Vector3) -> bool:
 		if absf(p.x) > 7.0 or absf(p.z) > 5.5:
 			return false
 	else:
-		if p.x < -34.0 or p.x > 44.0 or absf(p.z) > 11.0:
+		var limite_leste := 64.0 if ato3() else 44.0
+		if p.x < -34.0 or p.x > limite_leste or absf(p.z) > 11.0:
 			return false
+		if p.x > 43.65 and p.x < 44.35:
+			if not ato3() or absf(p.z) > 2.0:
+				return false
 		if p.x > -2.5 and p.x < 0.5:
 			if not feito("mundo_corda") or absf(p.z + 1.0) > 0.85:
 				return false
@@ -121,7 +132,10 @@ func criar() -> void:
 	_decorar()
 	_criar_barreiras()
 
-	if manha:
+	if ato3():
+		z.jogador.position = Vector3(38.5, 0, 0.5)
+		z._companheira(Vector3(37.6, 0, 1.6))
+	elif manha:
 		z.jogador.position = Vector3(16.0, 0, 1.0)
 		z._companheira(Vector3(15.0, 0, 2.0))
 	elif z.etapa == "estrada":
@@ -195,6 +209,24 @@ func _decorar() -> void:
 	_obj("oficina", Vector3(35.5, 0, 8.8), 0.6, Vector2(2.8, 2.0), true)
 	_obj("carro", Vector3(41.5, 0, 3.5), 3.6, Vector2(2.8, 1.5))
 	_obj("caixote", Vector3(27.0, 0, -7.0), 1.0, Vector2(0.9, 0.9), true)
+	if ato3():
+		_obj("predio-direita", Vector3(54.0, 0, -9.0), 8.0, Vector2(6.0, 3.0))
+		_obj("oficina", Vector3(50.0, 0, 8.6), 0.7, Vector2(3.0, 2.0), true)
+		_obj("carro", Vector3(47.5, 0, 3.2), 3.6, Vector2(2.8, 1.5))
+		_obj("caixote", Vector3(52.5, 0, 4.5), 1.0, Vector2(0.9, 0.9), true)
+		_obj("barril", Vector3(57.0, 0, -4.0), 1.0, Vector2(0.8, 0.8), true)
+		var trilho := Node3D.new()
+		trilho.position = Vector3(54.0, 0, 0)
+		z.mapa.add_child(trilho)
+		Arte.caixa(trilho, Vector3(0, 0.03, -1.1), Vector3(18.0, 0.06, 0.12), "4a4338")
+		Arte.caixa(trilho, Vector3(0, 0.03, 1.1), Vector3(18.0, 0.06, 0.12), "4a4338")
+		var sino_est := Node3D.new()
+		sino_est.position = Vector3(56.2, 0, -5.4)
+		z.mapa.add_child(sino_est)
+		Arte.caixa(sino_est, Vector3(0, 1.4, 0), Vector3(0.16, 2.8, 0.16), "5c4c38")
+		Arte.caixa(sino_est, Vector3(0.4, 2.7, 0), Vector3(0.95, 0.12, 0.12), "5c4c38")
+		Arte.peca(sino_est, "cone", Vector3(0.7, 2.2, 0), Vector3(0.34, 0.55, 0.34), "a58b52")
+		Arte.etiqueta(sino_est, "ESTAÇÃO", 3.2, "e8dfc8")
 
 	var cruz := Node3D.new()
 	cruz.position = Vector3(39.0, 0, -7.2)
@@ -250,6 +282,14 @@ func _criar_barreiras() -> void:
 	_cerca(fixas, 5.0, 1.8, 11.5)
 	_cerca(fixas, 21.0, -11.5, -2.2)
 	_cerca(fixas, 21.0, 2.2, 11.5)
+	_cerca(fixas, 44.0, -11.5, -2.2)
+	_cerca(fixas, 44.0, 2.2, 11.5)
+	if not ato3():
+		_cerca(fixas, 44.0, -2.2, 2.2)
+		var placa_est := Node3D.new()
+		placa_est.position = Vector3(42.8, 0, -2.8)
+		z.mapa.add_child(placa_est)
+		Arte.etiqueta(placa_est, "Estação — depois da clínica", 1.8, "b5ae98")
 	if not ato2():
 		_cerca(fixas, 21.0, -2.2, 2.2)
 		var placa := Node3D.new()
@@ -472,8 +512,25 @@ func _criar_conteudo() -> void:
 	else:
 		if z.marcas.get("mortos", {}).has("bandido_posto"):
 			_saque_bandido("bandido_posto", Vector3(18.5, 0, 3.0))
-		_bandido("bandido_ponte", Vector3(26.5, 0, -5.5), PI * 0.5)
+		if not feito("bandido_poupado"):
+			_bandido("bandido_ponte", Vector3(26.5, 0, -5.5), PI * 0.5)
 		_bandido("bandido_clinica", Vector3(37.5, 0, 4.5), PI * 0.5)
+	if ato3():
+		ponto("mundo:estacao", "Porta da estação", Vector3(54.0, 0, -6.2), "", "78b5ad")
+		ponto("mundo:sino_estacao", "Corda do sino", Vector3(56.2, 0, -4.4), "", "d6b365")
+		z._item("a3-comida", "comida", 1, Vector3(48.0, 0, 7.5))
+		z._item("a3-municao", "municao", 2, Vector3(58.5, 0, 6.0))
+		z._item("a3-bandagem", "bandagens", 1, Vector3(51.0, 0, -3.5))
+		_zumbi(Vector3(49.0, 0, -1.5))
+		_zumbi(Vector3(53.5, 0, 2.0))
+		_zumbi(Vector3(58.0, 0, -2.5))
+		if feito("a3_tocou"):
+			_zumbi(Vector3(46.5, 0, 1.0))
+			_zumbi(Vector3(55.0, 0, 5.5))
+		if (feito("bandido_poupado") or feito("bandido_morto")) and not feito("a3_encontro_bandido"):
+			_bandido("bandido_retorno", Vector3(47.8, 0, -4.8), PI * 0.5)
+		if feito("a3_vinganca_solta"):
+			_bandido("bandido_retorno", Vector3(52.0, 0, 6.5), PI)
 
 # --- Conversas e transições ---
 
@@ -562,10 +619,14 @@ func sair_submundo() -> void:
 			destino = Vector3(17.0, 0, -5.2)
 		"ato2-clinica":
 			destino = Vector3(39.0, 0, -5.2)
+		"ato3-estacao":
+			destino = Vector3(54.0, 0, -5.2)
 	var salvo = z.marcas.get("retorno_" + id, [])
 	if salvo is Array and salvo.size() == 2:
 		destino = Vector3(float(salvo[0]), 0, float(salvo[1]))
-	if z.has_method("_criar_ponte"):
+	if z.has_method("_etapa_mapa"):
+		z.etapa = z._etapa_mapa()
+	elif z.has_method("_criar_ponte"):
 		z.etapa = "ato2-ponte"
 	else:
 		z.etapa = "cidade"
@@ -629,6 +690,17 @@ func criar_submundo(id: String) -> void:
 		z._item("farmacia-tecido", "tecido", 2, Vector3(3.5, 0, 3.8))
 		z._item("farmacia-pedras", "pedras", 2, Vector3(-2.0, 0, 4.5))
 		_zumbi_sub("farmacia", Vector3(3.5, 0, -2.5))
+	elif id.ends_with("estacao"):
+		for x in [-4.5, -1.5, 1.5, 4.5]:
+			var banco: Node3D = z._movel(Vector3(x, 0, 1.8), Vector3(1.6, 0.45, 0.7), "5a5348")
+			Arte.caixa(banco, Vector3(0, 0.55, 0.28), Vector3(1.6, 0.7, 0.12), "4a453c")
+		z._movel(Vector3(-5.5, 0, -3.8), Vector3(2.4, 0.9, 1.2), "6a5a42")
+		z._movel(Vector3(5.4, 0, -4.2), Vector3(1.8, 1.6, 0.8), "4d463c")
+		Arte.caixa(z.mapa, Vector3(0, 0.02, -2.4), Vector3(4.2, 0.04, 2.2), "3f4744")
+		ponto("mundo:sobreviventes", "Sala de espera", Vector3(0.0, 0, -3.4), "", "d6b365")
+		z._item("a3-remedio", "remedio", 1, Vector3(4.6, 0, 3.4))
+		if not feito("a3_sala_limpa"):
+			_zumbi_sub("estacao", Vector3(2.4, 0, -0.6))
 	else:
 		var cama: Node3D = z._movel(Vector3(-5.0, 0, -3.8), Vector3(2.2, 0.5, 3.0), "6e5940")
 		Arte.ocultar_pecas(cama)
@@ -692,6 +764,12 @@ func preparar_interiores() -> void:
 			_zumbi_sub("interior", Vector3(6.5, 0, -0.5))
 	elif z.etapa == "ato2-clinica":
 		ponto("mundo:sair", "Voltar à rua", Vector3(-1.5, 0, 7.2), "", "78b5ad")
+	elif z.etapa == "ato3-estacao":
+		ponto("mundo:sair", "Voltar à plataforma", Vector3(0, 0, 5.0), "", "78b5ad")
+		ponto("mundo:sobreviventes", "Sala de espera", Vector3(0.0, 0, -3.6), "", "d6b365")
+		z._item("a3-remedio", "remedio", 1, Vector3(4.5, 0, -3.5))
+		if not feito("a3_sala_limpa"):
+			_zumbi_sub("estacao", Vector3(2.5, 0, -1.0))
 
 
 # --- Interações ---
@@ -756,6 +834,21 @@ func interagir(p: Node3D) -> bool:
 			entrar_submundo("ato2-casa" if ato2() else "casa")
 		"sair":
 			sair_submundo()
+		"estacao":
+			if z.has_method("_entrar_estacao"):
+				z._entrar_estacao()
+			else:
+				z.avisar("A estação ainda está fechada.")
+		"sino_estacao":
+			if z.has_method("_interagir_sino_estacao"):
+				z._interagir_sino_estacao()
+			else:
+				z.avisar("A corda do sino está gasta. Um bilhete diz para não tocar.")
+		"sobreviventes":
+			if z.has_method("_encontrar_sobreviventes"):
+				z._encontrar_sobreviventes()
+			else:
+				z.avisar("A sala de espera está em silêncio.")
 		"tomas":
 			_falar_tomas()
 		"agenda":
@@ -1040,6 +1133,11 @@ func atualizar(dt: float) -> void:
 			if _alarme <= 0.0:
 				z.avisar("O alarme parou. Os infectados estão voltando.")
 
+		if str(z.etapa) == "ato2-ponte":
+			_tentar_negociacao()
+		if ato3():
+			_eventos_ato3()
+
 	_visibilidade -= dt
 	if _visibilidade <= 0.0:
 		_visibilidade = 0.1
@@ -1095,6 +1193,26 @@ func atualizar(dt: float) -> void:
 # --- Missões ---
 
 func objetivo() -> String:
+	if ato3():
+		if z.etapa == "ato3-estacao":
+			if not feito("a3_sino"):
+				return "Volte à plataforma e decida o que fazer com o sino."
+			if not feito("a3_sobreviventes"):
+				return "Abra a sala de espera e encontre quem ainda responde."
+			return "Saia da estação. O caminho de volta ainda não acabou."
+		if not feito("a3_intro"):
+			return "Fale com Marina e siga para a estação de trem."
+		if (feito("bandido_poupado") or feito("bandido_morto")) and not feito("a3_encontro_bandido"):
+			return "Atravesse a estrada de cascalho até a estação."
+		if not feito("a3_chegou"):
+			return "Siga os trilhos até a plataforma da estação."
+		if not feito("visitou_ato3-estacao"):
+			return "Entre na estação e procure a sala de espera."
+		if not feito("a3_sino"):
+			return "Examine a corda do sino na plataforma."
+		if not feito("a3_sobreviventes"):
+			return "Volte à sala de espera."
+		return "Leve a notícia de volta. O Ato 3 se encerra na plataforma."
 	if ato2():
 		if z.etapa == "ato2-clinica":
 			return "Restabeleça a energia e ouça a gravação no rádio." if not z.enigmas.resolvido("clinica") else "Ouça a gravação no rádio do consultório."
@@ -1138,8 +1256,13 @@ func _qtd_pistas(id: String) -> int:
 
 func missoes() -> Array:
 	var lista: Array = []
-	if ato2():
+	if ato3():
+		lista.append(["PRINCIPAL", "O sino da estação", objetivo(), feito("a3_fim")])
+		lista.append(["SECUNDÁRIA", "Antônio e Rita", "Encontre quem ainda está preso na sala de espera.", feito("a3_sobreviventes")])
+	elif ato2():
 		lista.append(["PRINCIPAL", "A clínica", objetivo(), false])
+		if not feito("negociou_bandido"):
+			lista.append(["SECUNDÁRIA", "Pedágio na ponte", "O homem de casaco vermelho cobra a passagem. Negocie ou lute.", false])
 	elif z.etapa in ["interior", "noite", "manha", "fim"]:
 		lista.append(["PRINCIPAL", "Uma noite no posto", "Prepare o abrigo com Helena: cama, luz, proteção e aquecimento.", z.etapa != "interior"])
 	else:
@@ -1164,6 +1287,10 @@ func texto_missoes() -> String:
 func guia() -> Node3D:
 	var e = z.enigmas
 	if submundo():
+		if str(z.etapa) == "ato3-estacao":
+			if not feito("a3_sobreviventes"):
+				return e._buscar("mundo:sobreviventes")
+			return e._buscar("mundo:sair")
 		if _tipo_submundo() == "farmacia":
 			for p in ["farmacia_agenda", "farmacia_quadro"]:
 				if not e.tem_pista(p):
@@ -1178,6 +1305,12 @@ func guia() -> Node3D:
 		return e._buscar("mundo:sair")
 	if not externo():
 		return null
+	if ato3():
+		if not feito("a3_chegou"):
+			return e._buscar("mundo:estacao")
+		if not feito("a3_sino"):
+			return e._buscar("mundo:sino_estacao")
+		return e._buscar("mundo:estacao")
 	if ato2():
 		if not e.resolvido("ponte"):
 			return e.guia()
@@ -1220,6 +1353,49 @@ func nome_guia(g: Node3D) -> String:
 	if texto != "":
 		return "Ir até: " + texto
 	return "Ir até o objetivo"
+
+
+func _achar_bandido(id: String) -> Node:
+	for inf in z.infectados.get_children():
+		if is_instance_valid(inf) and bool(inf.get("bandido")) and str(inf.get_meta("mundo_id", "")) == id:
+			return inf
+	return null
+
+
+func _tentar_negociacao() -> void:
+	if feito("negociou_bandido") or z.fase != 0:
+		return
+	if z.marcas.get("mortos", {}).has("bandido_ponte"):
+		z.marcas["negociou_bandido"] = true
+		z.marcas["bandido_morto"] = true
+		return
+	var b = _achar_bandido("bandido_ponte")
+	if b == null or not b.vivo:
+		return
+	if z.jogador.position.distance_to(b.position) > 5.4:
+		return
+	b.negociando = true
+	b.alerta = 0.0
+	if z.has_method("_abrir_negociacao"):
+		z._abrir_negociacao()
+
+
+func _eventos_ato3() -> void:
+	if z.fase != 0:
+		return
+	if z.jogador.position.x > 46.0 and not feito("a3_chegou"):
+		z.marcas["a3_chegou"] = true
+		if z.has_method("mostrar"):
+			z.mostrar("a3-03")
+		z._salvar()
+		return
+	if (feito("bandido_poupado") or feito("bandido_morto")) and not feito("a3_encontro_bandido"):
+		var b = _achar_bandido("bandido_retorno")
+		if b != null and b.vivo and z.jogador.position.distance_to(b.position) < 4.4:
+			b.negociando = true
+			b.alerta = 0.0
+			if z.has_method("mostrar"):
+				z.mostrar("a3-02")
 
 
 func migrar_salvamento() -> void:

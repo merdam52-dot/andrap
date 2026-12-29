@@ -6,8 +6,8 @@ RPG zumbi isométrico para PC, em português e em formato paisagem 16:9 (1920 ×
 
 1. Explore o mundo contínuo, que liga a cidade, a estrada do canal, o posto e a ponte até a clínica. Abra o portão da cidade com o teclado numérico, empurre uma caixa para alcançar uma corda e estenda a corda sobre o canal. Use o alarme de um carro para afastar os infectados da entrada do posto. A farmácia, a casa abandonada, o interior do posto e a clínica são submundos. Tomás oferece missões secundárias no caminho.
 2. Converse com Helena e procure materiais na loja, no depósito e na oficina para montar uma cama, acender um lampião e reforçar a porta.
-3. Leve os materiais até Helena para passar a noite. As escolhas determinam como os dois enfrentam o perigo e se descansam juntos para se aquecer. Você pode interromper essa aproximação e apenas descansar.
-4. Pela manhã, depois de confirmar que estão em segurança, escolha como seguir com Helena até a clínica do outro lado da ponte. Helena tem 36 anos e o protagonista tem 38.
+3. Leve os materiais até Helena para passar a noite. As escolhas determinam como os dois enfrentam o perigo e se descansam juntos para se aquecer. A confiança nasce devagar, entre o susto e o frio: um olhar, um toque sem querer, um silêncio. Você pode interromper essa aproximação e apenas descansar.
+4. Pela manhã, depois de confirmar que estão em segurança, escolha como seguir com Helena até a clínica do outro lado da ponte. O beijo, se acontecer, fica para essa manhã. Helena tem 36 anos e o protagonista tem 38.
 
 O progresso é salvo automaticamente. Use **Continuar o Ato 1** no menu para retomar.
 
@@ -85,6 +85,14 @@ Ao terminar o Ato 1, escolha **Continuar — Ato 2: a clínica**. Helena acompan
 
 A cena é `scenes/Ato2.tscn`, controlada por `scripts/ato1/Ato2.gd`. Os diálogos ficam em `historia/Ato2.json` e aparecem sobre o cenário 3D.
 
+Na ponte, o bandido de casaco vermelho pode cobrar pedágio. Aproxime-se dele para negociar. No fim, você decide se mata ou deixa ir embora. Qualquer escolha altera recursos, ferimento, alerta, o conforto de Helena ou o retorno dele mais tarde.
+
+## Ato 3: O sino da estação
+
+Ao terminar o Ato 2, escolha **Continuar — Ato 3: o sino da estação**. O mundo contínuo segue para leste da clínica. Siga os trilhos, decida o que fazer com o sino e encontre Antônio e Rita na sala de espera. Há pelo menos uma escolha com consequência no sino e outra no resgate.
+
+A cena é `scenes/Ato3.tscn`, controlada por `scripts/ato1/Ato3.gd`. Os diálogos ficam em `historia/Ato3.json`. As ilustrações novas estão pendentes em [PENDENCIAS-OUTRO-COMPUTADOR.md](../PENDENCIAS-OUTRO-COMPUTADOR.md); até lá, os quadrinhos usam a captura do mapa.
+
 ## Cenas
 
 | Cena | O que faz |
@@ -92,6 +100,7 @@ A cena é `scenes/Ato2.tscn`, controlada por `scripts/ato1/Ato2.gd`. Os diálogo
 | `scenes/Menu.tscn` | Tela inicial, com o posto ao fundo e o recorde salvo. |
 | `scenes/Ato1.tscn` | Ato 1: exploração da cidade, resgate de Helena e noite dentro do posto. |
 | `scenes/Ato2.tscn` | Abertura do Ato 2: travessia do rio e chegada à clínica. |
+| `scenes/Ato3.tscn` | Ato 3: o sino da estação, o retorno do bandido e o resgate. |
 | `scenes/ZonaIso.tscn` | Episódio completo: reúne mapa, câmera, personagens, suprimentos e infectados. |
 | `scenes/Cenario.tscn` | Posto, estrada, abrigo, veículos, árvores e iluminação. |
 | `scenes/Jogador.tscn` | Sobrevivente controlado pelo jogador. |
