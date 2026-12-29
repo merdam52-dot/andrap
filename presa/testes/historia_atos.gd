@@ -57,6 +57,20 @@ func _passo_json() -> bool:
 	if not texto1.contains("os dois se beijam, breve"):
 		push_error("O beijo da manhã, depois da construção, sumiu.")
 		return false
+	if str(ato1["09-06"].get("imagem", "")) == "ato1-noite-06-beijo":
+		push_error("A cena 09-06 ainda aponta para a arte do beijo.")
+		return false
+	if str(gibi["09-06"].get("imagem_anterior", "")) == "ato1-noite-06-beijo":
+		push_error("O gibi da cena 09-06 ainda aponta para a arte do beijo.")
+		return false
+	for q in gibi["09-06"]["quadros"]:
+		var arquivo := str(q.get("arquivo", ""))
+		if arquivo in ["gibi-09-06-01", "gibi-09-06-02"] or arquivo.contains("beijo"):
+			push_error("Um quadro da cena 09-06 ainda usa a arte do beijo.")
+			return false
+	if str(ato1["09-05"].get("imagem", "")) != "ato1-noite-05-testas":
+		push_error("A cena 09-05 deixou de apontar para a imagem das testas.")
+		return false
 	print("JSON, escolhas e ritmo do romance conferidos.")
 	return true
 

@@ -707,7 +707,8 @@
   },
   "09-06": {
     "titulo": "O que a noite não disse",
-    "imagem": "ato1-noite-06-beijo",
+    "imagem": "",
+    "captura": true,
     "falas": [
       {
         "quem": "Narrador",

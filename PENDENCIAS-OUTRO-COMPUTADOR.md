@@ -72,7 +72,7 @@ Referência anterior: `presa/assets/ato1/ato1-noite-04-permissao.webp`.
 
 #### Cena 09-06 — O que a noite não disse
 
-A arte antiga do beijo noturno (`gibi-09-06-01` e `gibi-09-06-02`) não ilustra mais esta cena. O roteiro agora mostra um quase, sem beijo. As imagens novas estão em ARTE-06. Até existirem, o jogo usa a captura do mapa.
+A arte antiga do beijo noturno (`ato1-noite-06-beijo`, `gibi-09-06-01` e `gibi-09-06-02`) não ilustra mais esta cena. O roteiro mostra um quase, sem beijo. A cena não aponta mais para essa arte. As imagens novas estão em ARTE-06. Até existirem, o jogo usa a captura do mapa.
 
 #### Cena 09-07 — Uma mão na janela
 
