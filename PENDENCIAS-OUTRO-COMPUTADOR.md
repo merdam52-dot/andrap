@@ -16,7 +16,7 @@ Novas tarefas que precisarem do **ComfyUI** ou do **Blender** devem ser registra
 
 ## ARTE-01 — [CONCLUÍDO] Ilustrações dos quadrinhos
 
-O usuário aprovou a apresentação em quadrinhos. As capturas do jogo foram substituídas por ilustrações no mesmo estilo das cenas anteriores de `presa/assets/ato1/`. Manter a página centralizada e a adição progressiva dos quadros. Conversas comuns continuam usando retrato e balão.
+O usuário aprovou a apresentação em quadrinhos. As capturas do jogo foram substituídas por ilustrações no mesmo estilo das cenas anteriores de `presa/assets/ato1/`. Mostrar um quadro por tela, com efeito de página virando e a caixa de texto abaixo da imagem, sem cobrir o rosto. Conversas comuns continuam usando retrato e balão.
 
 ### Como gerar novamente no ComfyUI, se necessário
 
