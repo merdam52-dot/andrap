@@ -1114,6 +1114,24 @@ func condicao(c: String) -> bool:
 			return str(marcas.get("cache_cidade", "")) == "dividir"
 		"recebeu_solidariedade":
 			return marcas.has("recompensa_solidariedade") and enigmas.solidariedade() > 0
+		"tem_comida":
+			return comida > 0
+		"sem_comida":
+			return comida <= 0
+		"tem_municao_neg":
+			return municao >= 2
+		"bandido_poupado":
+			return bool(marcas.get("bandido_poupado", false))
+		"bandido_vinganca":
+			return bool(marcas.get("bandido_morto", false)) and not bool(marcas.get("bandido_poupado", false))
+		"a3_tocou":
+			return bool(marcas.get("a3_tocou", false))
+		"a3_cortou":
+			return bool(marcas.get("a3_cortou", false))
+		"a3_juntos":
+			return bool(marcas.get("a3_juntos", false))
+		"a3_dividiu":
+			return bool(marcas.get("a3_dividiu", false))
 	return bool(marcas.get(c, false))
 
 
@@ -1148,6 +1166,10 @@ func aplicar_escolha(op: Dictionary) -> void:
 
 
 func resumo() -> String:
+	if etapa.begins_with("ato3"):
+		return "Ato 3   •   A estação"
+	if etapa.begins_with("ato2"):
+		return "Ato 2   •   A clínica"
 	if etapa in ["estrada", "cidade", "farmacia", "casa"]:
 		return "Ato 1   •   " + (mundo.nome_regiao(mundo.regiao_em(jogador.position)) if mundo.externo() else ("Farmácia" if etapa == "farmacia" else "Casa abandonada"))
 	return "Ato 1   •   Conforto de Helena %d/10" % conforto
@@ -1214,9 +1236,14 @@ func _executar_tiro(z: Node3D) -> void:
 	municao -= 1
 	combate.efeito_tiro(jogador, z.global_position + Vector3(0, 1.2, 0), Color("ffe3a0"))
 	var era_bandido := bool(z.get("bandido"))
+	var id_bandido := str(z.get_meta("mundo_id", ""))
 	z.eliminar()
 	if era_bandido:
 		mundo.registrar_bandidos()
+		if id_bandido == "bandido_ponte":
+			marcas["negociou_bandido"] = true
+			marcas["bandido_morto"] = true
+			conforto = clampi(conforto - 1, 0, 10)
 	else:
 		audio.depois("infectado-atingido", 0.08, -8.0)
 		audio.depois("infectado-morte", 0.3, -10.0)

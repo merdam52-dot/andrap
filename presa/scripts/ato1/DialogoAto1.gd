@@ -3,7 +3,8 @@ extends CanvasLayer
 const Balao = preload("res://scripts/ato1/Balao.gd")
 const CENAS_TELA_CHEIA := [
 	"04", "08", "09-04", "09-06", "09-07", "09-08", "13a", "13b",
-	"a2-04", "a2-05"
+	"a2-04", "a2-05", "neg-01", "neg-02", "neg-03",
+	"a3-01", "a3-02", "a3-04", "a3-05", "a3-06"
 ]
 ## Cena de visual novel do Ato 1. Os textos ficam em historia/Ato1.json.
 ## Coloque as imagens em assets/ato1/ com os nomes indicados no roteiro.

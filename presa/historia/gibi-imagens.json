@@ -6,70 +6,70 @@
       {
         "arquivo": "gibi-04-01",
         "quem": "Narrador",
-        "texto": "No depósito, Helena segura o rádio contra o peito. Há marcas de lápis na parede: quatro dias contados desde que ela se escondeu ali.",
+        "texto": "No depósito, Helena segura o rádio contra o peito. Há marcas de lápis na parede: quatro dias contados desde que ela se escondeu ali. A quinta marca ficou pela metade.",
         "se": "",
         "descricao": "Vista ampla do depósito do posto. Helena segura o rádio contra o peito, perto da parede com quatro marcas de lápis; o protagonista está junto à entrada."
       },
       {
         "arquivo": "gibi-04-02",
         "quem": "Narrador",
-        "texto": "Ela observa você em silêncio, ainda sem saber se pode confiar no desconhecido que acabou de entrar.",
+        "texto": "Ela observa você em silêncio. A mão livre não larga o cano de ferro encostado na parede. Ainda não sabe se o desconhecido que acabou de entrar veio ajudar ou saquear.",
         "se": "",
         "descricao": "Helena observa o protagonista com desconfiança. Os dois estão separados por alguns passos, mantendo as posições do depósito."
       },
       {
         "arquivo": "gibi-04-02",
         "quem": "Você, 38 anos",
-        "texto": "Passei vinte anos dirigindo caminhão por esta estrada. Conheço uma saída pela ponte.",
+        "texto": "Passei vinte anos dirigindo caminhão por esta estrada. Conheço uma saída pela ponte. Também conheço o que acontece com quem atravessa no escuro.",
         "se": "",
         "descricao": "Helena observa o protagonista com desconfiança. Os dois estão separados por alguns passos, mantendo as posições do depósito."
       },
       {
         "arquivo": "gibi-04-03",
         "quem": "Helena, 36 anos",
-        "texto": "Eu consertava rádios... esse aqui foi o que me salvou. Meu pai dizia que, enquanto alguém transmite, ainda existe alguém do outro lado.",
+        "texto": "Eu consertava rádios. Esse aqui foi o que me salvou — e o que me prendeu, porque eu não quis abandonar as vozes. Meu pai dizia que, enquanto alguém transmite, ainda existe alguém do outro lado.",
         "se": "",
         "descricao": "Plano médio de Helena mostrando o rádio ao protagonista, que a escuta com atenção."
       },
       {
         "arquivo": "gibi-04-03",
         "quem": "Você, 38 anos",
-        "texto": "Hoje ele acertou.",
+        "texto": "Hoje ele acertou. Eu ouvi você. Isso já é mais do que eu esperava desta cidade.",
         "se": "",
         "descricao": "Plano médio de Helena mostrando o rádio ao protagonista, que a escuta com atenção."
       },
       {
         "arquivo": "gibi-04-escolha1",
         "quem": "Helena, 36 anos",
-        "texto": "Obrigada por perguntar. Queria conseguir descansar um pouco. E sentir as mãos de novo, de preferência.",
+        "texto": "Obrigada por perguntar. Queria conseguir descansar um pouco sem acordar no meio de um grito. E sentir as mãos de novo, de preferência.",
         "se": "",
         "descricao": "Helena, com as mãos frias, conversa com o protagonista no depósito."
       },
       {
         "arquivo": "gibi-04-escolha1",
         "quem": "Você, 38 anos",
-        "texto": "Então vamos começar por isso.",
+        "texto": "Então vamos começar pelo que dá para resolver esta noite. O resto a gente decide quando a porta parar de tremer.",
         "se": "",
         "descricao": "Helena, com as mãos frias, conversa com o protagonista no depósito."
       },
       {
         "arquivo": "gibi-04-escolha2",
         "quem": "Helena, 36 anos",
-        "texto": "Prefiro. Eu me sinto melhor sabendo que ela está bem fechada.",
+        "texto": "Prefiro. Eu me sinto melhor sabendo que ela está bem fechada. Confiança, aqui, começa pela trava.",
         "se": "",
         "descricao": "O protagonista verifica a trava da porta do depósito enquanto Helena observa."
       },
       {
         "arquivo": "gibi-04-escolha2",
         "quem": "Você, 38 anos",
-        "texto": "A trava está firme. Vou reforçá-la assim que encontrar madeira.",
+        "texto": "A trava segura, mas a madeira range. Vou reforçá-la assim que encontrar tábua de verdade, não pedaço de palete.",
         "se": "",
         "descricao": "O protagonista verifica a trava da porta do depósito enquanto Helena observa."
       },
       {
         "arquivo": "gibi-04-escolha3",
         "quem": "Helena, 36 anos",
-        "texto": "Tudo bem... mas fala comigo com calma, por favor. Passei quatro dias tentando não entrar em pânico.",
+        "texto": "Tudo bem... mas fala comigo com calma, por favor. Passei quatro dias tentando não entrar em pânico. Não quero passar o quinto com medo de você também.",
         "se": "",
         "descricao": "Helena responde ao protagonista com expressão cansada, ainda segurando o rádio no depósito."
       }
@@ -82,168 +82,168 @@
       {
         "arquivo": "gibi-08-01",
         "quem": "Narrador",
-        "texto": "No meio da noite, três batidas fortes sacodem a porta lateral reforçada com tábuas. Vocês se levantam imediatamente.",
+        "texto": "No meio da noite, três batidas fortes sacodem a porta lateral reforçada com tábuas. A corrente estala. Vocês se levantam imediatamente, o cobertor caindo no chão.",
         "se": "",
         "descricao": "Noite no depósito. A porta lateral reforçada com tábuas treme; Helena e o protagonista se levantam assustados."
       },
       {
         "arquivo": "gibi-08-01",
         "quem": "Helena, 36 anos",
-        "texto": "Tem alguns na porta lateral.",
+        "texto": "Tem alguns na porta lateral. Não são muitos. Ainda. Se a tábua de baixo ceder, a corrente não segura sozinha.",
         "se": "",
         "descricao": "Noite no depósito. A porta lateral reforçada com tábuas treme; Helena e o protagonista se levantam assustados."
       },
       {
         "arquivo": "gibi-08-02",
         "quem": "Você, 38 anos",
-        "texto": "A barricada está segurando. Abaixa um pouco a luz do lampião.",
+        "texto": "A barricada está segurando por enquanto. Abaixa um pouco a luz do lampião. Eles não veem direito, mas a luz marca a janela.",
         "se": "",
         "descricao": "O protagonista aponta para o lampião a pilha enquanto Helena indica a janela que dá para o pátio."
       },
       {
         "arquivo": "gibi-08-02",
         "quem": "Helena, 36 anos",
-        "texto": "A janela do outro lado abre para o pátio. Se fizermos barulho lá, talvez eles se afastem.",
+        "texto": "A janela do outro lado abre para o pátio. Se fizermos barulho lá, talvez eles se afastem. Se não se afastarem, a gente fica sem essa saída também.",
         "se": "",
         "descricao": "O protagonista aponta para o lampião a pilha enquanto Helena indica a janela que dá para o pátio."
       },
       {
         "arquivo": "gibi-08-escolha1",
         "quem": "Narrador",
-        "texto": "A garrafa se quebra no pátio. Os passos se afastam da porta e seguem o som.",
+        "texto": "A garrafa quase escorrega da sua mão. Depois se quebra no pátio, mais longe do que você queria. Os passos hesitam — e só então se afastam da porta, seguindo o som.",
         "se": "",
         "descricao": "Vista do pátio à noite: uma garrafa se quebra no chão e os infectados se afastam da porta lateral em direção ao som."
       },
       {
         "arquivo": "gibi-08-escolha1",
         "quem": "Helena, 36 anos",
-        "texto": "Funcionou. Você tem boa pontaria para quem diz que só dirigia caminhão.",
+        "texto": "Funcionou. Por um segundo eu achei que a garrafa ia bater na parede e voltar o barulho para cá. Você tem boa pontaria para quem diz que só dirigia caminhão.",
         "se": "",
         "descricao": "Vista do pátio à noite: uma garrafa se quebra no chão e os infectados se afastam da porta lateral em direção ao som."
       },
       {
         "arquivo": "gibi-08-escolha1",
         "quem": "Você, 38 anos",
-        "texto": "Na estrada, a gente aprende um pouco de tudo.",
+        "texto": "Na estrada, a gente aprende um pouco de tudo. Principalmente a não comemorar cedo.",
         "se": "",
         "descricao": "Vista do pátio à noite: uma garrafa se quebra no chão e os infectados se afastam da porta lateral em direção ao som."
       },
       {
         "arquivo": "gibi-08-escolha2",
         "quem": "Narrador",
-        "texto": "Você dispara pela janela e afasta os infectados que pressionavam a porta. O eco se espalha pelo pátio.",
+        "texto": "Você dispara pela janela. O primeiro tiro acerta o chão; o segundo afasta os infectados que pressionavam a porta. O eco se espalha pelo pátio e volta, como se a cidade inteira tivesse ouvido.",
         "se": "",
         "descricao": "O protagonista aponta a pistola pela janela em direção aos infectados no pátio, enquanto Helena permanece atrás dele."
       },
       {
         "arquivo": "gibi-08-escolha2",
         "quem": "Narrador",
-        "texto": "Helena segura a barra da própria jaqueta até o último passo desaparecer.",
+        "texto": "Helena segura a barra da própria jaqueta até o último passo desaparecer. Longe, outro gemido responde ao tiro.",
         "se": "",
         "descricao": "O protagonista aponta a pistola pela janela em direção aos infectados no pátio, enquanto Helena permanece atrás dele."
       },
       {
         "arquivo": "gibi-08-escolha2",
         "quem": "Você, 38 anos",
-        "texto": "Acabou. Eles foram embora.",
+        "texto": "Eles foram embora da porta. Isso não quer dizer que foram embora da rua.",
         "se": "",
         "descricao": "O protagonista aponta a pistola pela janela em direção aos infectados no pátio, enquanto Helena permanece atrás dele."
       }
     ]
   },
   "09-04": {
-    "titulo": "Mais perto",
+    "titulo": "A lágrima",
     "imagem_anterior": "ato1-noite-04-permissao",
     "quadros": [
       {
         "arquivo": "gibi-09-04-01",
         "quem": "Narrador",
-        "texto": "Você enxuga a lágrima com o polegar e deixa a mão repousar no rosto dela. Helena inclina a cabeça contra a sua palma.",
+        "texto": "Você enxuga a lágrima com o polegar. A mão para no rosto dela, sem avançar. Helena não se afasta. Também não se aproxima. Lá fora, uma tábua bate, e os dois esperam o segundo golpe.",
         "se": "",
-        "descricao": "Noite no abrigo. O protagonista enxuga delicadamente a lágrima de Helena; ela encosta o rosto na mão dele. Geada na janela."
+        "descricao": "Noite no abrigo. O protagonista enxuga a lágrima de Helena e para a mão no rosto dela, sem avançar. Geada na janela."
       },
       {
         "arquivo": "gibi-09-04-01",
         "quem": "Helena, 36 anos",
-        "texto": "É engraçado... meu rosto está pegando fogo, e ainda tem geada na janela.",
+        "texto": "Sua mão está quente. Eu não sei se quero que fique ou se estou só com medo de ficar sozinha com o que acabei de contar.",
         "se": "",
-        "descricao": "Noite no abrigo. O protagonista enxuga delicadamente a lágrima de Helena; ela encosta o rosto na mão dele. Geada na janela."
+        "descricao": "Noite no abrigo. O protagonista enxuga a lágrima de Helena e para a mão no rosto dela, sem avançar. Geada na janela."
       },
       {
         "arquivo": "gibi-09-04-01",
         "quem": "Você, 38 anos",
-        "texto": "Acho que eu também esqueci do frio.",
+        "texto": "Se quiser, eu tiro.",
         "se": "",
-        "descricao": "Noite no abrigo. O protagonista enxuga delicadamente a lágrima de Helena; ela encosta o rosto na mão dele. Geada na janela."
+        "descricao": "Noite no abrigo. O protagonista enxuga a lágrima de Helena e para a mão no rosto dela, sem avançar. Geada na janela."
       },
       {
         "arquivo": "gibi-09-04-02",
         "quem": "Helena, 36 anos",
-        "texto": "Você está olhando para mim de um jeito que vai me fazer perder a coragem.",
+        "texto": "Ainda não. Só... não olha para mim como se já soubesse a resposta. Eu ainda não sei.",
         "se": "",
-        "descricao": "Plano próximo dos dois adultos sentados lado a lado, vestidos, trocando um olhar carinhoso à luz do lampião."
+        "descricao": "Plano próximo dos dois adultos sentados lado a lado, vestidos. Helena desvia o olhar, hesitante, à luz do lampião."
       },
       {
         "arquivo": "gibi-09-04-02",
         "quem": "Você, 38 anos",
-        "texto": "Coragem para quê?",
+        "texto": "Então a gente não responde agora.",
         "se": "",
-        "descricao": "Plano próximo dos dois adultos sentados lado a lado, vestidos, trocando um olhar carinhoso à luz do lampião."
+        "descricao": "Plano próximo dos dois adultos sentados lado a lado, vestidos. Helena desvia o olhar, hesitante, à luz do lampião."
       },
       {
         "arquivo": "gibi-09-04-02",
         "quem": "Helena, 36 anos",
-        "texto": "Para admitir que estou com vontade de te beijar.",
+        "texto": "Obrigada. O silêncio, aqui, também segura.",
         "se": "",
-        "descricao": "Plano próximo dos dois adultos sentados lado a lado, vestidos, trocando um olhar carinhoso à luz do lampião."
+        "descricao": "Plano próximo dos dois adultos sentados lado a lado, vestidos. Helena desvia o olhar, hesitante, à luz do lampião."
       }
     ]
   },
   "09-06": {
-    "titulo": "Um beijo no meio do inverno",
-    "imagem_anterior": "ato1-noite-06-beijo",
+    "titulo": "O que a noite não disse",
+    "imagem_anterior": "",
     "quadros": [
       {
-        "arquivo": "gibi-09-06-01",
+        "arquivo": "gibi-09-06-quase-01",
         "quem": "Narrador",
-        "texto": "Helena se aproxima primeiro. Os lábios de vocês se encontram num beijo tímido, que logo se torna mais demorado.",
+        "texto": "Vocês ficam próximos sob o cobertor, vestidos, ombro contra ombro. Por um instante, o rosto dela se inclina. Helena para, fecha os olhos e encosta a testa na sua, sem avançar mais.",
         "se": "",
-        "descricao": "Helena e o protagonista, adultos e vestidos, trocam um beijo carinhoso no abrigo; ela segura o cobertor junto ao peito."
+        "descricao": "Noite no abrigo. Os dois adultos, vestidos, ficam ombro contra ombro sob o cobertor. As testas quase se tocam; Helena para antes de avançar."
       },
       {
-        "arquivo": "gibi-09-06-01",
+        "arquivo": "gibi-09-06-quase-02",
         "quem": "Narrador",
-        "texto": "Ela segura o cobertor junto ao peito. Quando se afastam, continua tão perto que você sente o calor da respiração dela.",
+        "texto": "A respiração dela esquenta o seu queixo. Nenhum dos dois fala. Do lado de fora, a neve continua caindo, indiferente.",
         "se": "",
-        "descricao": "Helena e o protagonista, adultos e vestidos, trocam um beijo carinhoso no abrigo; ela segura o cobertor junto ao peito."
+        "descricao": "Plano médio no mesmo abrigo. A mão de Helena fica quieta na manga da jaqueta do protagonista. Nenhum beijo. Luz de lampião e neve na janela."
       },
       {
-        "arquivo": "gibi-09-06-02",
+        "arquivo": "gibi-09-06-quase-01",
         "quem": "Helena, 36 anos",
-        "texto": "Acho que eu vou lembrar disso mesmo quando esquecer o nome deste posto.",
+        "texto": "Eu senti. Não vou fingir que não senti. Só... ainda não sei se é confiança ou se é o frio pedindo alguém.",
         "se": "",
-        "descricao": "Os dois permanecem próximos, sorrindo, cobertos parcialmente pelo cobertor, no mesmo abrigo."
+        "descricao": "Noite no abrigo. Os dois adultos, vestidos, ficam ombro contra ombro sob o cobertor. As testas quase se tocam; Helena para antes de avançar."
       },
       {
-        "arquivo": "gibi-09-06-02",
+        "arquivo": "gibi-09-06-quase-02",
         "quem": "Você, 38 anos",
-        "texto": "Eu já estou tentando gravar cada detalhe.",
+        "texto": "Eu também senti. Não vou apressar o que você ainda não escolheu.",
         "se": "",
-        "descricao": "Os dois permanecem próximos, sorrindo, cobertos parcialmente pelo cobertor, no mesmo abrigo."
+        "descricao": "Plano médio no mesmo abrigo. A mão de Helena fica quieta na manga da jaqueta do protagonista. Nenhum beijo. Luz de lampião e neve na janela."
       },
       {
-        "arquivo": "gibi-09-06-02",
+        "arquivo": "gibi-09-06-quase-01",
         "quem": "Helena, 36 anos",
-        "texto": "Então guarda este também.",
+        "texto": "Então guarda este quase. Amanhã, com luz, a gente vê se ele continua.",
         "se": "",
-        "descricao": "Os dois permanecem próximos, sorrindo, cobertos parcialmente pelo cobertor, no mesmo abrigo."
+        "descricao": "Noite no abrigo. Os dois adultos, vestidos, ficam ombro contra ombro sob o cobertor. As testas quase se tocam; Helena para antes de avançar."
       },
       {
-        "arquivo": "gibi-09-06-02",
+        "arquivo": "gibi-09-06-quase-02",
         "quem": "Narrador",
-        "texto": "Ela volta a beijar você, agora sorrindo.",
+        "texto": "Ela não se afasta. Também não pede mais. A mão dela fica na manga da sua jaqueta, quieta, até o silêncio voltar a ser só silêncio.",
         "se": "",
-        "descricao": "Os dois permanecem próximos, sorrindo, cobertos parcialmente pelo cobertor, no mesmo abrigo."
+        "descricao": "Plano médio no mesmo abrigo. A mão de Helena fica quieta na manga da jaqueta do protagonista. Nenhum beijo. Luz de lampião e neve na janela."
       }
     ]
   },
@@ -254,42 +254,42 @@
       {
         "arquivo": "gibi-09-07-01",
         "quem": "Narrador",
-        "texto": "Um estalo seco interrompe o silêncio. Uma mão pálida se espalma contra o vidro da janela.",
+        "texto": "Um estalo seco interrompe o silêncio. Uma mão pálida se espalma contra o vidro da janela. A geada racha em volta dos dedos.",
         "se": "",
         "descricao": "Uma mão pálida de infectado aparece do lado de fora da janela congelada. Helena e o protagonista ficam imóveis dentro do abrigo."
       },
       {
         "arquivo": "gibi-09-07-01",
         "quem": "Helena, 36 anos",
-        "texto": "Não se mexe... tem um ali.",
+        "texto": "Não se mexe... tem um ali. Se ele ouvir a cama ranger, a janela vira a próxima porta.",
         "se": "",
         "descricao": "Uma mão pálida de infectado aparece do lado de fora da janela congelada. Helena e o protagonista ficam imóveis dentro do abrigo."
       },
       {
         "arquivo": "gibi-09-07-01",
         "quem": "Você, 38 anos",
-        "texto": "Estou vendo. A janela ainda está inteira.",
+        "texto": "Estou vendo. A janela ainda está inteira. A trinca no canto já estava aí quando eu cheguei. A gente não testa isso agora.",
         "se": "",
         "descricao": "Uma mão pálida de infectado aparece do lado de fora da janela congelada. Helena e o protagonista ficam imóveis dentro do abrigo."
       },
       {
         "arquivo": "gibi-09-07-02",
         "quem": "Narrador",
-        "texto": "Vocês prendem a respiração e olham para a janela. As unhas do infectado riscam a geada, uma vez, duas vezes.",
+        "texto": "Vocês prendem a respiração e olham para a janela. As unhas do infectado riscam a geada, uma vez, duas vezes. Na terceira, a unha escorrega e deixa um risco mais fundo.",
         "se": "",
         "descricao": "Detalhe da janela: as unhas do infectado riscam a geada; ao fundo, o casal observa em silêncio."
       },
       {
         "arquivo": "gibi-09-07-03",
         "quem": "Helena, 36 anos",
-        "texto": "Vai embora... por favor, vai embora.",
+        "texto": "Vai embora... por favor, vai embora. Eu não quero ter que decidir o que fazer se o vidro ceder.",
         "se": "",
         "descricao": "A mão do infectado escorrega para fora da janela; Helena e o protagonista continuam tensos no interior."
       },
       {
         "arquivo": "gibi-09-07-03",
         "quem": "Narrador",
-        "texto": "Depois de alguns segundos intermináveis, a mão escorrega para fora do vidro. Os passos se perdem na neve.",
+        "texto": "Depois de alguns segundos intermináveis, a mão escorrega para fora do vidro. Os passos se perdem na neve. Mesmo assim, vocês esperam mais um pouco antes de se mexer.",
         "se": "",
         "descricao": "A mão do infectado escorrega para fora da janela; Helena e o protagonista continuam tensos no interior."
       }
@@ -302,44 +302,44 @@
       {
         "arquivo": "gibi-09-08-01",
         "quem": "Narrador",
-        "texto": "Helena se aproxima e você passa o braço ao redor dos ombros dela. Ela fecha os olhos, encostada em você.",
+        "texto": "Depois que a mão some da janela, Helena se aproxima e você passa o braço ao redor dos ombros dela. Ela fecha os olhos. O abraço nasce do susto. Os dois sabem disso, e mesmo assim ficam.",
         "se": "",
-        "descricao": "No abrigo, o protagonista passa o braço ao redor dos ombros de Helena, que fecha os olhos encostada nele."
+        "descricao": "No abrigo, depois do susto da janela, o protagonista passa o braço ao redor dos ombros de Helena, que fecha os olhos."
       },
       {
         "arquivo": "gibi-09-08-01",
         "quem": "Helena, 36 anos",
-        "texto": "Meu coração está disparado de novo.",
+        "texto": "Meu coração está disparado de novo. Achei que a gente tinha ganhado um pedaço de paz. O mundo lembrou da gente.",
         "se": "",
-        "descricao": "No abrigo, o protagonista passa o braço ao redor dos ombros de Helena, que fecha os olhos encostada nele."
+        "descricao": "No abrigo, depois do susto da janela, o protagonista passa o braço ao redor dos ombros de Helena, que fecha os olhos."
       },
       {
         "arquivo": "gibi-09-08-01",
         "quem": "Você, 38 anos",
-        "texto": "O meu também. Quer que eu confira a janela?",
+        "texto": "O meu também. Quer que eu confira a janela? Eu vou, se você quiser. Ou fico, se você precisar primeiro disto.",
         "se": "",
-        "descricao": "No abrigo, o protagonista passa o braço ao redor dos ombros de Helena, que fecha os olhos encostada nele."
+        "descricao": "No abrigo, depois do susto da janela, o protagonista passa o braço ao redor dos ombros de Helena, que fecha os olhos."
       },
       {
         "arquivo": "gibi-09-08-02",
         "quem": "Helena, 36 anos",
-        "texto": "Daqui a pouco. Agora só fica assim mais um instante.",
+        "texto": "Daqui a pouco. Agora só fica assim mais um instante. Depois a gente volta a ser gente que sobrevive.",
         "se": "",
-        "descricao": "Plano médio do abraço consensual entre os dois adultos vestidos, sob a luz suave do lampião."
+        "descricao": "Plano médio do abraço consensual entre os dois adultos vestidos, ainda tensos, sob a luz suave do lampião."
       },
       {
         "arquivo": "gibi-09-08-02",
         "quem": "Você, 38 anos",
         "texto": "Fico.",
         "se": "",
-        "descricao": "Plano médio do abraço consensual entre os dois adultos vestidos, sob a luz suave do lampião."
+        "descricao": "Plano médio do abraço consensual entre os dois adultos vestidos, ainda tensos, sob a luz suave do lampião."
       },
       {
         "arquivo": "gibi-09-08-02",
         "quem": "Helena, 36 anos",
-        "texto": "Se amanhã o mundo continuar horrível, eu quero acordar lembrando que hoje eu escolhi abraçar você.",
+        "texto": "Não é hora de nomear nada. Só... não solta ainda. Até o coração baixar.",
         "se": "",
-        "descricao": "Plano médio do abraço consensual entre os dois adultos vestidos, sob a luz suave do lampião."
+        "descricao": "Plano médio do abraço consensual entre os dois adultos vestidos, ainda tensos, sob a luz suave do lampião."
       }
     ]
   },
@@ -350,37 +350,37 @@
       {
         "arquivo": "gibi-13a-01",
         "quem": "Narrador",
-        "texto": "Sob a cobertura do posto, Helena apoia a mão no seu ombro. Vocês trocam um beijo carinhoso, agora sem o medo da noite anterior.",
+        "texto": "Sob a cobertura do posto, Helena apoia a mão no seu ombro e hesita um segundo. Então os dois se beijam, breve, como quem ainda está aprendendo a confiar no próprio querer. Um de vocês olha a estrada antes de sorrir.",
         "se": "",
-        "descricao": "Manhã sob a cobertura do posto. Helena apoia a mão no ombro do protagonista e os dois se beijam."
+        "descricao": "Manhã sob a cobertura do posto. Helena apoia a mão no ombro do protagonista, hesita, e os dois se beijam."
       },
       {
         "arquivo": "gibi-13a-02",
         "quem": "Helena, 36 anos",
-        "texto": "Gostei de começar o dia assim.",
+        "texto": "Gostei. Não porque a noite acabou. Porque agora, com a luz, eu escolhi.",
         "se": "",
-        "descricao": "Manhã sob a cobertura do posto. Helena e o protagonista conversam sorrindo, com a estrada ao fundo."
+        "descricao": "Manhã sob a cobertura do posto. Helena e o protagonista conversam, com a estrada ao fundo."
       },
       {
         "arquivo": "gibi-13a-02",
         "quem": "Você, 38 anos",
-        "texto": "Eu também. Vamos juntos até a ponte?",
+        "texto": "Eu também. Vamos juntos até a ponte? Se o caminho estiver ruim, a gente não finge que está bom.",
         "se": "",
-        "descricao": "Manhã sob a cobertura do posto. Helena e o protagonista conversam sorrindo, com a estrada ao fundo."
+        "descricao": "Manhã sob a cobertura do posto. Helena e o protagonista conversam, com a estrada ao fundo."
       },
       {
         "arquivo": "gibi-13a-02",
         "quem": "Helena, 36 anos",
-        "texto": "Vamos. Quero muito tomar um café quente com você.",
+        "texto": "Vamos. Quero muito tomar um café quente com você. E, antes disso, chegar vivos ao outro lado.",
         "se": "",
-        "descricao": "Manhã sob a cobertura do posto. Helena e o protagonista conversam sorrindo, com a estrada ao fundo."
+        "descricao": "Manhã sob a cobertura do posto. Helena e o protagonista conversam, com a estrada ao fundo."
       },
       {
         "arquivo": "gibi-13a-02",
         "quem": "Helena, 36 anos",
-        "texto": "Ontem eu tinha medo de que a noite nunca acabasse. Hoje queria guardar um pedacinho dela.",
+        "texto": "Ontem eu parei antes. Hoje eu não quis parar. A diferença importa.",
         "se": "noite_beijou",
-        "descricao": "Manhã sob a cobertura do posto. Helena e o protagonista conversam sorrindo, com a estrada ao fundo."
+        "descricao": "Manhã sob a cobertura do posto. Helena e o protagonista conversam, com a estrada ao fundo."
       }
     ]
   },
@@ -391,77 +391,77 @@
       {
         "arquivo": "gibi-13b-01",
         "quem": "Narrador",
-        "texto": "Vocês deixam o posto quando o sol já ilumina a estrada. Helena leva o rádio, e você ajusta as alças da mochila com o lampião guardado.",
+        "texto": "Vocês deixam o posto quando o sol já ilumina a estrada. Helena leva o rádio, e você ajusta as alças da mochila com o lampião guardado. A mochila pesa menos do que deveria: falta coisa.",
         "se": "",
         "descricao": "Manhã. Helena e o protagonista saem do posto; ela leva o rádio e ele ajusta a mochila."
       },
       {
         "arquivo": "gibi-13b-01",
         "quem": "Helena, 36 anos",
-        "texto": "Deixei algumas tábuas e uma lata de água perto da porta. Se outra pessoa precisar passar a noite aqui, vai encontrar alguma ajuda.",
+        "texto": "Deixei algumas tábuas e uma lata de água perto da porta. Se outra pessoa precisar passar a noite aqui, vai encontrar alguma ajuda. Não é muito. É o que a gente pode deixar sem se matar de sede.",
         "se": "sem_caderno",
         "descricao": "Manhã. Helena e o protagonista saem do posto; ela leva o rádio e ele ajusta a mochila."
       },
       {
         "arquivo": "gibi-13b-01",
         "quem": "Helena, 36 anos",
-        "texto": "Antes de sair, deixei um bilhete no depósito: tem água no fundo da loja e a porta fecha por dentro. Se outra pessoa precisar passar a noite aqui, vai encontrar.",
+        "texto": "Antes de sair, deixei um bilhete no depósito: tem água no fundo da loja e a porta fecha por dentro. Se outra pessoa precisar passar a noite aqui, vai encontrar. Antônio fazia isso. Eu quis continuar.",
         "se": "caderno",
         "descricao": "Manhã. Helena e o protagonista saem do posto; ela leva o rádio e ele ajusta a mochila."
       },
       {
         "arquivo": "gibi-13b-02",
         "quem": "Rádio",
-        "texto": "...clínica... ponte... se alguém estiver ouvindo, não atravessem depois do anoitecer...",
+        "texto": "...clínica... ponte... se alguém estiver ouvindo, não atravessem depois do anoitecer... o sino... não soltem o sino...",
         "se": "",
         "descricao": "Helena segura o rádio ligado e escuta a transmissão, ao lado do protagonista, diante do posto."
       },
       {
         "arquivo": "gibi-13b-02",
         "quem": "Helena, 36 anos",
-        "texto": "Ouviu isso? A transmissão veio da clínica do outro lado da ponte.",
+        "texto": "Ouviu isso? A transmissão veio da clínica do outro lado da ponte. A voz está cansada. E o aviso se repetiu duas vezes, como quem já viu gente atravessar tarde demais.",
         "se": "",
         "descricao": "Helena segura o rádio ligado e escuta a transmissão, ao lado do protagonista, diante do posto."
       },
       {
         "arquivo": "gibi-13b-03",
         "quem": "Você, 38 anos",
-        "texto": "Ouvi. Vamos até lá e descobrimos o que aconteceu.",
+        "texto": "Ouvi. Vamos até lá e descobrimos o que aconteceu. De dia. Sem heroísmo no escuro.",
         "se": "",
         "descricao": "Helena e o protagonista caminham juntos do posto em direção à estrada e à ponte, iluminados pelo sol da manhã."
       },
       {
         "arquivo": "gibi-13b-03",
         "quem": "Helena, 36 anos",
-        "texto": "Se o caminho estiver ruim, a gente decide junto o que fazer.",
+        "texto": "Se o caminho estiver ruim, a gente decide junto o que fazer. Eu não quero ser carga. Também não quero que você decida sozinho e se machuque por orgulho.",
         "se": "",
         "descricao": "Helena e o protagonista caminham juntos do posto em direção à estrada e à ponte, iluminados pelo sol da manhã."
       },
       {
         "arquivo": "gibi-13b-03",
         "quem": "Narrador",
-        "texto": "Helena entrelaça os dedos nos seus antes de vocês chegarem à estrada.",
+        "texto": "Helena entrelaça os dedos nos seus antes de vocês chegarem à estrada. A ponte ainda não aparece. O vento, sim.",
         "se": "namoro",
         "descricao": "Helena e o protagonista caminham juntos do posto em direção à estrada e à ponte, iluminados pelo sol da manhã."
       },
       {
         "arquivo": "gibi-13b-03",
         "quem": "Helena, 36 anos",
-        "texto": "Me dá a mochila um pouco? Amigos também dividem o peso.",
+        "texto": "Me dá a mochila um pouco? Amigos também dividem o peso. E eu não quero chegar à ponte com você mancando.",
         "se": "amizade",
         "descricao": "Helena e o protagonista caminham juntos do posto em direção à estrada e à ponte, iluminados pelo sol da manhã."
       },
       {
         "arquivo": "gibi-13b-03",
         "quem": "Helena, 36 anos",
-        "texto": "Vamos com calma. Estou falando da estrada também.",
+        "texto": "Vamos com calma. Estou falando da estrada também. O que a gente começou pode esperar um quilômetro sem pressa.",
         "se": "calma",
         "descricao": "Helena e o protagonista caminham juntos do posto em direção à estrada e à ponte, iluminados pelo sol da manhã."
       },
       {
         "arquivo": "gibi-13b-03",
         "quem": "Você, 38 anos",
-        "texto": "Juntos.",
+        "texto": "Juntos. E de olhos abertos.",
         "se": "",
         "descricao": "Helena e o protagonista caminham juntos do posto em direção à estrada e à ponte, iluminados pelo sol da manhã."
       },
@@ -481,7 +481,7 @@
       {
         "arquivo": "gibi-a2-04-01",
         "quem": "Narrador",
-        "texto": "Helena ajusta o rádio sobre a mesa. Entre os chiados, surge a voz de um homem cansado.",
+        "texto": "Helena ajusta o rádio sobre a mesa. O primeiro chiado não traz voz nenhuma. Ela bate de leve no aparelho, pede desculpa ao rádio, e só então surge a voz de um homem cansado.",
         "se": "",
         "descricao": "Interior da clínica. Helena ajusta o rádio sobre a mesa; o protagonista e a Dra. Marina escutam a gravação."
       },
@@ -495,70 +495,70 @@
       {
         "arquivo": "gibi-a2-04-01",
         "quem": "Helena, 36 anos",
-        "texto": "A estação de trem... Uma das seis pessoas que ouvi pelo rádio disse que estava escondida lá.",
+        "texto": "A estação de trem... Uma das seis pessoas que ouvi pelo rádio disse que estava escondida lá. A voz falhou no meio da frase. Eu achei que fosse interferência. Agora não acho.",
         "se": "",
         "descricao": "Interior da clínica. Helena ajusta o rádio sobre a mesa; o protagonista e a Dra. Marina escutam a gravação."
       },
       {
         "arquivo": "gibi-a2-04-02",
         "quem": "Você, 38 anos",
-        "texto": "Encontrei o caderno dele no posto. Ele escreveu que faria qualquer coisa para manter a família segura.",
+        "texto": "Encontrei o caderno dele no posto. Ele escreveu que faria qualquer coisa para manter a família segura. Qualquer coisa, às vezes, é o que mata o homem que escreveu.",
         "se": "caderno",
         "descricao": "O protagonista mostra a Helena e à Dra. Marina o caderno de Antônio, dentro da clínica."
       },
       {
         "arquivo": "gibi-a2-04-03",
         "quem": "Dra. Marina, 52 anos",
-        "texto": "A transmissão da clínica alcança a estação. Mas, se eu ligar o gerador e transmitir com toda a força, posso atrair os infectados que estão perto do rio.",
+        "texto": "A transmissão da clínica alcança a estação. Mas, se eu ligar o gerador e transmitir com toda a força, posso atrair os infectados que estão perto do rio. Eles já aprenderam o caminho da ponte.",
         "se": "",
         "descricao": "A Dra. Marina conversa com Helena e o protagonista na clínica, com o gerador ou os equipamentos de transmissão ao fundo."
       },
       {
         "arquivo": "gibi-a2-04-03",
         "quem": "Dra. Marina, 52 anos",
-        "texto": "Só tenho combustível para uma escolha hoje. O que vocês fariam?",
+        "texto": "Só tenho combustível para uma escolha hoje. O que vocês fariam? E não me peçam as duas coisas. Eu já tentei. O gerador tossiu e apagou.",
         "se": "",
         "descricao": "A Dra. Marina conversa com Helena e o protagonista na clínica, com o gerador ou os equipamentos de transmissão ao fundo."
       },
       {
         "arquivo": "gibi-a2-04-escolha1",
         "quem": "Você, 38 anos",
-        "texto": "Antônio e as pessoas da estação precisam saber que ainda tem alguém aqui. Vamos transmitir.",
+        "texto": "Antônio e as pessoas da estação precisam saber que ainda tem alguém aqui. Vamos transmitir. Curto. Sem heroísmo no volume.",
         "se": "",
         "descricao": "O protagonista e Helena preparam o rádio da clínica para transmitir, enquanto a Dra. Marina reforça as janelas."
       },
       {
         "arquivo": "gibi-a2-04-escolha1",
         "quem": "Helena, 36 anos",
-        "texto": "Eu consigo mandar uma mensagem curta e desligar antes que o som se espalhe muito.",
+        "texto": "Eu consigo mandar uma mensagem curta e desligar antes que o som se espalhe muito. Se o gerador falhar no meio, a gente perde as duas coisas.",
         "se": "",
         "descricao": "O protagonista e Helena preparam o rádio da clínica para transmitir, enquanto a Dra. Marina reforça as janelas."
       },
       {
         "arquivo": "gibi-a2-04-escolha1",
         "quem": "Dra. Marina, 52 anos",
-        "texto": "Então prepare o rádio. Vou reforçar as janelas.",
+        "texto": "Então prepare o rádio. Vou reforçar as janelas. Se eles vierem, não vai ser por falta de aviso.",
         "se": "",
         "descricao": "O protagonista e Helena preparam o rádio da clínica para transmitir, enquanto a Dra. Marina reforça as janelas."
       },
       {
         "arquivo": "gibi-a2-04-escolha2",
         "quem": "Você, 38 anos",
-        "texto": "Tem gente ferida aqui. Hoje, vamos usar a energia para proteger a clínica e conservar os remédios.",
+        "texto": "Tem gente ferida aqui. Hoje, vamos usar a energia para proteger a clínica e conservar os remédios. Antônio pediu para não atravessar no escuro. A gente respeita o recado dele.",
         "se": "",
         "descricao": "A Dra. Marina guarda a gravação na clínica; Helena e o protagonista concordam em proteger os feridos."
       },
       {
         "arquivo": "gibi-a2-04-escolha2",
         "quem": "Helena, 36 anos",
-        "texto": "Concordo. Amanhã podemos ir até a estação e levar a notícia pessoalmente.",
+        "texto": "Concordo. Amanhã podemos ir até a estação e levar a notícia pessoalmente. Dói deixar o rádio mudo. Dói mais perder quem já está deitado aqui.",
         "se": "",
         "descricao": "A Dra. Marina guarda a gravação na clínica; Helena e o protagonista concordam em proteger os feridos."
       },
       {
         "arquivo": "gibi-a2-04-escolha2",
         "quem": "Dra. Marina, 52 anos",
-        "texto": "Obrigada. Vou guardar a gravação para a família dele.",
+        "texto": "Obrigada. Vou guardar a gravação para a família dele. Se ele voltar, eu entrego. Se não voltar, eu entrego do mesmo jeito.",
         "se": "",
         "descricao": "A Dra. Marina guarda a gravação na clínica; Helena e o protagonista concordam em proteger os feridos."
       }
@@ -571,56 +571,56 @@
       {
         "arquivo": "gibi-a2-05-01",
         "quem": "Narrador",
-        "texto": "Helena transmite os nomes dos dois e pede que Antônio espere na estação. Alguns segundos depois, o rádio responde com três batidas curtas.",
+        "texto": "Helena transmite os nomes dos dois e pede que Antônio espere na estação. O gerador falha uma vez. Ela segura o cabo com a mão, insiste, e alguns segundos depois o rádio responde com três batidas curtas.",
         "se": "transmitir",
         "descricao": "Helena transmite uma mensagem pelo rádio da clínica; os outros escutam atentamente."
       },
       {
         "arquivo": "gibi-a2-05-01",
         "quem": "Helena, 36 anos",
-        "texto": "Três batidas... igual ao sinal que usei no posto. Alguém ouviu.",
+        "texto": "Três batidas... igual ao sinal que usei no posto. Alguém ouviu. Ou alguém aprendeu a imitar. A gente só vai saber indo até lá.",
         "se": "transmitir",
         "descricao": "Helena transmite uma mensagem pelo rádio da clínica; os outros escutam atentamente."
       },
       {
         "arquivo": "gibi-a2-05-02",
         "quem": "Narrador",
-        "texto": "O gerador volta a funcionar. As luzes da enfermaria acendem, fracas, e Marina fecha os olhos por um momento.",
+        "texto": "O gerador volta a funcionar. As luzes da enfermaria acendem, fracas, e Marina fecha os olhos por um momento. Do lado de fora, alguma coisa bate na cerca e desiste.",
         "se": "proteger",
         "descricao": "A enfermaria da clínica se ilumina com luz fraca. A Dra. Marina fecha os olhos aliviada; Helena está ao seu lado."
       },
       {
         "arquivo": "gibi-a2-05-02",
         "quem": "Helena, 36 anos",
-        "texto": "Pelo menos hoje essas pessoas vão dormir sem sentir tanto frio.",
+        "texto": "Pelo menos hoje essas pessoas vão dormir sem sentir tanto frio. A estação vai continuar no escuro. Eu não vou fingir que isso não pesa.",
         "se": "proteger",
         "descricao": "A enfermaria da clínica se ilumina com luz fraca. A Dra. Marina fecha os olhos aliviada; Helena está ao seu lado."
       },
       {
         "arquivo": "gibi-a2-05-03",
         "quem": "Narrador",
-        "texto": "Do outro lado da cidade, um sino toca uma única vez, embora ainda seja dia.",
+        "texto": "Do outro lado da cidade, um sino toca uma única vez, embora ainda seja dia. Não é o toque de hora. É um pedido. Ou uma armadilha.",
         "se": "",
         "descricao": "Vista da clínica durante o dia, com a estação de trem ao longe; a Dra. Marina olha pela janela, preocupada."
       },
       {
         "arquivo": "gibi-a2-05-03",
         "quem": "Dra. Marina, 52 anos",
-        "texto": "Esse sino nunca tocou antes do anoitecer.",
+        "texto": "Esse sino nunca tocou antes do anoitecer. Antônio escreveu isso na parede da enfermaria, para ninguém esquecer.",
         "se": "",
         "descricao": "Vista da clínica durante o dia, com a estação de trem ao longe; a Dra. Marina olha pela janela, preocupada."
       },
       {
         "arquivo": "gibi-a2-05-04",
         "quem": "Helena, 36 anos",
-        "texto": "Então alguém está tentando chamar a atenção.",
+        "texto": "Então alguém está tentando chamar a atenção. Ou alguém quer que a gente atravesse a cidade enquanto ainda dá para ver o caminho.",
         "se": "",
         "descricao": "Helena, o protagonista e a Dra. Marina conversam na clínica, decididos a investigar a estação de trem."
       },
       {
         "arquivo": "gibi-a2-05-04",
         "quem": "Você, 38 anos",
-        "texto": "Amanhã vamos até a estação de trem descobrir quem é.",
+        "texto": "Amanhã não. Agora a luz ainda segura. Vamos até a estação de trem descobrir quem tocou — e por que tocou cedo.",
         "se": "",
         "descricao": "Helena, o protagonista e a Dra. Marina conversam na clínica, decididos a investigar a estação de trem."
       },
@@ -630,6 +630,670 @@
         "texto": "Fim da abertura do Ato 2.",
         "se": "",
         "descricao": "Helena, o protagonista e a Dra. Marina conversam na clínica, decididos a investigar a estação de trem."
+      }
+    ]
+  },
+  "neg-01": {
+    "titulo": "Pedágio na ponte",
+    "imagem_anterior": "",
+    "quadros": [
+      {
+        "arquivo": "gibi-neg-01-01",
+        "quem": "Narrador",
+        "texto": "Antes da clínica, um homem de casaco vermelho sai de trás do carro tombado. A pistola dele não aponta ainda. O dedo, sim, já está no gatilho.",
+        "se": "",
+        "descricao": "Quadro 1 da cena Pedágio na ponte: Narrador — Antes da clínica, um homem de casaco vermelho sai de trás do carro tombado. A pistola dele não aponta ainda. O dedo, sim, já está no gatilho"
+      },
+      {
+        "arquivo": "gibi-neg-01-02",
+        "quem": "Bandido",
+        "texto": "Parados. Essa faixa da ponte é minha. Mochila no chão, mãos onde eu veja. Quem atravessa paga. Quem discute, sangra.",
+        "se": "",
+        "descricao": "Quadro 2 da cena Pedágio na ponte: Bandido — Parados. Essa faixa da ponte é minha. Mochila no chão, mãos onde eu veja. Quem atravessa paga. Quem discute, sangra."
+      },
+      {
+        "arquivo": "gibi-neg-01-03",
+        "quem": "Helena, 36 anos",
+        "texto": "A gente não veio tomar nada seu. Estamos indo à clínica. Tem gente ferida do outro lado.",
+        "se": "",
+        "descricao": "Quadro 3 da cena Pedágio na ponte: Helena, 36 anos — A gente não veio tomar nada seu. Estamos indo à clínica. Tem gente ferida do outro lado."
+      },
+      {
+        "arquivo": "gibi-neg-01-04",
+        "quem": "Bandido",
+        "texto": "Todo mundo tem gente ferida. Eu também. Ontem um dos meus caiu no rio porque um herói resolveu atirar primeiro. Então fala baixo e escolhe o que vai me dar.",
+        "se": "",
+        "descricao": "Quadro 4 da cena Pedágio na ponte: Bandido — Todo mundo tem gente ferida. Eu também. Ontem um dos meus caiu no rio porque um herói resolveu atirar primeiro. Então fala baixo e escolhe o"
+      },
+      {
+        "arquivo": "gibi-neg-01-05",
+        "quem": "Você, 38 anos",
+        "texto": "Se eu entregar comida, a gente passa. Se eu entregar bala, você fica mais perigoso amanhã. E se eu sacar a arma, o tiro chama o rio inteiro.",
+        "se": "",
+        "descricao": "Quadro 5 da cena Pedágio na ponte: Você, 38 anos — Se eu entregar comida, a gente passa. Se eu entregar bala, você fica mais perigoso amanhã. E se eu sacar a arma, o tiro chama o rio inteiro."
+      },
+      {
+        "arquivo": "gibi-neg-01-06",
+        "quem": "Você, 38 anos",
+        "texto": "Uma lata. É o que eu posso dar sem deixar a gente sem jantar. Depois disso, a gente atravessa.",
+        "se": "",
+        "descricao": "Quadro 6 da cena Pedágio na ponte: Você, 38 anos — Uma lata. É o que eu posso dar sem deixar a gente sem jantar. Depois disso, a gente atravessa."
+      },
+      {
+        "arquivo": "gibi-neg-01-07",
+        "quem": "Bandido",
+        "texto": "Pouco. Mas é comida de verdade, não conversa. Fica a lata no chão e recua dois passos.",
+        "se": "",
+        "descricao": "Quadro 7 da cena Pedágio na ponte: Bandido — Pouco. Mas é comida de verdade, não conversa. Fica a lata no chão e recua dois passos."
+      },
+      {
+        "arquivo": "gibi-neg-01-08",
+        "quem": "Helena, 36 anos",
+        "texto": "Ele está com fome. Isso não o torna honesto. Só o torna menos apressado.",
+        "se": "",
+        "descricao": "Quadro 8 da cena Pedágio na ponte: Helena, 36 anos — Ele está com fome. Isso não o torna honesto. Só o torna menos apressado."
+      },
+      {
+        "arquivo": "gibi-neg-01-09",
+        "quem": "Você, 38 anos",
+        "texto": "Duas balas. Não é presente. É o preço da ponte. Se você atirar depois, eu vou lembrar de onde saiu o cartucho.",
+        "se": "",
+        "descricao": "Quadro 9 da cena Pedágio na ponte: Você, 38 anos — Duas balas. Não é presente. É o preço da ponte. Se você atirar depois, eu vou lembrar de onde saiu o cartucho."
+      },
+      {
+        "arquivo": "gibi-neg-01-10",
+        "quem": "Bandido",
+        "texto": "Bala vale mais que lata. Você é menos burro do que parece. Mesmo assim, eu não abaixo a arma ainda.",
+        "se": "",
+        "descricao": "Quadro 10 da cena Pedágio na ponte: Bandido — Bala vale mais que lata. Você é menos burro do que parece. Mesmo assim, eu não abaixo a arma ainda."
+      },
+      {
+        "arquivo": "gibi-neg-01-11",
+        "quem": "Helena, 36 anos",
+        "texto": "Você acabou de armar o homem que está nos cobrando. Eu entendi o motivo. Não gostei.",
+        "se": "",
+        "descricao": "Quadro 11 da cena Pedágio na ponte: Helena, 36 anos — Você acabou de armar o homem que está nos cobrando. Eu entendi o motivo. Não gostei."
+      },
+      {
+        "arquivo": "gibi-neg-01-12",
+        "quem": "Você, 38 anos",
+        "texto": "A clínica já sabe que a gente vem. Se a gente não chegar, eles vêm buscar. E eles não negociam pedágio.",
+        "se": "",
+        "descricao": "Quadro 12 da cena Pedágio na ponte: Você, 38 anos — A clínica já sabe que a gente vem. Se a gente não chegar, eles vêm buscar. E eles não negociam pedágio."
+      },
+      {
+        "arquivo": "gibi-neg-01-13",
+        "quem": "Bandido",
+        "texto": "Mentira tem cheiro. A sua ainda não me convenceu. Mas eu também não quero uma briga com plateia do outro lado do rio.",
+        "se": "",
+        "descricao": "Quadro 13 da cena Pedágio na ponte: Bandido — Mentira tem cheiro. A sua ainda não me convenceu. Mas eu também não quero uma briga com plateia do outro lado do rio."
+      },
+      {
+        "arquivo": "gibi-neg-01-14",
+        "quem": "Helena, 36 anos",
+        "texto": "Se ele descobrir que a clínica mal consegue fechar a porta, esse blefe volta para cima da gente.",
+        "se": "",
+        "descricao": "Quadro 14 da cena Pedágio na ponte: Helena, 36 anos — Se ele descobrir que a clínica mal consegue fechar a porta, esse blefe volta para cima da gente."
+      },
+      {
+        "arquivo": "gibi-neg-01-15",
+        "quem": "Você, 38 anos",
+        "texto": "Não vou pagar pedágio com o que a gente precisa para sobreviver. Abaixa a arma, ou a conversa acaba aqui.",
+        "se": "",
+        "descricao": "Quadro 15 da cena Pedágio na ponte: Você, 38 anos — Não vou pagar pedágio com o que a gente precisa para sobreviver. Abaixa a arma, ou a conversa acaba aqui."
+      },
+      {
+        "arquivo": "gibi-neg-01-16",
+        "quem": "Bandido",
+        "texto": "Então acaba. Eu avisei.",
+        "se": "",
+        "descricao": "Quadro 16 da cena Pedágio na ponte: Bandido — Então acaba. Eu avisei."
+      },
+      {
+        "arquivo": "gibi-neg-01-17",
+        "quem": "Narrador",
+        "texto": "O primeiro disparo raspa o seu ombro. Helena puxa você para trás do carro. O eco atravessa o rio e alguma coisa, na margem, começa a se mexer.",
+        "se": "",
+        "descricao": "Quadro 17 da cena Pedágio na ponte: Narrador — O primeiro disparo raspa o seu ombro. Helena puxa você para trás do carro. O eco atravessa o rio e alguma coisa, na margem, começa a se mexe"
+      },
+      {
+        "arquivo": "gibi-neg-01-18",
+        "quem": "Você, 38 anos",
+        "texto": "Eu não tenho comida. Posso te mostrar a mochila. Não tem milagre escondido.",
+        "se": "",
+        "descricao": "Quadro 18 da cena Pedágio na ponte: Você, 38 anos — Eu não tenho comida. Posso te mostrar a mochila. Não tem milagre escondido."
+      },
+      {
+        "arquivo": "gibi-neg-01-19",
+        "quem": "Bandido",
+        "texto": "Então você veio pobre e ainda quer passar. Ajoelha. Devagar.",
+        "se": "",
+        "descricao": "Quadro 19 da cena Pedágio na ponte: Bandido — Então você veio pobre e ainda quer passar. Ajoelha. Devagar."
+      },
+      {
+        "arquivo": "gibi-neg-01-20",
+        "quem": "Narrador",
+        "texto": "Ele bate a coronha no seu ombro quando você hesita. A dor sobe até o pescoço. Helena grita o seu nome e se cala no mesmo segundo.",
+        "se": "",
+        "descricao": "Quadro 20 da cena Pedágio na ponte: Narrador — Ele bate a coronha no seu ombro quando você hesita. A dor sobe até o pescoço. Helena grita o seu nome e se cala no mesmo segundo."
+      }
+    ]
+  },
+  "neg-02": {
+    "titulo": "A última escolha",
+    "imagem_anterior": "",
+    "quadros": [
+      {
+        "arquivo": "gibi-neg-02-01",
+        "quem": "Narrador",
+        "texto": "O bandido se abaixa para pegar o que você deixou no chão. Por um segundo, a pistola dele aponta para a lama, não para vocês. Helena olha para você. A decisão cabe nesse segundo.",
+        "se": "",
+        "descricao": "Quadro 1 da cena A última escolha: Narrador — O bandido se abaixa para pegar o que você deixou no chão. Por um segundo, a pistola dele aponta para a lama, não para vocês. Helena olha par"
+      },
+      {
+        "arquivo": "gibi-neg-02-02",
+        "quem": "Helena, 36 anos",
+        "texto": "Ele ainda pode atirar nas nossas costas. Também pode só ir embora. Eu não vou decidir isso por você. Só não quero que a gente vire o que ele é.",
+        "se": "",
+        "descricao": "Quadro 2 da cena A última escolha: Helena, 36 anos — Ele ainda pode atirar nas nossas costas. Também pode só ir embora. Eu não vou decidir isso por você. Só não quero que a gente vire o que ele"
+      },
+      {
+        "arquivo": "gibi-neg-02-03",
+        "quem": "Você, 38 anos",
+        "texto": "Se eu matar, o tiro chama infectado e a gente leva o que ele tiver. Se eu deixar ir, ele pode voltar cobrando de novo. Nenhuma das duas é limpa.",
+        "se": "",
+        "descricao": "Quadro 3 da cena A última escolha: Você, 38 anos — Se eu matar, o tiro chama infectado e a gente leva o que ele tiver. Se eu deixar ir, ele pode voltar cobrando de novo. Nenhuma das duas é li"
+      },
+      {
+        "arquivo": "gibi-neg-02-04",
+        "quem": "Narrador",
+        "texto": "O tiro sai curto. O homem de casaco vermelho cai ao lado do carro. A pistola dele gira na lama e para. Longe, um gemido responde — e depois outro.",
+        "se": "",
+        "descricao": "Quadro 4 da cena A última escolha: Narrador — O tiro sai curto. O homem de casaco vermelho cai ao lado do carro. A pistola dele gira na lama e para. Longe, um gemido responde — e depois "
+      },
+      {
+        "arquivo": "gibi-neg-02-05",
+        "quem": "Helena, 36 anos",
+        "texto": "Acabou. Eu sei por que você fez. Mesmo assim, eu ouvi o rio inteiro escutar. E eu não consigo olhar para ele ainda.",
+        "se": "",
+        "descricao": "Quadro 5 da cena A última escolha: Helena, 36 anos — Acabou. Eu sei por que você fez. Mesmo assim, eu ouvi o rio inteiro escutar. E eu não consigo olhar para ele ainda."
+      },
+      {
+        "arquivo": "gibi-neg-02-06",
+        "quem": "Você, 38 anos",
+        "texto": "Pega o que der para carregar. A gente não fica aqui esperando o eco voltar com companhia.",
+        "se": "",
+        "descricao": "Quadro 6 da cena A última escolha: Você, 38 anos — Pega o que der para carregar. A gente não fica aqui esperando o eco voltar com companhia."
+      },
+      {
+        "arquivo": "gibi-neg-02-07",
+        "quem": "Você, 38 anos",
+        "texto": "Pega o que combinamos e some. Se eu te vir de novo nesta ponte, a conversa muda.",
+        "se": "",
+        "descricao": "Quadro 7 da cena A última escolha: Você, 38 anos — Pega o que combinamos e some. Se eu te vir de novo nesta ponte, a conversa muda."
+      },
+      {
+        "arquivo": "gibi-neg-02-08",
+        "quem": "Bandido",
+        "texto": "Generoso. Ou burro. Eu ainda não decidi. Mas hoje eu vou embora. Amanhã, a fome decide por mim.",
+        "se": "",
+        "descricao": "Quadro 8 da cena A última escolha: Bandido — Generoso. Ou burro. Eu ainda não decidi. Mas hoje eu vou embora. Amanhã, a fome decide por mim."
+      },
+      {
+        "arquivo": "gibi-neg-02-09",
+        "quem": "Helena, 36 anos",
+        "texto": "Obrigada por não ter transformado isso em execução. Eu só espero que a gente não pague essa escolha mais tarde.",
+        "se": "",
+        "descricao": "Quadro 9 da cena A última escolha: Helena, 36 anos — Obrigada por não ter transformado isso em execução. Eu só espero que a gente não pague essa escolha mais tarde."
+      }
+    ]
+  },
+  "neg-03": {
+    "titulo": "Depois do tiro",
+    "imagem_anterior": "",
+    "quadros": [
+      {
+        "arquivo": "gibi-neg-03-01",
+        "quem": "Narrador",
+        "texto": "O bandido recua atrás do carro, xingando. O seu ombro arde. Helena aperta um pano contra o ferimento sem pedir licença, as mãos firmes apesar do tremor.",
+        "se": "",
+        "descricao": "Quadro 1 da cena Depois do tiro: Narrador — O bandido recua atrás do carro, xingando. O seu ombro arde. Helena aperta um pano contra o ferimento sem pedir licença, as mãos firmes apesa"
+      },
+      {
+        "arquivo": "gibi-neg-03-02",
+        "quem": "Helena, 36 anos",
+        "texto": "Você está sangrando. Não é fundo, mas vai abrir de novo se a gente correr. Ele ainda está ali. A gente pode terminar isso... ou sair enquanto ele recarrega.",
+        "se": "",
+        "descricao": "Quadro 2 da cena Depois do tiro: Helena, 36 anos — Você está sangrando. Não é fundo, mas vai abrir de novo se a gente correr. Ele ainda está ali. A gente pode terminar isso... ou sair enquant"
+      },
+      {
+        "arquivo": "gibi-neg-03-03",
+        "quem": "Bandido",
+        "texto": "Eu ainda estou de pé! Se vocês vierem, eu levo um de vocês comigo. Se sumirem, eu cobro a próxima pessoa que passar.",
+        "se": "",
+        "descricao": "Quadro 3 da cena Depois do tiro: Bandido — Eu ainda estou de pé! Se vocês vierem, eu levo um de vocês comigo. Se sumirem, eu cobro a próxima pessoa que passar."
+      },
+      {
+        "arquivo": "gibi-neg-03-04",
+        "quem": "Narrador",
+        "texto": "Você se apoia no carro e dispara. O casaco vermelho cai. O silêncio que vem depois não é paz: é o rio, e o que o tiro acordou na margem.",
+        "se": "",
+        "descricao": "Quadro 4 da cena Depois do tiro: Narrador — Você se apoia no carro e dispara. O casaco vermelho cai. O silêncio que vem depois não é paz: é o rio, e o que o tiro acordou na margem."
+      },
+      {
+        "arquivo": "gibi-neg-03-05",
+        "quem": "Helena, 36 anos",
+        "texto": "Ele atirou primeiro. Eu sei. Ainda assim, eu queria que existisse um terceiro caminho. Não existia. Vamos embora antes que eles cheguem.",
+        "se": "",
+        "descricao": "Quadro 5 da cena Depois do tiro: Helena, 36 anos — Ele atirou primeiro. Eu sei. Ainda assim, eu queria que existisse um terceiro caminho. Não existia. Vamos embora antes que eles cheguem."
+      },
+      {
+        "arquivo": "gibi-neg-03-06",
+        "quem": "Você, 38 anos",
+        "texto": "A gente vai embora. Eu não vou morrer por um pedágio. Nem transformar você em isca.",
+        "se": "",
+        "descricao": "Quadro 6 da cena Depois do tiro: Você, 38 anos — A gente vai embora. Eu não vou morrer por um pedágio. Nem transformar você em isca."
+      },
+      {
+        "arquivo": "gibi-neg-03-07",
+        "quem": "Helena, 36 anos",
+        "texto": "Então corre comigo. Devagar o bastante para o ombro aguentar. Ele vai lembrar da gente. Homem ferido no orgulho não esquece pedágio recusado.",
+        "se": "",
+        "descricao": "Quadro 7 da cena Depois do tiro: Helena, 36 anos — Então corre comigo. Devagar o bastante para o ombro aguentar. Ele vai lembrar da gente. Homem ferido no orgulho não esquece pedágio recusado"
+      },
+      {
+        "arquivo": "gibi-neg-03-08",
+        "quem": "Narrador",
+        "texto": "Vocês recuam pela passarela. Atrás, o bandido não atira de novo. Isso não é perdão. É cálculo.",
+        "se": "",
+        "descricao": "Quadro 8 da cena Depois do tiro: Narrador — Vocês recuam pela passarela. Atrás, o bandido não atira de novo. Isso não é perdão. É cálculo."
+      }
+    ]
+  },
+  "a3-01": {
+    "titulo": "O sino tocou cedo",
+    "imagem_anterior": "",
+    "quadros": [
+      {
+        "arquivo": "gibi-a3-01-01",
+        "quem": "Narrador",
+        "texto": "A clínica ainda cheira a gerador quente. Do outro lado da cidade, o sino da estação toca de novo — uma vez, depois outra, fora de hora.",
+        "se": "",
+        "descricao": "Quadro 1 da cena O sino tocou cedo: Narrador — A clínica ainda cheira a gerador quente. Do outro lado da cidade, o sino da estação toca de novo — uma vez, depois outra, fora de hora."
+      },
+      {
+        "arquivo": "gibi-a3-01-02",
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "Antônio escreveu para não atravessar depois do anoitecer. Ninguém escreveu o que fazer quando o sino toca de dia. Eu não tenho mais combustível para adivinhar.",
+        "se": "",
+        "descricao": "Quadro 2 da cena O sino tocou cedo: Dra. Marina, 52 anos — Antônio escreveu para não atravessar depois do anoitecer. Ninguém escreveu o que fazer quando o sino toca de dia. Eu não tenho mais combustí"
+      },
+      {
+        "arquivo": "gibi-a3-01-03",
+        "quem": "Helena, 36 anos",
+        "texto": "Se alguém está tocando, alguém ainda consegue levantar o braço. Se ninguém está tocando, o sino virou isca. Nos dois casos, esperar até amanhã pode ser tarde.",
+        "se": "",
+        "descricao": "Quadro 3 da cena O sino tocou cedo: Helena, 36 anos — Se alguém está tocando, alguém ainda consegue levantar o braço. Se ninguém está tocando, o sino virou isca. Nos dois casos, esperar até aman"
+      },
+      {
+        "arquivo": "gibi-a3-01-04",
+        "quem": "Você, 38 anos",
+        "texto": "A gente vai agora, com luz. Sem tocar em sino nenhum até entender quem está do outro lado da corda.",
+        "se": "",
+        "descricao": "Quadro 4 da cena O sino tocou cedo: Você, 38 anos — A gente vai agora, com luz. Sem tocar em sino nenhum até entender quem está do outro lado da corda."
+      },
+      {
+        "arquivo": "gibi-a3-01-05",
+        "quem": "Dra. Marina, 52 anos",
+        "texto": "A família dele está aqui. Se encontrarem Antônio vivo, tragam. Se encontrarem só o caderno, não mintam para a menina. Eu já menti uma vez.",
+        "se": "",
+        "descricao": "Quadro 5 da cena O sino tocou cedo: Dra. Marina, 52 anos — A família dele está aqui. Se encontrarem Antônio vivo, tragam. Se encontrarem só o caderno, não mintam para a menina. Eu já menti uma vez."
+      },
+      {
+        "arquivo": "gibi-a3-01-06",
+        "quem": "Helena, 36 anos",
+        "texto": "O rádio fica comigo. Se a clínica chamar, eu respondo. Se a estação chamar, eu anoto o nome.",
+        "se": "",
+        "descricao": "Quadro 6 da cena O sino tocou cedo: Helena, 36 anos — O rádio fica comigo. Se a clínica chamar, eu respondo. Se a estação chamar, eu anoto o nome."
+      }
+    ]
+  },
+  "a3-02": {
+    "titulo": "Quem voltou pela estrada",
+    "imagem_anterior": "",
+    "quadros": [
+      {
+        "arquivo": "gibi-a3-02-01",
+        "quem": "Narrador",
+        "texto": "Na estrada de cascalho depois da clínica, o homem de casaco vermelho espera sentado num dormente. Desta vez ele não cobra pedágio. Ele aponta para a estação com o queixo.",
+        "se": "bandido_poupado",
+        "descricao": "Quadro 1 da cena Quem voltou pela estrada: Narrador — Na estrada de cascalho depois da clínica, o homem de casaco vermelho espera sentado num dormente. Desta vez ele não cobra pedágio. Ele apont"
+      },
+      {
+        "arquivo": "gibi-a3-02-02",
+        "quem": "Bandido",
+        "texto": "Vocês me deixaram vivo. Eu não virei santo. Só descobri que a estação está pior do que a ponte. Tem gente minha lá dentro — e tem gente que não é minha, gritando atrás de uma porta.",
+        "se": "bandido_poupado",
+        "descricao": "Quadro 2 da cena Quem voltou pela estrada: Bandido — Vocês me deixaram vivo. Eu não virei santo. Só descobri que a estação está pior do que a ponte. Tem gente minha lá dentro — e tem gente que "
+      },
+      {
+        "arquivo": "gibi-a3-02-03",
+        "quem": "Helena, 36 anos",
+        "texto": "Você quer o quê? Comida de novo? Ou quer que a gente limpe o caminho para o seu grupo?",
+        "se": "bandido_poupado",
+        "descricao": "Quadro 3 da cena Quem voltou pela estrada: Helena, 36 anos — Você quer o quê? Comida de novo? Ou quer que a gente limpe o caminho para o seu grupo?"
+      },
+      {
+        "arquivo": "gibi-a3-02-04",
+        "quem": "Bandido",
+        "texto": "Quero atravessar o pátio sem levar tiro nas costas. Vocês querem achar o homem do rádio. Eu não entro naquela sala. Eu só não atrapalho, se vocês não me entregarem para os infectados.",
+        "se": "bandido_poupado",
+        "descricao": "Quadro 4 da cena Quem voltou pela estrada: Bandido — Quero atravessar o pátio sem levar tiro nas costas. Vocês querem achar o homem do rádio. Eu não entro naquela sala. Eu só não atrapalho, se "
+      },
+      {
+        "arquivo": "gibi-a3-02-05",
+        "quem": "Narrador",
+        "texto": "Na estrada de cascalho, outro casaco vermelho bloqueia o caminho. Este não estava na ponte. Ele reconhece o silêncio de quem já atirou em alguém do grupo dele.",
+        "se": "bandido_vinganca",
+        "descricao": "Quadro 5 da cena Quem voltou pela estrada: Narrador — Na estrada de cascalho, outro casaco vermelho bloqueia o caminho. Este não estava na ponte. Ele reconhece o silêncio de quem já atirou em al"
+      },
+      {
+        "arquivo": "gibi-a3-02-06",
+        "quem": "Bandido",
+        "texto": "Você matou o meu irmão de ponte. Eu podia atirar agora. Não atiro porque preciso de gente que saiba abrir porta. Depois, a conta volta.",
+        "se": "bandido_vinganca",
+        "descricao": "Quadro 6 da cena Quem voltou pela estrada: Bandido — Você matou o meu irmão de ponte. Eu podia atirar agora. Não atiro porque preciso de gente que saiba abrir porta. Depois, a conta volta."
+      },
+      {
+        "arquivo": "gibi-a3-02-07",
+        "quem": "Você, 38 anos",
+        "texto": "A gente não veio negociar vingança. Vamos à estação. Se você atirar, o sino não vai ser o único barulho desta tarde.",
+        "se": "bandido_vinganca",
+        "descricao": "Quadro 7 da cena Quem voltou pela estrada: Você, 38 anos — A gente não veio negociar vingança. Vamos à estação. Se você atirar, o sino não vai ser o único barulho desta tarde."
+      },
+      {
+        "arquivo": "gibi-a3-02-08",
+        "quem": "Helena, 36 anos",
+        "texto": "Ele vai seguir a gente. Homem com conta aberta não fica parado no cascalho.",
+        "se": "bandido_vinganca",
+        "descricao": "Quadro 8 da cena Quem voltou pela estrada: Helena, 36 anos — Ele vai seguir a gente. Homem com conta aberta não fica parado no cascalho."
+      },
+      {
+        "arquivo": "gibi-a3-02-09",
+        "quem": "Você, 38 anos",
+        "texto": "Você anda na frente, mãos visíveis. Se apontar a arma para a gente, a trégua acaba.",
+        "se": "",
+        "descricao": "Quadro 9 da cena Quem voltou pela estrada: Você, 38 anos — Você anda na frente, mãos visíveis. Se apontar a arma para a gente, a trégua acaba."
+      },
+      {
+        "arquivo": "gibi-a3-02-10",
+        "quem": "Bandido",
+        "texto": "Justo. Eu também não confio em vocês. Confio menos nos mortos da plataforma.",
+        "se": "",
+        "descricao": "Quadro 10 da cena Quem voltou pela estrada: Bandido — Justo. Eu também não confio em vocês. Confio menos nos mortos da plataforma."
+      },
+      {
+        "arquivo": "gibi-a3-02-11",
+        "quem": "Helena, 36 anos",
+        "texto": "A gente não leva você até uma porta com gente presa. Some da estrada.",
+        "se": "",
+        "descricao": "Quadro 11 da cena Quem voltou pela estrada: Helena, 36 anos — A gente não leva você até uma porta com gente presa. Some da estrada."
+      },
+      {
+        "arquivo": "gibi-a3-02-12",
+        "quem": "Bandido",
+        "texto": "Então vocês vão achar o pátio do jeito difícil. Eu avisei. Aviso não é ajuda.",
+        "se": "",
+        "descricao": "Quadro 12 da cena Quem voltou pela estrada: Bandido — Então vocês vão achar o pátio do jeito difícil. Eu avisei. Aviso não é ajuda."
+      },
+      {
+        "arquivo": "gibi-a3-02-13",
+        "quem": "Você, 38 anos",
+        "texto": "Abaixa a arma e sai da frente. A conta do seu irmão não se paga com a gente morto no cascalho.",
+        "se": "",
+        "descricao": "Quadro 13 da cena Quem voltou pela estrada: Você, 38 anos — Abaixa a arma e sai da frente. A conta do seu irmão não se paga com a gente morto no cascalho."
+      },
+      {
+        "arquivo": "gibi-a3-02-14",
+        "quem": "Bandido",
+        "texto": "Hoje eu abaixo. Hoje. Não promete o anoitecer.",
+        "se": "",
+        "descricao": "Quadro 14 da cena Quem voltou pela estrada: Bandido — Hoje eu abaixo. Hoje. Não promete o anoitecer."
+      },
+      {
+        "arquivo": "gibi-a3-02-15",
+        "quem": "Helena, 36 anos",
+        "texto": "A gente não deve conversa a quem veio cobrar sangue. O acostamento é mais longo. Também é nosso.",
+        "se": "",
+        "descricao": "Quadro 15 da cena Quem voltou pela estrada: Helena, 36 anos — A gente não deve conversa a quem veio cobrar sangue. O acostamento é mais longo. Também é nosso."
+      },
+      {
+        "arquivo": "gibi-a3-02-16",
+        "quem": "Narrador",
+        "texto": "Vocês desviam pelo mato. Atrás, o homem não atira. Ele só anota o caminho com os olhos.",
+        "se": "",
+        "descricao": "Quadro 16 da cena Quem voltou pela estrada: Narrador — Vocês desviam pelo mato. Atrás, o homem não atira. Ele só anota o caminho com os olhos."
+      }
+    ]
+  },
+  "a3-04": {
+    "titulo": "A corda do sino",
+    "imagem_anterior": "",
+    "quadros": [
+      {
+        "arquivo": "gibi-a3-04-01",
+        "quem": "Narrador",
+        "texto": "A corda do sino desce até a plataforma, gasta e escura. Ao lado, um bilhete preso com um prego: \"Não tocar. Eles vêm pelo som.\" A letra é de Antônio. O papel está rasgado na última linha.",
+        "se": "",
+        "descricao": "Quadro 1 da cena A corda do sino: Narrador — A corda do sino desce até a plataforma, gasta e escura. Ao lado, um bilhete preso com um prego: \"Não tocar. Eles vêm pelo som.\" A letra é de"
+      },
+      {
+        "arquivo": "gibi-a3-04-02",
+        "quem": "Helena, 36 anos",
+        "texto": "Se a gente tocar, quem estiver escondido na cidade pode achar que ainda tem horário, ordem, alguém no comando. Também pode trazer o que está no mato.",
+        "se": "",
+        "descricao": "Quadro 2 da cena A corda do sino: Helena, 36 anos — Se a gente tocar, quem estiver escondido na cidade pode achar que ainda tem horário, ordem, alguém no comando. Também pode trazer o que está"
+      },
+      {
+        "arquivo": "gibi-a3-04-03",
+        "quem": "Você, 38 anos",
+        "texto": "Se a gente cortar a corda, ninguém usa o sino como isca. E ninguém usa o sino como pedido de socorro. A escolha não devolve o que o toque de hoje já chamou.",
+        "se": "",
+        "descricao": "Quadro 3 da cena A corda do sino: Você, 38 anos — Se a gente cortar a corda, ninguém usa o sino como isca. E ninguém usa o sino como pedido de socorro. A escolha não devolve o que o toque de"
+      },
+      {
+        "arquivo": "gibi-a3-04-04",
+        "quem": "Narrador",
+        "texto": "Da sala de espera, três batidas fracas respondem — o mesmo sinal de Helena. Alguém ouviu vocês chegar.",
+        "se": "",
+        "descricao": "Quadro 4 da cena A corda do sino: Narrador — Da sala de espera, três batidas fracas respondem — o mesmo sinal de Helena. Alguém ouviu vocês chegar."
+      },
+      {
+        "arquivo": "gibi-a3-04-05",
+        "quem": "Narrador",
+        "texto": "O sino responde alto demais. A plataforma vibra. No mato além dos trilhos, várias cabeças se viram ao mesmo tempo.",
+        "se": "",
+        "descricao": "Quadro 5 da cena A corda do sino: Narrador — O sino responde alto demais. A plataforma vibra. No mato além dos trilhos, várias cabeças se viram ao mesmo tempo."
+      },
+      {
+        "arquivo": "gibi-a3-04-06",
+        "quem": "Helena, 36 anos",
+        "texto": "Alguém na sala bateu de volta. Eles ouviram. Agora a gente precisa abrir a porta antes que o pátio encha.",
+        "se": "",
+        "descricao": "Quadro 6 da cena A corda do sino: Helena, 36 anos — Alguém na sala bateu de volta. Eles ouviram. Agora a gente precisa abrir a porta antes que o pátio encha."
+      },
+      {
+        "arquivo": "gibi-a3-04-07",
+        "quem": "Você, 38 anos",
+        "texto": "Foi escolha nossa. Então a pressa também é. Sem tiro, se der. Com tiro, se não der.",
+        "se": "",
+        "descricao": "Quadro 7 da cena A corda do sino: Você, 38 anos — Foi escolha nossa. Então a pressa também é. Sem tiro, se der. Com tiro, se não der."
+      },
+      {
+        "arquivo": "gibi-a3-04-08",
+        "quem": "Narrador",
+        "texto": "A corda cede com um estalo curto. O sino fica mudo, pesado, inútil. O pátio continua quieto. Quietinho demais.",
+        "se": "",
+        "descricao": "Quadro 8 da cena A corda do sino: Narrador — A corda cede com um estalo curto. O sino fica mudo, pesado, inútil. O pátio continua quieto. Quietinho demais."
+      },
+      {
+        "arquivo": "gibi-a3-04-09",
+        "quem": "Helena, 36 anos",
+        "texto": "Ninguém mais vai chamar socorro com isso. Nem ninguém mais vai usar o som contra a clínica. Eu só espero que quem está preso não ache que a gente foi embora.",
+        "se": "",
+        "descricao": "Quadro 9 da cena A corda do sino: Helena, 36 anos — Ninguém mais vai chamar socorro com isso. Nem ninguém mais vai usar o som contra a clínica. Eu só espero que quem está preso não ache que a "
+      },
+      {
+        "arquivo": "gibi-a3-04-10",
+        "quem": "Você, 38 anos",
+        "texto": "Então a gente bate na porta. Três vezes. Como o rádio. Sem sino.",
+        "se": "",
+        "descricao": "Quadro 10 da cena A corda do sino: Você, 38 anos — Então a gente bate na porta. Três vezes. Como o rádio. Sem sino."
+      }
+    ]
+  },
+  "a3-05": {
+    "titulo": "A sala de espera",
+    "imagem_anterior": "",
+    "quadros": [
+      {
+        "arquivo": "gibi-a3-05-01",
+        "quem": "Narrador",
+        "texto": "A porta da sala de espera cede depois da terceira batida. Lá dentro, uma mulher segura um rádio com as duas mãos. Atrás dela, um homem de barba grisalha tenta se levantar e não consegue. É Antônio. A perna dele está amarrada com um cinto.",
+        "se": "",
+        "descricao": "Quadro 1 da cena A sala de espera: Narrador — A porta da sala de espera cede depois da terceira batida. Lá dentro, uma mulher segura um rádio com as duas mãos. Atrás dela, um homem de ba"
+      },
+      {
+        "arquivo": "gibi-a3-05-02",
+        "quem": "Antônio",
+        "texto": "Vocês... a clínica? Marina ainda está de pé? Eu saí para buscar a Rita. Achei a Rita. Não achei o caminho de volta. O sino... eu não toquei de manhã. Alguém tocou por mim.",
+        "se": "",
+        "descricao": "Quadro 2 da cena A sala de espera: Antônio — Vocês... a clínica? Marina ainda está de pé? Eu saí para buscar a Rita. Achei a Rita. Não achei o caminho de volta. O sino... eu não toquei "
+      },
+      {
+        "arquivo": "gibi-a3-05-03",
+        "quem": "Rita",
+        "texto": "Eu falei com a Helena pelo rádio, dias atrás. Depois a pilha acabou. Quando o sino tocou de dia, eu achei que fosse socorro. Era gente querendo ver quem ainda respondia.",
+        "se": "",
+        "descricao": "Quadro 3 da cena A sala de espera: Rita — Eu falei com a Helena pelo rádio, dias atrás. Depois a pilha acabou. Quando o sino tocou de dia, eu achei que fosse socorro. Era gente quere"
+      },
+      {
+        "arquivo": "gibi-a3-05-04",
+        "quem": "Helena, 36 anos",
+        "texto": "Você é a voz da estação. Eu guardei o seu nome. Agora a gente tira vocês daqui. Devagar. A perna dele não aguenta heroísmo.",
+        "se": "",
+        "descricao": "Quadro 4 da cena A sala de espera: Helena, 36 anos — Você é a voz da estação. Eu guardei o seu nome. Agora a gente tira vocês daqui. Devagar. A perna dele não aguenta heroísmo."
+      },
+      {
+        "arquivo": "gibi-a3-05-05",
+        "quem": "Você, 38 anos",
+        "texto": "Marina pediu para não mentir. Então eu não vou dizer que o caminho está limpo. Eu vou dizer que a gente atravessa juntos, e que ninguém fica para trás nesta sala.",
+        "se": "",
+        "descricao": "Quadro 5 da cena A sala de espera: Você, 38 anos — Marina pediu para não mentir. Então eu não vou dizer que o caminho está limpo. Eu vou dizer que a gente atravessa juntos, e que ninguém fica"
+      },
+      {
+        "arquivo": "gibi-a3-05-06",
+        "quem": "Antônio",
+        "texto": "Se o sino tocou, eles já estão vindo. Levem a Rita primeiro. Eu fecho a porta por dentro se precisar. Não discutam. Eu já discuti comigo mesmo a noite inteira.",
+        "se": "",
+        "descricao": "Quadro 6 da cena A sala de espera: Antônio — Se o sino tocou, eles já estão vindo. Levem a Rita primeiro. Eu fecho a porta por dentro se precisar. Não discutam. Eu já discuti comigo mes"
+      },
+      {
+        "arquivo": "gibi-a3-05-07",
+        "quem": "Helena, 36 anos",
+        "texto": "Ninguém fecha porta por dentro hoje. Se a gente se separar, o pátio escolhe quem pega.",
+        "se": "",
+        "descricao": "Quadro 7 da cena A sala de espera: Helena, 36 anos — Ninguém fecha porta por dentro hoje. Se a gente se separar, o pátio escolhe quem pega."
+      },
+      {
+        "arquivo": "gibi-a3-05-08",
+        "quem": "Antônio",
+        "texto": "Então me deem um ombro. Eu ainda sei xingar o bastante para andar.",
+        "se": "",
+        "descricao": "Quadro 8 da cena A sala de espera: Antônio — Então me deem um ombro. Eu ainda sei xingar o bastante para andar."
+      },
+      {
+        "arquivo": "gibi-a3-05-09",
+        "quem": "Narrador",
+        "texto": "Vocês saem em quatro. O caminho fica mais lento. Também fica inteiro.",
+        "se": "",
+        "descricao": "Quadro 9 da cena A sala de espera: Narrador — Vocês saem em quatro. O caminho fica mais lento. Também fica inteiro."
+      },
+      {
+        "arquivo": "gibi-a3-05-10",
+        "quem": "Você, 38 anos",
+        "texto": "Rita sai primeiro com Helena. Eu fico com Antônio e a gente volta pela linha, mais baixo.",
+        "se": "",
+        "descricao": "Quadro 10 da cena A sala de espera: Você, 38 anos — Rita sai primeiro com Helena. Eu fico com Antônio e a gente volta pela linha, mais baixo."
+      },
+      {
+        "arquivo": "gibi-a3-05-11",
+        "quem": "Rita",
+        "texto": "Eu não quero deixar ele. Mas se eu ficar, os dois grupos andam no mesmo medo. Vai. Só não demorem.",
+        "se": "",
+        "descricao": "Quadro 11 da cena A sala de espera: Rita — Eu não quero deixar ele. Mas se eu ficar, os dois grupos andam no mesmo medo. Vai. Só não demorem."
+      },
+      {
+        "arquivo": "gibi-a3-05-12",
+        "quem": "Helena, 36 anos",
+        "texto": "Eu levo ela até a clínica. Se o rádio falhar, eu volto. Não some desta sala, Antônio.",
+        "se": "",
+        "descricao": "Quadro 12 da cena A sala de espera: Helena, 36 anos — Eu levo ela até a clínica. Se o rádio falhar, eu volto. Não some desta sala, Antônio."
+      }
+    ]
+  },
+  "a3-06": {
+    "titulo": "O caminho de volta",
+    "imagem_anterior": "",
+    "quadros": [
+      {
+        "arquivo": "gibi-a3-06-01",
+        "quem": "Narrador",
+        "texto": "No cascalho da volta, o rádio da clínica chia. Marina pergunta se acharam alguém. Helena responde com os nomes, um de cada vez, como quem não quer perder nenhum no caminho.",
+        "se": "",
+        "descricao": "Quadro 1 da cena O caminho de volta: Narrador — No cascalho da volta, o rádio da clínica chia. Marina pergunta se acharam alguém. Helena responde com os nomes, um de cada vez, como quem nã"
+      },
+      {
+        "arquivo": "gibi-a3-06-02",
+        "quem": "Helena, 36 anos",
+        "texto": "A gente tocou o sino. A clínica precisa saber que o pátio pode receber visita depois do som.",
+        "se": "a3_tocou",
+        "descricao": "Quadro 2 da cena O caminho de volta: Helena, 36 anos — A gente tocou o sino. A clínica precisa saber que o pátio pode receber visita depois do som."
+      },
+      {
+        "arquivo": "gibi-a3-06-03",
+        "quem": "Helena, 36 anos",
+        "texto": "A corda foi cortada. Ninguém mais toca aquele sino. Também ninguém mais usa ele para pedir ajuda. Marina precisa saber disso antes de ouvir o silêncio e achar que deu tudo certo.",
+        "se": "a3_cortou",
+        "descricao": "Quadro 3 da cena O caminho de volta: Helena, 36 anos — A corda foi cortada. Ninguém mais toca aquele sino. Também ninguém mais usa ele para pedir ajuda. Marina precisa saber disso antes de ouvir "
+      },
+      {
+        "arquivo": "gibi-a3-06-04",
+        "quem": "Antônio",
+        "texto": "Diz para a minha filha que eu estou voltando. Não diz que eu estou inteiro. Diz que eu estou voltando.",
+        "se": "a3_juntos",
+        "descricao": "Quadro 4 da cena O caminho de volta: Antônio — Diz para a minha filha que eu estou voltando. Não diz que eu estou inteiro. Diz que eu estou voltando."
+      },
+      {
+        "arquivo": "gibi-a3-06-05",
+        "quem": "Helena, 36 anos",
+        "texto": "Rita está comigo. Antônio ficou com ele na sala. Eu não gosto dessa frase. Vou repetir no rádio mesmo assim, para Marina não abrir a porta no escuro.",
+        "se": "a3_dividiu",
+        "descricao": "Quadro 5 da cena O caminho de volta: Helena, 36 anos — Rita está comigo. Antônio ficou com ele na sala. Eu não gosto dessa frase. Vou repetir no rádio mesmo assim, para Marina não abrir a porta n"
+      },
+      {
+        "arquivo": "gibi-a3-06-06",
+        "quem": "Você, 38 anos",
+        "texto": "A estação não acabou. Só deixou de ser um mistério. O próximo problema vai ter nome, fome e, se a gente azarar, um casaco vermelho no caminho.",
+        "se": "",
+        "descricao": "Quadro 6 da cena O caminho de volta: Você, 38 anos — A estação não acabou. Só deixou de ser um mistério. O próximo problema vai ter nome, fome e, se a gente azarar, um casaco vermelho no caminh"
+      },
+      {
+        "arquivo": "gibi-a3-06-07",
+        "quem": "Narrador",
+        "texto": "Fim do Ato 3.",
+        "se": "",
+        "descricao": "Quadro 7 da cena O caminho de volta: Narrador — Fim do Ato 3."
       }
     ]
   }

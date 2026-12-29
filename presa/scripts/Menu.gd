@@ -60,8 +60,13 @@ func _ready() -> void:
 	Estilo.paragrafo(info, "WASD ou clique para andar · E para interagir · C para andar em silêncio · X para trocar de arma · F para mirar e atirar", 22, Estilo.SUAVE)
 
 	if FileAccess.file_exists(GameState.ARQUIVO_ATO1):
-		var segundo := _salvo_no_ato2()
-		Estilo.botao(direita, "Continuar o Ato 2" if segundo else "Continuar o Ato 1", _iniciar.bind("res://scenes/Ato2.tscn" if segundo else "res://scenes/Ato1.tscn", true), true)
+		var destino := _cena_salva()
+		var rotulo := "Continuar o Ato 1"
+		if destino.ends_with("Ato3.tscn"):
+			rotulo = "Continuar o Ato 3"
+		elif destino.ends_with("Ato2.tscn"):
+			rotulo = "Continuar o Ato 2"
+		Estilo.botao(direita, rotulo, _iniciar.bind(destino, true), true)
 		Estilo.botao(direita, "Novo jogo — Ato 1", _iniciar.bind("res://scenes/Ato1.tscn", false))
 	else:
 		Estilo.botao(direita, "Começar o Ato 1", _iniciar.bind("res://scenes/Ato1.tscn", false), true)
@@ -75,15 +80,21 @@ func _ready() -> void:
 
 var _iniciando := false
 
-func _salvo_no_ato2() -> bool:
+func _cena_salva() -> String:
 	if not FileAccess.file_exists(GameState.ARQUIVO_ATO1):
-		return false
+		return "res://scenes/Ato1.tscn"
 	var d = JSON.parse_string(FileAccess.get_file_as_string(GameState.ARQUIVO_ATO1))
-	return d is Dictionary and str(d.get("etapa", "")).begins_with("ato2")
+	if d is Dictionary:
+		var etapa := str(d.get("etapa", ""))
+		if etapa.begins_with("ato3"):
+			return "res://scenes/Ato3.tscn"
+		if etapa.begins_with("ato2"):
+			return "res://scenes/Ato2.tscn"
+	return "res://scenes/Ato1.tscn"
 
 
 func _jogar() -> void:
-	_iniciar("res://scenes/Ato2.tscn" if _salvo_no_ato2() else "res://scenes/Ato1.tscn", FileAccess.file_exists(GameState.ARQUIVO_ATO1))
+	_iniciar(_cena_salva(), FileAccess.file_exists(GameState.ARQUIVO_ATO1))
 
 
 func _iniciar(caminho: String, continuar: bool) -> void:
