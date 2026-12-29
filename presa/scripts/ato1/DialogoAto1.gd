@@ -573,6 +573,8 @@ func _proxima() -> void:
 func avancar() -> void:
 	if not visible or _capturando or (painel_historico and painel_historico.visible):
 		return
+	if em_gibi and gibi != null and gibi.ocupado():
+		return
 	if fila.is_empty() and not opcoes.is_empty():
 		return
 	if zona.audio:
@@ -582,6 +584,8 @@ func avancar() -> void:
 
 func escolher(op: Dictionary) -> void:
 	if not visible or _capturando or not op in opcoes:
+		return
+	if em_gibi and gibi != null and gibi.ocupado():
 		return
 	opcoes = []
 	var acao := str(op.get("acao", ""))

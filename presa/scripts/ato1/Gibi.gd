@@ -1,17 +1,33 @@
 extends Control
-## Página de quadrinhos centralizada. Cada fala acrescenta um quadro,
-## recortado da imagem real do mapa no momento da cena.
+## Um quadro de quadrinho por tela. A imagem ocupa o alto da página
+## e a fala fica numa faixa abaixo, sem cobrir o rosto. Ao avançar,
+## a página vira para o quadro seguinte.
 
 const Balao = preload("res://scripts/ato1/Balao.gd")
-const MAXIMO := 4
 
 var pagina: PanelContainer
 var area: Control
+var faixa: PanelContainer
 var rodape: VBoxContainer
 var titulo: Label
-var quadros: Array[Dictionary] = []
 var imagem: Texture2D
 var zona: Node3D
+var localizador: Control
+
+var _painel: Panel
+var _foto: TextureRect
+var _retrato: TextureRect
+var _quem: Label
+var _fala: Label
+var _atual: Dictionary = {}
+var _sombra_virada: ColorRect
+var _virando := false
+var _tween_virada: Tween
+var _pendente: Dictionary = {}
+
+
+func ocupado() -> bool:
+	return _virando
 
 
 func construir() -> void:
@@ -23,7 +39,7 @@ func construir() -> void:
 	add_child(centro)
 
 	pagina = PanelContainer.new()
-	pagina.custom_minimum_size = Vector2(1460, 0)
+	pagina.custom_minimum_size = Vector2(1480, 0)
 	var papel := StyleBoxFlat.new()
 	papel.bg_color = Color("eee3c8")
 	papel.border_color = Color("171512")
@@ -40,92 +56,28 @@ func construir() -> void:
 	pagina.add_child(v)
 	titulo = Estilo.texto(v, "", 34, Color("211c16"), true)
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
 	area = Control.new()
-	area.custom_minimum_size = Vector2(1414, 790)
+	area.custom_minimum_size = Vector2(1280, 720)
 	area.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	area.clip_contents = true
 	v.add_child(area)
-	rodape = VBoxContainer.new()
-	rodape.add_theme_constant_override("separation", 6)
-	v.add_child(rodape)
-	visible = false
 
-
-func limpar() -> void:
-	for q in quadros:
-		if is_instance_valid(q["painel"]):
-			q["painel"].queue_free()
-	quadros.clear()
-	imagem = null
-
-
-func definir_imagem(tex: Texture2D) -> void:
-	imagem = tex
-	for q in quadros:
-		if not q.has("imagem"):
-			q["imagem"] = tex
-		_aplicar_imagem(q)
-
-
-func adicionar(quem: String, fala: String, ilustracao: Texture2D = null) -> void:
-	if quadros.size() >= MAXIMO:
-		var anterior := imagem
-		limpar()
-		imagem = anterior
-	var indice := quadros.size()
-	var painel := Panel.new()
-	painel.clip_contents = true
-	painel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_painel = Panel.new()
+	_painel.clip_contents = true
+	_painel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_painel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var fundo := StyleBoxFlat.new()
 	fundo.bg_color = Color("24231e")
-	painel.add_theme_stylebox_override("panel", fundo)
-	area.add_child(painel)
+	_painel.add_theme_stylebox_override("panel", fundo)
+	area.add_child(_painel)
 
-	var foto := TextureRect.new()
-	foto.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	foto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	foto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	foto.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://assets/shaders/gibi.gdshader")
-	foto.material = mat
-	painel.add_child(foto)
-
-	var narrador: bool = Balao.narrador(quem) if Balao else quem == "Narrador"
-	var legenda := PanelContainer.new()
-	legenda.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color("f3d98d") if narrador else Color(1, 0.985, 0.94, 0.97)
-	estilo.border_color = Color("171512")
-	estilo.set_border_width_all(3)
-	estilo.set_corner_radius_all(0 if narrador else 18)
-	estilo.content_margin_left = 16
-	estilo.content_margin_right = 16
-	estilo.content_margin_top = 9
-	estilo.content_margin_bottom = 10
-	legenda.add_theme_stylebox_override("panel", estilo)
-	painel.add_child(legenda)
-
-	var h := HBoxContainer.new()
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_theme_constant_override("separation", 12)
-	legenda.add_child(h)
-	var retrato: Texture2D = Balao.obter_retrato(quem)
-	if retrato:
-		var r := TextureRect.new()
-		r.texture = retrato
-		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		r.custom_minimum_size = Vector2(64, 76)
-		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		h.add_child(r)
-	var textos := VBoxContainer.new()
-	textos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	textos.add_theme_constant_override("separation", 0)
-	textos.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(textos)
-	if not narrador:
-		Estilo.texto(textos, quem, 19, Color("8b3d2b"), true)
-	var l := Estilo.paragrafo(textos, fala, 23, Color("1c1915"))
+	_foto = TextureRect.new()
+	_foto.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_foto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_foto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_foto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_painel.add_child(_foto)
 
 	var borda := Panel.new()
 	borda.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -135,127 +87,205 @@ func adicionar(quem: String, fala: String, ilustracao: Texture2D = null) -> void
 	contorno.border_color = Color("171512")
 	contorno.set_border_width_all(5)
 	borda.add_theme_stylebox_override("panel", contorno)
-	painel.add_child(borda)
+	_painel.add_child(borda)
 
-	var q := {"painel": painel, "foto": foto, "legenda": legenda, "quem": quem, "indice": indice, "texto": l}
+	_sombra_virada = ColorRect.new()
+	_sombra_virada.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_sombra_virada.color = Color(0.08, 0.07, 0.05, 0)
+	_sombra_virada.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_painel.add_child(_sombra_virada)
+
+	faixa = PanelContainer.new()
+	faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var estilo := StyleBoxFlat.new()
+	estilo.bg_color = Color("f3d98d")
+	estilo.border_color = Color("171512")
+	estilo.set_border_width_all(3)
+	estilo.content_margin_left = 16
+	estilo.content_margin_right = 16
+	estilo.content_margin_top = 10
+	estilo.content_margin_bottom = 12
+	faixa.add_theme_stylebox_override("panel", estilo)
+	v.add_child(faixa)
+
+	var h := HBoxContainer.new()
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_theme_constant_override("separation", 14)
+	faixa.add_child(h)
+	_retrato = TextureRect.new()
+	_retrato.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_retrato.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_retrato.custom_minimum_size = Vector2(72, 86)
+	_retrato.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_retrato.visible = false
+	h.add_child(_retrato)
+	var textos := VBoxContainer.new()
+	textos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	textos.add_theme_constant_override("separation", 2)
+	textos.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(textos)
+	_quem = Estilo.texto(textos, "", 20, Color("8b3d2b"), true)
+	_fala = Estilo.paragrafo(textos, "", 26, Color("1c1915"))
+	_fala.custom_minimum_size.y = 72
+
+	rodape = VBoxContainer.new()
+	rodape.add_theme_constant_override("separation", 6)
+	v.add_child(rodape)
+	visible = false
+
+
+func limpar() -> void:
+	if _tween_virada and _tween_virada.is_valid():
+		_tween_virada.kill()
+	_virando = false
+	_pendente.clear()
+	_atual.clear()
+	imagem = null
+	if _foto:
+		_foto.texture = null
+		_foto.material = null
+	if _fala:
+		_fala.text = ""
+	if _quem:
+		_quem.text = ""
+	if _retrato:
+		_retrato.texture = null
+		_retrato.visible = false
+	if pagina:
+		pagina.scale = Vector2.ONE
+		pagina.modulate = Color.WHITE
+		pagina.rotation_degrees = 0.0
+	if _sombra_virada:
+		_sombra_virada.color.a = 0.0
+	area.custom_minimum_size = Vector2(1280, 720)
+
+
+func definir_imagem(tex: Texture2D) -> void:
+	imagem = tex
+	if _atual.is_empty() or not bool(_atual.get("ilustracao", false)):
+		_aplicar_imagem()
+
+
+func adicionar(quem: String, fala: String, ilustracao: Texture2D = null) -> void:
+	var dados := {"quem": quem, "fala": fala, "ilustracao": ilustracao}
+	if _atual.is_empty():
+		_mostrar(dados)
+		_painel.modulate.a = 0.0
+		faixa.modulate.a = 0.0
+		var tw := create_tween()
+		tw.set_parallel(true)
+		tw.tween_property(_painel, "modulate:a", 1.0, 0.28)
+		tw.tween_property(faixa, "modulate:a", 1.0, 0.28)
+		return
+	if _virando:
+		_pendente = dados
+		return
+	_virar_para(dados)
+
+
+func _mostrar(dados: Dictionary) -> void:
+	_atual = dados
+	var quem := str(dados["quem"])
+	var fala := str(dados["fala"])
+	var ilustracao: Texture2D = dados.get("ilustracao")
+	var narrador: bool = Balao.narrador(quem) if Balao else quem == "Narrador"
+	var estilo := faixa.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	estilo.bg_color = Color("f3d98d") if narrador else Color(1, 0.985, 0.94, 0.97)
+	estilo.set_corner_radius_all(0 if narrador else 10)
+	faixa.add_theme_stylebox_override("panel", estilo)
+	_quem.visible = not narrador
+	_quem.text = "" if narrador else quem
+	_fala.text = fala
+	var retrato: Texture2D = Balao.obter_retrato(quem)
+	_retrato.texture = retrato
+	_retrato.visible = retrato != null and not narrador
 	if ilustracao != null:
-		q["imagem"] = ilustracao
-		q["ilustracao"] = true
-		foto.material = null
-	quadros.append(q)
-	_organizar(true)
-	painel.modulate.a = 0.0
-	var tw := painel.create_tween()
-	tw.tween_property(painel, "modulate:a", 1.0, 0.28)
+		_atual["imagem"] = ilustracao
+		_atual["ilustracao"] = true
+		_foto.material = null
+	else:
+		_atual["ilustracao"] = false
+		if not _atual.has("imagem"):
+			_atual["imagem"] = imagem
+		var mat := ShaderMaterial.new()
+		mat.shader = preload("res://assets/shaders/gibi.gdshader")
+		_foto.material = mat
+	_aplicar_imagem()
 
 
-func _organizar(animar: bool) -> void:
-	var n := quadros.size()
-	var w := 1414.0
-	var g := 14.0
-	var h := 790.0
-	var rects: Array[Rect2] = []
-	match n:
-		1:
-			h = 650.0
-			rects = [Rect2(0, 0, w, h)]
-		2:
-			h = 650.0
-			rects = [Rect2(0, 0, (w - g) / 2, h), Rect2((w + g) / 2, 0, (w - g) / 2, h)]
-		3:
-			var a := (h - g) * 0.48
-			var b := h - g - a
-			rects = [
-				Rect2(0, 0, w, a),
-				Rect2(0, a + g, (w - g) / 2, b),
-				Rect2((w + g) / 2, a + g, (w - g) / 2, b)
-			]
-		_:
-			var a := (h - g) / 2
-			rects = [
-				Rect2(0, 0, (w - g) * 0.56, a),
-				Rect2((w - g) * 0.56 + g, 0, (w - g) * 0.44, a),
-				Rect2(0, a + g, (w - g) * 0.44, a),
-				Rect2((w - g) * 0.44 + g, a + g, (w - g) * 0.56, a)
-			]
-	area.custom_minimum_size.y = h
-	for i in n:
-		var q: Dictionary = quadros[i]
-		var p: Panel = q["painel"]
-		var r := rects[i]
-		p.position = r.position
-		p.size = r.size
-		var legenda: PanelContainer = q["legenda"]
-		var l: Label = q["texto"]
-		var narrador := Balao.narrador(str(q["quem"]))
-		var fonte := l.get_theme_font("font")
-		var tamanho := l.get_theme_font_size("font_size")
-		var extra := 40.0 if narrador else 116.0
-		var natural := fonte.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tamanho).x
-		var desejada := natural + extra
-		if natural > 520.0:
-			desejada = maxf(560.0, natural * 0.55 + extra)
-		var largura := minf(r.size.x - 32.0, minf(900.0, maxf(300.0, desejada)))
-		l.custom_minimum_size.x = largura - extra
-		legenda.custom_minimum_size = Vector2(largura, 0)
-		legenda.reset_size()
-		legenda.size = Vector2(largura, 0)
-		legenda.position = Vector2(16, 16) if i % 2 == 0 else Vector2(r.size.x - largura - 16, 16)
-		_aplicar_imagem(q)
+func _virar_para(dados: Dictionary) -> void:
+	_virando = true
+	_pendente.clear()
+	if _tween_virada and _tween_virada.is_valid():
+		_tween_virada.kill()
+	pagina.pivot_offset = Vector2(0.0, pagina.size.y * 0.5)
+	_tween_virada = create_tween()
+	_tween_virada.set_trans(Tween.TRANS_SINE)
+	_tween_virada.tween_property(pagina, "scale:x", 0.04, 0.22).set_ease(Tween.EASE_IN)
+	_tween_virada.parallel().tween_property(pagina, "rotation_degrees", -7.0, 0.22).set_ease(Tween.EASE_IN)
+	_tween_virada.parallel().tween_property(_sombra_virada, "color:a", 0.45, 0.22)
+	_tween_virada.tween_callback(_mostrar.bind(dados))
+	_tween_virada.tween_property(pagina, "scale:x", 1.0, 0.24).set_ease(Tween.EASE_OUT)
+	_tween_virada.parallel().tween_property(pagina, "rotation_degrees", 0.0, 0.24).set_ease(Tween.EASE_OUT)
+	_tween_virada.parallel().tween_property(_sombra_virada, "color:a", 0.0, 0.24)
+	_tween_virada.tween_callback(_fim_virada)
+
+
+func _fim_virada() -> void:
+	_virando = false
+	pagina.scale = Vector2.ONE
+	pagina.rotation_degrees = 0.0
+	_sombra_virada.color.a = 0.0
+	if not _pendente.is_empty():
+		var proxima := _pendente.duplicate()
+		_pendente.clear()
+		_virar_para(proxima)
+
+
+func _organizar(_animar: bool) -> void:
+	_aplicar_imagem()
 
 
 func ajustar_espaco(com_escolhas: int) -> void:
-	# Reduz a área das imagens quando há escolhas, mantendo a página na tela.
-	var limite := 1010.0
-	var extra := 110.0 + float(com_escolhas) * 66.0
-	var escala := minf(1.0, (limite - extra) / maxf(1.0, area.custom_minimum_size.y))
-	if com_escolhas <= 0:
-		escala = 1.0
-	area.custom_minimum_size.y = area.custom_minimum_size.y * escala
-	if escala < 1.0:
-		for q in quadros:
-			var p: Panel = q["painel"]
-			p.position.y *= escala
-			p.size.y *= escala
-			_aplicar_imagem(q)
+	# Reduz a área da imagem quando há escolhas, mantendo a página na tela.
+	var altura := 720.0
+	if com_escolhas > 0:
+		altura = maxf(480.0, 720.0 - 70.0 - float(com_escolhas) * 52.0)
+	area.custom_minimum_size.y = altura
+	area.custom_minimum_size.x = altura * 16.0 / 9.0
+	_aplicar_imagem()
 
 
-func _aplicar_imagem(q: Dictionary) -> void:
-	var foto: TextureRect = q["foto"]
-	var fonte: Texture2D = q.get("imagem", imagem)
+func _aplicar_imagem() -> void:
+	var fonte: Texture2D = _atual.get("imagem", imagem)
 	if fonte == null:
-		foto.texture = null
+		_foto.texture = null
 		return
 	var tam := fonte.get_size()
 	if tam.x <= 0 or tam.y <= 0:
 		return
-	var p: Panel = q["painel"]
-	var aspecto := p.size.x / maxf(1.0, p.size.y)
-	var quem := str(q["quem"])
-	var centro := tam * 0.5
+	# Mostra a ilustração inteira o bastante para o rosto ficar no alto,
+	# acima da faixa de texto.
+	if bool(_atual.get("ilustracao", false)):
+		_foto.texture = fonte
+		_foto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		return
+	var aspecto := area.custom_minimum_size.x / maxf(1.0, area.custom_minimum_size.y)
 	var zoom := 1.0
+	var centro := tam * 0.5
+	var quem := str(_atual.get("quem", "Narrador"))
 	var alvo: Node3D = null
 	if is_instance_valid(zona) and not Balao.narrador(quem):
-		var localizador = get_parent().get_parent()
 		alvo = _localizar(quem)
 	if alvo == null and is_instance_valid(zona):
 		alvo = zona.get("jogador")
-	if int(q["indice"]) > 0 or not Balao.narrador(quem):
-		zoom = 1.65 if int(q["indice"]) % 2 == 1 else 1.9
 	if alvo != null and is_instance_valid(zona):
 		var cam = zona.get("camera")
 		if cam != null:
 			var tela: Vector2 = cam.unproject_position(alvo.global_position + Vector3(0, 0.9, 0))
 			var vp: Vector2 = cam.get_viewport().get_visible_rect().size
 			centro = tela / vp * tam
-	if int(q["indice"]) == 0:
-		zoom = 1.0
-		centro = tam * 0.5
-	if bool(q.get("ilustracao", false)):
-		# Preserva a composição da ilustração gerada.
-		zoom = 1.0 if int(q["indice"]) % 2 == 0 else 1.12
-		centro = tam * 0.5
-
+			zoom = 1.35
 	var cw := tam.x / zoom
 	var ch := cw / aspecto
 	if ch > tam.y / zoom:
@@ -267,18 +297,17 @@ func _aplicar_imagem(q: Dictionary) -> void:
 	if ch > tam.y:
 		ch = tam.y
 		cw = ch * aspecto
-	# Desloca o enquadramento para que a legenda não cubra o rosto.
-	centro.y -= ch * 0.12
+	# Enquadra um pouco acima do centro para o rosto não ficar na borda de baixo.
+	centro.y -= ch * 0.08
 	var x := clampf(centro.x - cw * 0.5, 0.0, tam.x - cw)
 	var y := clampf(centro.y - ch * 0.5, 0.0, tam.y - ch)
 	var atlas := AtlasTexture.new()
 	atlas.atlas = fonte
 	atlas.region = Rect2(x, y, cw, ch)
 	atlas.filter_clip = true
-	foto.texture = atlas
+	_foto.texture = atlas
+	_foto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 
-
-var localizador: Control
 
 func _localizar(quem: String) -> Node3D:
 	if localizador != null and is_instance_valid(localizador):
