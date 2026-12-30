@@ -536,10 +536,10 @@ func _cobertura() -> void:
 			if acesa:
 				var pos := Vector3(x, h - 0.2, z)
 				var luz := _spot(pos, fria, 3.2, 11.0, 62.0, i == 1)
-				var f := _feixe(pos, h - 0.2, 2.6, fria, 0.16)
+				var f := _feixe(pos, h - 0.2, 2.6, fria, 0.12)
 				var halo := _halo(pos - Vector3(0, 0.1, 0), 2.4, fria)
 				if i == 5:
-					_pisca.append({"luz": luz, "energia": 3.2, "mat": mat, "feixe": f, "forca": 0.16, "halo": halo, "fase": 0.0})
+					_pisca.append({"luz": luz, "energia": 3.2, "mat": mat, "feixe": f, "forca": 0.12, "halo": halo, "fase": 0.0})
 			i += 1
 	_omni(Vector3(-1.0, 2.6, 0.5), fria, 0.9, 9.0)
 
@@ -574,7 +574,7 @@ func _bomba(pos: Vector3, acesa: bool) -> void:
 		for k in 3:
 			_cx(f, Vector3(-0.2 + k * 0.2, 1.24, 0.035), Vector3(0.12, 0.06, 0.01), ["amarelo", "vermelho", "azul"][k])
 		_cx(f, Vector3(0, 0.6, 0.02), Vector3(0.75, 0.75, 0.02), "branco")
-		_texto(f, "DIESEL" if acesa else "GASOLINA", Vector3(0, 0.75, 0.035), 0.16, Color(0.1, 0.1, 0.1))
+		_texto(f, "DIESEL" if acesa else "GASOLINA", Vector3(-0.08, 0.75, 0.035), 0.13, Color(0.1, 0.1, 0.1))
 		# Bico e mangueira.
 		_cx(f, Vector3(0.36, 1.0, 0.06), Vector3(0.1, 0.22, 0.1), "aco")
 		_cx(f, Vector3(0.36, 1.05, 0.13), Vector3(0.06, 0.2, 0.08), "borracha", Vector3(-20, 0, 0))
@@ -582,7 +582,7 @@ func _bomba(pos: Vector3, acesa: bool) -> void:
 		for k in 13:
 			var u := k / 12.0
 			var y := lerpf(1.75, 0.95, u) - sin(u * PI) * 1.15
-			pts.append(Vector3(lerpf(0.44, 0.36, u) + sin(u * PI) * 0.12, y, lerpf(-0.1, 0.14, u) + sin(u * PI) * 0.12))
+			pts.append(Vector3(lerpf(0.44, 0.36, u) + sin(u * PI) * 0.2, y, lerpf(-0.1, 0.14, u) + sin(u * PI) * 0.12))
 		_tubo(f, pts, 0.022, "borracha")
 
 

@@ -18,6 +18,18 @@ func alinhado(_p: Personagem, _destino: Vector3) -> bool:
 	return true
 
 
+func _visual(p: Personagem) -> Dictionary:
+	var novo := not _visuais.has(p.get_instance_id())
+	var v := super._visual(p)
+	if novo:
+		for m in v.arma.find_children("*", "MeshInstance3D", true, false):
+			for i in m.mesh.get_surface_count():
+				var mat = m.get_surface_override_material(i)
+				if mat:
+					mat.emission *= 0.2
+	return v
+
+
 func _process(delta: float) -> void:
 	if not is_instance_valid(z) or not is_instance_valid(z.jogador):
 		return

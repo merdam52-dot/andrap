@@ -133,6 +133,9 @@ func _ready() -> void:
 	_atualizar_camera(1.0)
 	hud.avisar("O vento corta o posto. Algo geme perto das bombas.", 6.0)
 	_som_narracao("vento")
+	get_tree().create_timer(6.5).timeout.connect(func():
+		if hud._tempo_aviso <= 0.5:
+			hud.avisar("Agache com C e chegue pelas costas para usar a faca.", 6.0))
 
 
 func _som_narracao(nome: String) -> void:
