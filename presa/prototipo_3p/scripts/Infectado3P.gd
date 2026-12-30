@@ -16,7 +16,7 @@ var _flash := 0.0
 
 func _ready() -> void:
 	super._ready()
-	_materiais = preload("res://prototipo_3p/scripts/Visual3P.gd").aplicar(self, 0.07)
+	_materiais = preload("res://prototipo_3p/scripts/Visual3P.gd").aplicar(self, 0.1)
 	_sinal.pixel_size = 0.005
 	_sinal.position.y = 2.1
 	_espera = 2.0

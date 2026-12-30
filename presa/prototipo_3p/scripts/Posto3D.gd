@@ -42,9 +42,7 @@ func modo_isometrico(iso: bool) -> void:
 	efeitos_3p.visible = not iso
 	arvores_frente.visible = not iso
 	for m in cobertura.find_children("*", "GeometryInstance3D", true, false):
-		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if iso else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	for l in cobertura.find_children("*", "Label3D", true, false):
-		l.visible = not iso
+		m.visible = not iso
 	ambiente.fog_enabled = not iso
 	sol.directional_shadow_max_distance = 70.0 if iso else 40.0
 
@@ -327,8 +325,8 @@ func _liso(nome: String, cor: Color, rug := 0.8, metal := 0.0, emissao := 0.0) -
 
 func _materiais() -> void:
 	_sup("parede", "reboco", {"escala": 0.28, "tinta": Color(0.85, 0.82, 0.74), "saturacao": 0.3, "sujeira": 0.9})
-	_sup("concreto", "concreto", {"escala": 0.35, "saturacao": 0.3, "ganho": 1.5, "sujeira": 0.5})
-	_sup("concreto_escuro", "concreto", {"escala": 0.35, "saturacao": 0.3, "ganho": 0.9})
+	_sup("concreto", "concreto", {"escala": 0.35, "saturacao": 0.3, "ganho": 0.8, "sujeira": 0.5})
+	_sup("concreto_escuro", "concreto", {"escala": 0.35, "saturacao": 0.3, "ganho": 0.5})
 	_sup("vermelho", "metal", {"escala": 0.8, "tinta": Color(0.48, 0.11, 0.07), "pintura": 1.0, "desgaste": 0.35, "rugosidade": 0.9, "relevo": 0.5})
 	_sup("branco", "metal", {"escala": 0.8, "tinta": Color(0.62, 0.6, 0.55), "pintura": 1.0, "desgaste": 0.18, "sujeira": 0.8, "relevo": 0.5})
 	_sup("azul", "metal", {"escala": 0.8, "tinta": Color(0.12, 0.2, 0.3), "pintura": 1.0, "desgaste": 0.3, "relevo": 0.5})
@@ -347,9 +345,12 @@ func _materiais() -> void:
 	_liso("cromo", Color(0.5, 0.5, 0.5), 0.35, 0.8)
 	_liso("farol", Color(0.55, 0.55, 0.5), 0.2, 0.3)
 	_liso("lanterna_carro", Color(0.3, 0.02, 0.02), 0.3)
-	_liso("janela_acesa", Color(0.75, 0.4, 0.16), 0.5, 0.0, 0.45)
-	_liso("visor", Color(0.3, 0.8, 0.5), 0.5, 0.0, 0.8)
-
+	_liso("janela_acesa", Color(0.45, 0.24, 0.1), 0.5, 0.0, 0.35)
+	var jan := StandardMaterial3D.new()
+	jan.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	jan.albedo_texture = load(BASE + "assets/gerados/janela.jpg")
+	_mats["janela"] = jan
+	
 
 func _mancha(pai: Node3D, pos: Vector3, tam: Vector2, cor: Color, rot := Vector3(-90, 0, 0), tex := "mancha") -> MeshInstance3D:
 	var k := "m%s%s" % [cor, tex]
@@ -369,7 +370,7 @@ func _mancha(pai: Node3D, pos: Vector3, tam: Vector2, cor: Color, rot := Vector3
 
 
 func sangue(pos: Vector3, tam := 1.3) -> void:
-	_mancha(self, Vector3(pos.x, 0.012, pos.z), Vector2(tam, tam), Color(0.16, 0.01, 0.01, 0.9), Vector3(-90, randf() * 360.0, 0))
+	_mancha(self, Vector3(pos.x, 0.012, pos.z), Vector2(tam, tam), Color(0.22, 0.015, 0.01, 0.85), Vector3(-90, randf() * 360.0, 0))
 
 
 # ---------- Luz e atmosfera ----------
@@ -386,10 +387,10 @@ func _atmosfera() -> void:
 	ambiente.sky = ceu
 	ambiente.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	ambiente.ambient_light_color = Color(0.42, 0.5, 0.64)
-	ambiente.ambient_light_energy = 0.55
+	ambiente.ambient_light_energy = 0.75
 	ambiente.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	ambiente.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	ambiente.tonemap_exposure = 1.25
+	ambiente.tonemap_exposure = 1.45
 	ambiente.tonemap_white = 6.0
 	ambiente.glow_enabled = true
 	ambiente.glow_intensity = 0.7
@@ -534,11 +535,11 @@ func _cobertura() -> void:
 			_cx(cobertura, Vector3(x, h - 0.13, z), Vector3(1.2, 0.03, 0.3), mat)
 			if acesa:
 				var pos := Vector3(x, h - 0.2, z)
-				var luz := _spot(pos, fria, 5.0, 11.0, 62.0, i == 1)
-				var f := _feixe(pos, h - 0.2, 2.6, fria, 0.22)
+				var luz := _spot(pos, fria, 3.2, 11.0, 62.0, i == 1)
+				var f := _feixe(pos, h - 0.2, 2.6, fria, 0.16)
 				var halo := _halo(pos - Vector3(0, 0.1, 0), 2.4, fria)
 				if i == 5:
-					_pisca.append({"luz": luz, "energia": 5.0, "mat": mat, "feixe": f, "forca": 0.22, "halo": halo, "fase": 0.0})
+					_pisca.append({"luz": luz, "energia": 3.2, "mat": mat, "feixe": f, "forca": 0.16, "halo": halo, "fase": 0.0})
 			i += 1
 	_omni(Vector3(-1.0, 2.6, 0.5), fria, 0.9, 9.0)
 
@@ -590,21 +591,18 @@ func _bomba(pos: Vector3, acesa: bool) -> void:
 func _janela(g: Node3D, x: float, largura: float, acesa: bool) -> void:
 	var y := 1.65
 	var h := 1.5
-	_cx(g, Vector3(x, y, 0.01), Vector3(largura, h, 0.04), "janela_acesa" if acesa else "vidro")
+	if acesa:
+		var q := QuadMesh.new()
+		q.size = Vector2(largura, h)
+		_inst(g, q, Vector3(x, y, 0.02), "janela")
+	else:
+		_cx(g, Vector3(x, y, 0.01), Vector3(largura, h, 0.04), "vidro")
 	for s in [-1.0, 1.0]:
 		_cx(g, Vector3(x, y + s * h * 0.5, 0.05), Vector3(largura + 0.16, 0.1, 0.12), "aco")
 		_cx(g, Vector3(x + s * largura * 0.5, y, 0.05), Vector3(0.1, h, 0.12), "aco")
 	_cx(g, Vector3(x, y, 0.04), Vector3(0.06, h, 0.08), "aco")
 	_cx(g, Vector3(x, y + 0.2, 0.04), Vector3(largura, 0.05, 0.08), "aco")
 	_cx(g, Vector3(x, y - h * 0.5 - 0.08, 0.1), Vector3(largura + 0.3, 0.08, 0.24), "concreto")
-	if acesa:
-		# Silhuetas de prateleiras atrás do vidro.
-		for k in 3:
-			_cx(g, Vector3(x, y - 0.55 + k * 0.42, 0.035), Vector3(largura, 0.05, 0.01), "escuro")
-			for j in 9:
-				if _rng.randf() < 0.6:
-					var hh := _rng.randf_range(0.1, 0.28)
-					_cx(g, Vector3(x - largura * 0.45 + j * largura * 0.11, y - 0.53 + k * 0.42 + hh * 0.5, 0.035), Vector3(_rng.randf_range(0.08, 0.2), hh, 0.01), "escuro")
 	for k in 4:
 		_cx(g, Vector3(x + _rng.randf_range(-0.1, 0.1), y - 0.55 + k * 0.38 + _rng.randf_range(-0.08, 0.08), 0.13 + k * 0.012),
 			Vector3(largura + _rng.randf_range(0.1, 0.5), 0.2, 0.04), "madeira", Vector3(0, 0, _rng.randf_range(-14, 14)))
@@ -751,9 +749,9 @@ func _carro(pos: Vector3, ang: float, mat: String) -> void:
 		_cx(g, Vector3(s * 0.905, 0.62, -0.3), Vector3(0.01, 0.55, 0.02), "escuro")
 		_cx(g, Vector3(s * 0.98, 0.98, 0.7), Vector3(0.14, 0.1, 0.08), mat)
 		for z in [-1.35, 1.35]:
-			_cil(g, Vector3(s * 0.86, 0.37, z), 0.38, 0.1, "escuro", Vector3(0, 0, 90))
-			_cil(g, Vector3(s * 0.82, 0.33, z), 0.33, 0.22, "borracha", Vector3(0, 0, 90))
-			_cil(g, Vector3(s * 0.83, 0.33, z), 0.18, 0.22, "aco", Vector3(0, 0, 90))
+			_cil(g, Vector3(s * 0.8, 0.36, z), 0.37, 0.215, "escuro", Vector3(0, 0, 90))
+			_cil(g, Vector3(s * 0.815, 0.32, z), 0.32, 0.2, "borracha", Vector3(0, 0, 90))
+			_cil(g, Vector3(s * 0.82, 0.32, z), 0.17, 0.2, "aco", Vector3(0, 0, 90))
 	_cx(g, Vector3(0, 0.58, 2.2), Vector3(0.6, 0.12, 0.04), "escuro")
 	_cx(g, Vector3(0, 0.4, 2.22), Vector3(1.6, 0.14, 0.14), "aco")
 	_cx(g, Vector3(0, 0.42, -2.22), Vector3(1.6, 0.14, 0.14), "aco")
@@ -875,12 +873,10 @@ func _objetos() -> void:
 	_barreira(Vector3(-15.5, 0, 5.5), 70)
 
 	# Entulho e manchas.
-	for i in 26:
+	for i in 14:
 		var p := Vector3(_rng.randf_range(-16, 14), 0.03, _rng.randf_range(-8, 16))
 		if livre(p, 0.5):
 			_cx(self, p, Vector3(_rng.randf_range(0.1, 0.3), 0.06, _rng.randf_range(0.08, 0.2)), "concreto_escuro", Vector3(0, _rng.randf() * 180, 0))
-	for p in [Vector3(5.5, 0, -6.5), Vector3(-6.5, 0, 4.5), Vector3(9.5, 0, 3.0), Vector3(-2.5, 0, -6.8)]:
-		_cx(self, p + Vector3(0, 0.03, 0), Vector3(1.4, 0.04, 0.2), "madeira", Vector3(0, _rng.randf() * 180, 0))
 	sangue(Vector3(1.0, 0, -5.5), 1.6)
 	sangue(Vector3(1.6, 0, -6.6), 0.8)
 	sangue(Vector3(-8.0, 0, -1.5), 1.2)

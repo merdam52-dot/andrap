@@ -17,6 +17,7 @@ var jogador
 var infectados: Node3D
 var faca
 var combate
+var agachar
 var audio
 var hud
 var camera: Camera3D
@@ -72,7 +73,7 @@ func _ready() -> void:
 	add_child(jogador)
 	jogador.zona = self
 	jogador.modelo.rotation.y = PI
-	load(S + "Visual3P.gd").aplicar(jogador, 0.06)
+	load(S + "Visual3P.gd").aplicar(jogador, 0.09)
 
 	infectados = Node3D.new()
 	infectados.name = "Infectados"
@@ -93,6 +94,9 @@ func _ready() -> void:
 	combate = load(S + "Pistola3P.gd").new()
 	combate.z = self
 	add_child(combate)
+	agachar = load(S + "Agachar3P.gd").new()
+	agachar.z = self
+	add_child(agachar)
 
 	camera = Camera3D.new()
 	camera.near = 0.08
@@ -104,16 +108,16 @@ func _ready() -> void:
 
 	_lanterna = SpotLight3D.new()
 	_lanterna.light_color = Color(1.0, 0.93, 0.8)
-	_lanterna.light_energy = 2.5
-	_lanterna.spot_range = 20.0
+	_lanterna.light_energy = 7.0
+	_lanterna.spot_range = 28.0
 	_lanterna.spot_angle = 26.0
-	_lanterna.spot_attenuation = 1.0
+	_lanterna.spot_attenuation = 0.6
 	_lanterna.shadow_enabled = true
 	_lanterna.visible = false
 	add_child(_lanterna)
 	_preenchimento = OmniLight3D.new()
 	_preenchimento.light_color = Color(0.7, 0.78, 0.95)
-	_preenchimento.light_energy = 0.35
+	_preenchimento.light_energy = 0.5
 	_preenchimento.omni_range = 4.0
 	add_child(_preenchimento)
 	_clarao = OmniLight3D.new()
@@ -311,6 +315,9 @@ func _unhandled_input(e: InputEvent) -> void:
 func pausar(sim: bool) -> void:
 	fase = Fase.PAUSA if sim else Fase.EXPLORAR
 	mirando = false
+	for p in [jogador] + infectados.get_children():
+		if not p.animacao_especial:
+			p.animador.active = not sim
 	hud.mostrar_menu("PAUSA" if sim else "", true)
 	_capturar_mouse()
 
@@ -356,6 +363,8 @@ func usar_faca() -> void:
 		recarga = 0.0
 		mirando = false
 		_vel = Vector3.ZERO
+		combate.restaurar_poses()
+		agachar.restaurar()
 	faca.atacar()
 
 
@@ -679,15 +688,15 @@ func _atualizar_camera(dt: float) -> void:
 	var m := smoothstep(0.0, 1.0, peso_mira)
 	_ombro_atual = lerpf(_ombro_atual, _ombro, 1.0 - exp(-10.0 * dt) if dt < 1.0 else 1.0)
 	var base := Basis.from_euler(Vector3(arfagem, guinada, 0))
-	var altura := 1.42 if jogador.furtivo else 1.58
+	var altura: float = 1.62 - 0.25 * agachar.peso
 	_balanco += dt * _vel.length() * 4.5
 	var pivo := _foco + Vector3(0, altura + sin(_balanco) * 0.012 * (1.0 - m), 0)
-	var lado := base.x * lerpf(0.55, 0.5, m) * _ombro_atual
+	var lado := base.x * lerpf(0.7, 0.62, m) * _ombro_atual
 	var tl: float = mapa.raio(pivo, lado.normalized(), lado.length(), 0.15)
 	if tl != INF:
 		lado = lado.normalized() * tl
 	var origem := pivo + lado
-	var desejado := lerpf(2.7, 1.35, m)
+	var desejado := lerpf(2.9, 1.6, m)
 	if faca.ativo:
 		desejado = 2.4
 	var tras := base.z
@@ -701,7 +710,7 @@ func _atualizar_camera(dt: float) -> void:
 	camera.fov = lerpf(64.0 if _vel.length() > 3.0 else 60.0, 45.0, m) if dt >= 1.0 else lerpf(camera.fov, lerpf(64.0 if _vel.length() > 3.0 else 60.0, 45.0, m), k)
 	jogador.modelo.visible = _dist_cam > 0.45
 
-	var dir_l := -base.z
+	var dir_l := (-base.z + Vector3(0, -0.08, 0)).normalized()
 	var pos_l: Vector3 = jogador.position + Vector3(0, 1.45, 0) + dir_l * 0.35
 	_lanterna.look_at_from_position(pos_l, pos_l + dir_l)
 	_preenchimento.position = camera.global_position + Vector3(0, 0.4, 0)

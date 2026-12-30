@@ -14,8 +14,8 @@ void vertex() {
 }
 
 void fragment() {
-	float f = pow(abs(dot(normalize(NORMAL), normalize(VIEW))), 2.5);
-	float queda = pow(v, 1.6) * smoothstep(1.0, 0.93, v);
+	float f = pow(abs(dot(normalize(NORMAL), normalize(VIEW))), 4.0);
+	float queda = pow(v, 1.6) * smoothstep(1.0, 0.85, v);
 	float n = texture(ruido, w.xz * 0.15 + vec2(w.y * 0.1 + TIME * 0.02, TIME * 0.01)).r;
 	float perto = smoothstep(0.5, 3.0, length(VERTEX));
 	ALBEDO = cor * forca * f * queda * (0.5 + n) * perto;

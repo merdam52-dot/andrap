@@ -42,17 +42,17 @@ void fragment() {
 
 	vec2 ua = p / 3.0;
 	vec3 ca = mix(texture(asfalto_cor, ua).rgb, texture(asfalto_cor, vec2(ua.y, -ua.x) * 0.61 + 0.3).rgb, smoothstep(0.4, 0.6, n2.r));
-	ca = dessat(ca, 0.5) * (0.5 + 0.35 * n1.g);
+	ca = dessat(ca, 0.5) * (0.45 + 0.3 * n1.g);
 	vec3 na = texture(asfalto_nor, ua).rgb;
 
 	vec2 uc = p / 4.5;
-	vec3 cc = dessat(texture(concreto_cor, uc).rgb, 0.35) * 1.25;
+	vec3 cc = dessat(texture(concreto_cor, uc).rgb, 0.4) * 0.62;
 	vec2 junta = abs(fract(p / vec2(3.75, 2.3) + 0.5) - 0.5) * vec2(3.75, 2.3);
 	float j = 1.0 - smoothstep(0.008, 0.025, min(junta.x, junta.y));
-	cc *= 1.0 - 0.6 * j;
+	cc *= 1.0 - 0.45 * j;
 	// Óleo perto das bombas.
 	float oleo = exp(-length((p - vec2(-3.6, 1.2)) * vec2(0.5, 0.7))) + exp(-length((p - vec2(3.8, -1.0)) * vec2(0.5, 0.7)));
-	cc *= 1.0 - 0.65 * smoothstep(0.25, 0.6, oleo + (n2.g - 0.5));
+	cc *= 1.0 - 0.5 * smoothstep(0.2, 0.8, oleo + (n2.g - 0.5));
 	vec3 nc = texture(concreto_nor, uc).rgb;
 
 	vec3 c = mix(ca, cc, conc);
@@ -84,8 +84,8 @@ void fragment() {
 	ALBEDO = c;
 	NORMAL_MAP = mix(n, vec3(0.5, 0.5, 1.0), poca);
 	NORMAL_MAP_DEPTH = 0.9;
-	ROUGHNESS = mix(mix(0.9, 0.62, umido), 0.18, poca);
-	SPECULAR = mix(0.25, 0.5, poca);
+	ROUGHNESS = mix(mix(0.92, 0.75, umido), 0.3, poca);
+	SPECULAR = mix(0.2, 0.4, poca);
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
-	EMISSION = reflexo * (poca * (0.03 + 0.45 * fres));
+	EMISSION = reflexo * (poca * (0.02 + 0.3 * fres));
 }
