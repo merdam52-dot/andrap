@@ -92,7 +92,7 @@ CFG
 RAIZ="$TMP/zip/PRESA-teste-terceira-pessoa"
 mkdir -p "$RAIZ/jogo" "$RAIZ/licencas/audio"
 # Texturas menores para o pacote de teste caber no limite de tamanho.
-find "$P" -name "*.import" -exec sed -i "s|^process/size_limit=0|process/size_limit=${LIMITE_TEXTURA:-768}|" {} +
+find "$P" -name "*.import" -exec sed -i "s|^process/size_limit=0|process/size_limit=${LIMITE_TEXTURA:-576}|" {} +
 "$GODOT" --headless --path "$P" --import >/dev/null 2>&1 || true
 "$GODOT" --headless --path "$P" --export-release Windows "$RAIZ/jogo/PRESA-3P.exe"
 if [ -n "${TESTE_LINUX:-}" ]; then
