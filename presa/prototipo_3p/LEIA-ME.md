@@ -37,7 +37,7 @@ godot --headless --path presa -s res://prototipo_3p/testes/teste_logica.gd
 | B | Bandagem |
 | L | Lanterna |
 | Q | Trocar ombro |
-| Tab | Alternar câmera |
+| Tab | Alternar câmera: primeira, terceira, isométrica |
 | H, F11, Esc | Ajuda, tela cheia, pausa |
 
 ## Organização

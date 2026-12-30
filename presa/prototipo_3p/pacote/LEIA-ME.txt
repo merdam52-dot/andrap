@@ -19,7 +19,7 @@ E ...................... Pegar munição
 B ...................... Usar bandagem para parar o sangramento
 L ...................... Lanterna
 Q ...................... Trocar a câmera de ombro
-Tab .................... Alternar entre terceira pessoa e câmera isométrica
+Tab .................... Alternar câmera: primeira pessoa, terceira pessoa, isométrica
 H ...................... Mostrar ou esconder os controles
 F11 .................... Tela cheia
 Esc .................... Pausar, reiniciar ou sair

@@ -34,6 +34,8 @@ var recarga := 0.0
 var recuo := 0.0
 var peso_mira := 0.0
 var isometrico := false
+var primeira_pessoa := true
+var _cabeca := -1
 var ponto_mira := Vector3.ZERO
 var mira_no_alvo := false
 var mirando := false
@@ -74,6 +76,8 @@ func _ready() -> void:
 	jogador.zona = self
 	jogador.modelo.rotation.y = PI
 	load(S + "Visual3P.gd").aplicar(jogador, 0.09)
+	_cabeca = jogador.find_children("*", "Skeleton3D", true, false)[0].find_bone("head")
+	jogador.find_children("*", "Skeleton3D", true, false)[0].set_bone_pose_scale(_cabeca, Vector3.ONE * 0.01)
 
 	infectados = Node3D.new()
 	infectados.name = "Infectados"
@@ -104,6 +108,7 @@ func _ready() -> void:
 	camera.fov = 62.0
 	add_child(camera)
 	camera.current = true
+	mapa.modo_isometrico(false)
 	_foco = jogador.position
 
 	_lanterna = SpotLight3D.new()
@@ -131,6 +136,7 @@ func _ready() -> void:
 	add_child(hud)
 	_capturar_mouse()
 	_atualizar_camera(1.0)
+	_olhos(1.0)
 	hud.avisar("O vento corta o posto. Algo geme perto das bombas.", 6.0)
 	_som_narracao("vento")
 	get_tree().create_timer(6.5).timeout.connect(func():
@@ -330,7 +336,15 @@ func reiniciar() -> void:
 
 
 func alternar_camera() -> void:
-	isometrico = not isometrico
+	# Ciclo: primeira pessoa, terceira pessoa, isométrica.
+	if primeira_pessoa:
+		primeira_pessoa = false
+	elif not isometrico:
+		isometrico = true
+	else:
+		isometrico = false
+		primeira_pessoa = true
+	jogador.find_children("*", "Skeleton3D", true, false)[0].set_bone_pose_scale(_cabeca, Vector3.ONE * (0.01 if primeira_pessoa else 1.0))
 	mapa.modo_isometrico(isometrico)
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL if isometrico else Camera3D.PROJECTION_PERSPECTIVE
 	camera.size = 14.4
@@ -681,6 +695,10 @@ func _atualizar_camera(dt: float) -> void:
 		_preenchimento.position = jogador.position + Vector3(1, 2.5, 1)
 		return
 
+	if primeira_pessoa:
+		_olhos(dt)
+		return
+
 	if faca.ativo:
 		# Durante o golpe, a câmera gira para mostrar a ação de lado.
 		var f: Vector3 = faca._base.z
@@ -717,3 +735,32 @@ func _atualizar_camera(dt: float) -> void:
 	var pos_l: Vector3 = jogador.position + Vector3(0, 1.45, 0) + dir_l * 0.35
 	_lanterna.look_at_from_position(pos_l, pos_l + dir_l)
 	_preenchimento.position = camera.global_position + Vector3(0, 0.4, 0)
+
+
+## Câmera nos olhos: o corpo acompanha o olhar e a cabeça fica oculta.
+func _olhos(dt: float) -> void:
+	var k := 1.0 - exp(-25.0 * dt) if dt < 1.0 else 1.0
+	var alvo_rot := guinada + PI
+	var alvo_arf := arfagem
+	jogador.modelo.rotation.y = lerp_angle(jogador.modelo.rotation.y, alvo_rot, k)
+	var frente: Vector3 = jogador.modelo.global_transform.basis.z
+	var altura: float = 1.64 - 0.42 * agachar.peso
+	_balanco += dt * _vel.length() * 4.5
+	var olhos: Vector3 = jogador.position + Vector3(0, altura + sin(_balanco) * 0.015 * (1.0 - peso_mira), 0) + frente * 0.12
+	if faca.ativo:
+		# Durante o golpe, a câmera sai um pouco dos olhos para mostrar a faca e a vítima.
+		var d: Vector3 = faca._origem + Vector3(0, 1.0, 0) - olhos
+		var fv: Vector3 = faca._base.z
+		olhos = faca._origem - fv * 1.25 + Vector3(0, 1.85, 0) + jogador.modelo.global_transform.basis.x * 0.3
+		d = faca._origem + Vector3(0, 1.05, 0) - olhos
+		alvo_arf = atan2(d.y, Vector2(d.x, d.z).length())
+		camera.global_transform = Transform3D(Basis.from_euler(Vector3(alvo_arf, atan2(-d.x, -d.z), 0)), olhos)
+	else:
+		var tremor := Basis.from_euler(Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * _tremor * 0.03 + Vector3(recuo * 0.03, 0, 0))
+		camera.global_transform = Transform3D(Basis.from_euler(Vector3(alvo_arf, alvo_rot + PI, 0)) * tremor, olhos)
+	var fov_alvo := lerpf(75.0 if _vel.length() > 3.0 else 70.0, 55.0, smoothstep(0.0, 1.0, peso_mira))
+	camera.fov = fov_alvo if dt >= 1.0 else lerpf(camera.fov, fov_alvo, k)
+	jogador.modelo.visible = true
+	var dir_l := (-camera.global_transform.basis.z + Vector3(0, -0.08, 0)).normalized()
+	_lanterna.look_at_from_position(olhos + dir_l * 0.2 - Vector3(0, 0.15, 0), olhos + dir_l * 5.0)
+	_preenchimento.position = olhos
