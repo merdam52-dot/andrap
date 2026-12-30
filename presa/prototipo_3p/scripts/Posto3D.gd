@@ -44,6 +44,7 @@ func modo_isometrico(iso: bool) -> void:
 	for m in cobertura.find_children("*", "GeometryInstance3D", true, false):
 		m.visible = not iso
 	ambiente.fog_enabled = not iso
+	ambiente.ambient_light_energy = 1.3 if iso else 0.75
 	sol.directional_shadow_max_distance = 70.0 if iso else 40.0
 
 
@@ -749,7 +750,6 @@ func _carro(pos: Vector3, ang: float, mat: String) -> void:
 		_cx(g, Vector3(s * 0.905, 0.62, -0.3), Vector3(0.01, 0.55, 0.02), "escuro")
 		_cx(g, Vector3(s * 0.98, 0.98, 0.7), Vector3(0.14, 0.1, 0.08), mat)
 		for z in [-1.35, 1.35]:
-			_cil(g, Vector3(s * 0.8, 0.36, z), 0.37, 0.215, "escuro", Vector3(0, 0, 90))
 			_cil(g, Vector3(s * 0.815, 0.32, z), 0.32, 0.2, "borracha", Vector3(0, 0, 90))
 			_cil(g, Vector3(s * 0.82, 0.32, z), 0.17, 0.2, "aco", Vector3(0, 0, 90))
 	_cx(g, Vector3(0, 0.58, 2.2), Vector3(0.6, 0.12, 0.04), "escuro")
