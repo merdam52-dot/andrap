@@ -88,6 +88,23 @@ func atualizar(dt: float) -> void:
 		movendo = false
 		return
 
+	# Barulho de garrafa: vai até o local e fareja antes de voltar a rondar.
+	if _distracao > 0.0 and not _perseguindo:
+		_distracao -= dt
+		_sinal.visible = true
+		_sinal.text = "?"
+		if position.distance_to(_local_distracao) > 0.6:
+			if _recalcular <= 0.0:
+				_recalcular = 0.5
+				ir_para(_local_distracao)
+			seguir(dt, 1.6)
+		else:
+			movendo = false
+			virar(Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)).normalized(), dt * 0.05)
+		if _distracao <= 0.0:
+			_espera = 1.0
+		return
+
 	var alcance_visao := 6.0 if j.furtivo else 10.0
 	var vendo: bool = ve_livre and dist < alcance_visao and frente().dot(dir) > 0.35
 	var ouvindo: bool = dist < zona.raio_ruido()

@@ -4,6 +4,7 @@ extends CanvasLayer
 
 const Balao = preload("res://scripts/ato1/Balao.gd")
 const CENAS_TELA_CHEIA := [
+	"hq-abertura", "hq-ataque", "ferimento", "hq-bandidos", "bandidos-tiro", "bandidos-ferido", "hq-final",
 	"04", "08", "09-04", "09-06", "09-07", "09-08", "13a", "13b",
 	"a2-04", "a2-05"
 ]
@@ -399,9 +400,10 @@ func _ilustracao_gibi(fala: Dictionary) -> Texture2D:
 	for q in cena_gibi.get("quadros", []):
 		if str(q.get("texto", "")) == str(fala.get("texto", "")) and str(q.get("quem", "")) == str(fala.get("quem", "Narrador")):
 			for extensao in ["webp", "png", "jpg"]:
-				var caminho := "res://assets/gibi/%s.%s" % [str(q["arquivo"]), extensao]
-				if ResourceLoader.exists(caminho):
-					return load(caminho) as Texture2D
+				for pasta in ["res://prototipo_3p/assets/gibi/", "res://assets/gibi/"]:
+					var caminho: String = pasta + "%s.%s" % [str(q["arquivo"]), extensao]
+					if ResourceLoader.exists(caminho):
+						return load(caminho) as Texture2D
 	return null
 
 

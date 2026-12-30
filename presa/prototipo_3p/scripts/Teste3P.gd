@@ -73,6 +73,7 @@ var municao := 7
 var _roteiro := {}
 var _cena_atual := ""
 var _proxima_cena := "04"
+var historia
 
 
 func _ready() -> void:
@@ -96,14 +97,8 @@ func _ready() -> void:
 	infectados = Node3D.new()
 	infectados.name = "Infectados"
 	add_child(infectados)
-	Personagem._variantes = 0
-	_criar_infectado(Vector3(0.8, 0, -4.6), Vector3(0.2, 0, -1), [])
-	Personagem._variantes = 2
-	_criar_infectado(Vector3(11.0, 0, -3.0), Vector3(1, 0, 0), [Vector3(11.0, 0, -3.0), Vector3(14.5, 0, 2.5), Vector3(10.0, 0, 4.5)])
-
-	_criar_item(Vector3(-10.6, 0, -1.6), 4)
 	_criar_helena()
-	var lido = JSON.parse_string(FileAccess.get_file_as_string("res://prototipo_3p/historia/Ato1.json"))
+	var lido = JSON.parse_string(FileAccess.get_file_as_string("res://prototipo_3p/historia/Nova.json"))
 	_roteiro = lido if lido is Dictionary else {}
 
 	audio = load(S + "Audio3P.gd").new()
@@ -155,6 +150,10 @@ func _ready() -> void:
 	dialogo.zona = self
 	add_child(dialogo)
 	dialogo.terminou.connect(_fim_dialogo)
+	historia = load(S + "Historia3P.gd").new()
+	historia.z = self
+	add_child(historia)
+	historia.iniciar()
 	_capturar_mouse()
 	_atualizar_camera(1.0)
 	_olhos(1.0)
@@ -162,7 +161,7 @@ func _ready() -> void:
 	_som_narracao("vento")
 	get_tree().create_timer(6.5).timeout.connect(func():
 		if hud._tempo_aviso <= 0.5:
-			hud.avisar("Agache com C e chegue pelas costas para usar a faca.", 6.0))
+			hud.avisar("Agache com C para andar sem fazer barulho."))
 
 
 func _som_narracao(nome: String) -> void:
@@ -203,6 +202,10 @@ func condicao(c: String) -> bool:
 	match c:
 		"":
 			return true
+		"tem_pistola":
+			return historia != null and historia.tem("pistola")
+		"sem_pistola":
+			return historia == null or not historia.tem("pistola")
 		"tem_municao":
 			return pente + reserva >= 3
 		"conforto_alto":
@@ -254,7 +257,7 @@ func aplicar_escolha(op: Dictionary) -> void:
 
 
 func resumo() -> String:
-	return "Ato 1   •   Conforto de Helena %d/10" % conforto
+	return "Posto 24H   •   " + str(historia.etapa).capitalize() if historia else ""
 
 
 func _helena_perto() -> bool:
@@ -282,56 +285,9 @@ func _fim_dialogo(acao: String) -> void:
 	_cena_atual = ""
 	fase = Fase.EXPLORAR
 	hud.visible = true
-	var seguinte := ""
-	match id:
-		"04":
-			seguinte = "05"
-		"05":
-			marcas["cobertor_entregue"] = true
-			marcas["sopa"] = true
-			conforto = mini(10, conforto + 6)
-			avisar("Helena separou o que tinha. Volte a falar com ela [E] quando quiser continuar.")
-		"06":
-			seguinte = "07"
-		"07":
-			seguinte = "08"
-		"08":
-			seguinte = "08b"
-		"08b":
-			seguinte = "09" if acao == "juntos" else "10"
-		"09":
-			seguinte = "09-02"
-		"09-02":
-			seguinte = "09-03"
-		"09-03":
-			seguinte = "09-04" if acao == "noite_aproximar" else "09-recusa"
-		"09-04":
-			seguinte = "09-05"
-		"09-05":
-			seguinte = "09-06" if acao == "noite_beijo" else "09-recusa"
-		"09-06":
-			seguinte = "09-07"
-		"09-07":
-			seguinte = "09-08"
-		"09-08":
-			seguinte = "09-09"
-		"09-09", "09-recusa", "10":
-			seguinte = "11"
-		"11":
-			seguinte = "12"
-		"12":
-			seguinte = "13a" if acao == "beijo" else "13b"
-		"13a":
-			seguinte = "13b"
-		"13b":
-			avisar("Fim dos diálogos do posto. Esc reinicia o teste.")
-	_proxima_cena = seguinte if seguinte != "" else ("" if id == "13b" else _proxima_cena)
-	if id == "05":
-		_proxima_cena = "06"
-	if seguinte != "":
-		mostrar(seguinte)
-	else:
-		_capturar_mouse()
+	_capturar_mouse()
+	if historia:
+		historia.fim_dialogo(id, acao)
 
 
 func _criar_item(pos: Vector3, qtd: int) -> void:
@@ -472,21 +428,26 @@ func _unhandled_input(e: InputEvent) -> void:
 			return
 		if e.button_index == MOUSE_BUTTON_RIGHT:
 			mirando = e.pressed
-			if mirando and arma != "pistola":
+			if mirando and arma != "pistola" and (historia == null or historia.tem("pistola")):
 				equipar("pistola")
 		elif e.button_index == MOUSE_BUTTON_LEFT and e.pressed:
 			if arma == "pistola":
 				atirar()
-			else:
+			elif arma == "faca":
 				usar_faca()
 	elif e is InputEventKey and e.pressed and not e.echo:
 		match e.physical_keycode:
 			KEY_1: equipar("faca")
 			KEY_2: equipar("pistola")
 			KEY_X: equipar("pistola" if arma == "faca" else "faca")
-			KEY_V, KEY_F: usar_faca()
+			KEY_V, KEY_F:
+				if arma == "faca":
+					usar_faca()
 			KEY_R: recarregar()
 			KEY_E: interagir()
+			KEY_G:
+				if historia:
+					historia.jogar_garrafa()
 			KEY_B: tratar()
 			KEY_C, KEY_CTRL: jogador.furtivo = not jogador.furtivo
 			KEY_L:
@@ -534,6 +495,9 @@ func alternar_camera() -> void:
 
 func equipar(tipo: String) -> void:
 	if faca.ativo or arma == tipo:
+		return
+	if historia and not historia.tem(tipo):
+		avisar("Você está desarmado. Procure algo para se defender.")
 		return
 	arma = tipo
 	recarga = 0.0
@@ -697,8 +661,7 @@ func _item_perto() -> Node3D:
 
 
 func interagir() -> void:
-	if _helena_perto():
-		mostrar(_proxima_cena)
+	if historia and historia.interagir():
 		return
 	var i := _item_perto()
 	if i == null:
@@ -769,8 +732,8 @@ func acao_texto() -> String:
 		return "[V]  Ataque furtivo"
 	if _item_perto():
 		return "[E]  Pegar"
-	if _helena_perto():
-		return "[E]  Falar com Helena"
+	if historia:
+		return historia.acao_texto()
 	return ""
 
 
@@ -790,6 +753,8 @@ func _process(delta: float) -> void:
 	_clarao.light_energy = maxf(0.0, _clarao.light_energy - dt * 60.0)
 	_intervalo -= dt
 	_erguida -= dt
+	if historia and fase != Fase.DIALOGO:
+		historia.atualizar(dt)
 	if fase == Fase.EXPLORAR:
 		if sangrando:
 			vida = maxf(0.0, vida - dt * 1.5)

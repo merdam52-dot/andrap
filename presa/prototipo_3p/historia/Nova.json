@@ -1,0 +1,174 @@
+{
+  "hq-abertura": {
+    "titulo": "O dia em que tudo parou",
+    "imagem": "",
+    "falas": [
+      {"quem": "Narrador", "texto": "Não houve aviso. Numa manhã comum, as pessoas começaram a atacar umas às outras, e a cidade inteira mudou antes do meio-dia."},
+      {"quem": "Narrador", "texto": "As ruas ficaram vazias. Os carros pararam onde estavam. Ninguém mais mandava em nada, e quem gritava por socorro só atraía os infectados."},
+      {"quem": "Narrador", "texto": "Você viu vizinhos caírem na sua frente. Correu sem olhar para trás, com a mochila batendo nas costas e nenhum lugar para voltar."},
+      {"quem": "Narrador", "texto": "Onze dias depois, a estrada termina num posto de gasolina. As luzes da cobertura ainda piscam. Talvez haja comida. Talvez haja outra coisa."}
+    ]
+  },
+  "hq-ataque": {
+    "titulo": "Tiros no posto",
+    "imagem": "",
+    "falas": [
+      {"quem": "Narrador", "texto": "Você mal pisa no pátio quando dois tiros estouram perto das bombas. O som volta das paredes da loja."},
+      {"quem": "Narrador", "texto": "Uma mulher corre entre as bombas com um cano de ferro. Três infectados vêm atrás dela, e ela acerta o primeiro na cabeça."},
+      {"quem": "Narrador", "texto": "Ela erra o segundo golpe, leva a mão ao braço e grita. Então dispara mais uma vez, atravessa a porta da loja e a fecha com força."},
+      {"quem": "Narrador", "texto": "Dois infectados ficam batendo na porta. Outros três vagam pelo pátio. Você não tem arma nenhuma. Só a cabeça e o cuidado."}
+    ]
+  },
+  "porta": {
+    "titulo": "Atrás da porta",
+    "imagem": "",
+    "balao": true,
+    "falas": [
+      {"quem": "Helena, 36 anos", "texto": "Quem está aí? Se veio pelo barulho dos tiros, chegou tarde. Não sobrou nada aqui."},
+      {"quem": "Você, 38 anos", "texto": "Estou sozinho. Passei pelos infectados sem chamar atenção. Não quero nada seu, só sair do pátio."},
+      {"quem": "Helena, 36 anos", "texto": "Todo mundo diz isso antes de empurrar a porta. Mostre as mãos na janela. Devagar."},
+      {"quem": "Você, 38 anos", "texto": "Estou mostrando. Sem faca, sem arma. Só preciso de um lugar fechado até amanhecer."},
+      {"quem": "Helena, 36 anos", "texto": "Entre. E feche a porta atrás de você. Se trouxer um deles junto, eu mesma ponho você para fora."}
+    ]
+  },
+  "ferimento": {
+    "titulo": "O ferimento",
+    "imagem": "",
+    "falas": [
+      {"quem": "Narrador", "texto": "Dentro da loja, ela se apoia no balcão. A manga da jaqueta está rasgada e escura de sangue, e ela aperta o braço com força."},
+      {"quem": "Você, 38 anos", "texto": "Você está sangrando. Deixe eu ver isso."},
+      {"quem": "Helena, 36 anos", "texto": "Não é nada. Um deles me agarrou quando o cano escapou. Eu me soltei."},
+      {"quem": "Narrador", "texto": "Você segura o braço dela contra a luz do lampião. O corte é fundo e irregular. Pode ser unha, pode ser dente. Não dá para ter certeza."},
+      {"quem": "Você, 38 anos", "texto": "Se foi mordida, a febre vem em poucas horas. Eu já vi isso acontecer na estrada."},
+      {"quem": "Helena, 36 anos", "texto": "Eu sei o que você está pensando. Também estou pensando. Então decida logo, porque eu não consigo olhar."}
+    ],
+    "escolhas": [
+      {"texto": "Confiar nela e cuidar do ferimento agora.", "acao": "confiar", "resposta": [
+        {"quem": "Você, 38 anos", "texto": "Foi o cano que rasgou, ou uma unha. Vou limpar e fechar. Se a febre vier, a gente decide depois."},
+        {"quem": "Helena, 36 anos", "texto": "Obrigada por não apontar nada para mim. A maioria teria apontado."}
+      ]},
+      {"texto": "Amarrar o braço dela e esperar uma hora antes de decidir.", "acao": "cautela", "resposta": [
+        {"quem": "Você, 38 anos", "texto": "Vou amarrar seu braço e ficar de olho. Não é desconfiança de você. É medo do que eu já vi."},
+        {"quem": "Helena, 36 anos", "texto": "Justo. Eu faria o mesmo. Só não me deixe amarrada se eles entrarem."}
+      ]},
+      {"texto": "Mandar que ela saia da loja.", "acao": "expulsar", "resposta": [
+        {"quem": "Helena, 36 anos", "texto": "A loja é minha há quatro dias. Se alguém sai, é você. Mas... espere. Olhe de novo. Não tem marca de dente, está vendo?"},
+        {"quem": "Você, 38 anos", "texto": "Estou vendo agora. Desculpe. Vou cuidar disso."}
+      ]}
+    ]
+  },
+  "curativo": {
+    "titulo": "O curativo",
+    "imagem": "",
+    "balao": true,
+    "falas": [
+      {"quem": "Narrador", "texto": "Você lava o corte com a última água limpa da mochila e aperta o pano até o sangue parar."},
+      {"quem": "Helena, 36 anos", "texto": "Dói menos do que eu esperava. Meu nome é Helena. Eu consertava rádios, antes."},
+      {"quem": "Você, 38 anos", "texto": "Eu dirigia caminhão nesta estrada. Vinte anos. Nunca pensei que ia sentir falta do trânsito."}
+    ]
+  },
+  "abrigo": {
+    "titulo": "A casinha de ferramentas",
+    "imagem": "",
+    "balao": true,
+    "falas": [
+      {"quem": "Narrador", "texto": "A noite cai de vez. O frio entra pelas frestas, e a porta da loja range cada vez que o vento bate."},
+      {"quem": "Helena, 36 anos", "texto": "Não dá para dormir aqui. Se a porta ceder, não temos para onde correr."},
+      {"quem": "Helena, 36 anos", "texto": "Atrás da oficina tem uma casinha de ferramentas. O dono guardava a chave embaixo da caixa de luz, na parede dos fundos."},
+      {"quem": "Helena, 36 anos", "texto": "Lá dentro tem cobertores e papelão. Traga o que conseguir. E cuidado: eu ouvi vozes na estrada hoje cedo."}
+    ]
+  },
+  "hq-bandidos": {
+    "titulo": "Vozes no escuro",
+    "imagem": "",
+    "falas": [
+      {"quem": "Narrador", "texto": "Você sai da casinha com os cobertores quando uma lanterna acende direto no seu rosto."},
+      {"quem": "Bandido", "texto": "Olha só. Alguém chegou primeiro no nosso posto."},
+      {"quem": "Bandido 2", "texto": "A gente ouviu os tiros de longe. Quem atira tem bala. E quem tem bala tem mais coisa guardada."},
+      {"quem": "Narrador", "texto": "São dois. Um segura um revólver baixo, junto da perna. O outro tem um pedaço de cano. Você não sabe se o revólver está carregado. Eles não sabem o que você tem."}
+    ]
+  },
+  "bandidos": {
+    "titulo": "Quem está armado",
+    "imagem": "",
+    "balao": true,
+    "falas": [
+      {"quem": "Bandido", "texto": "Devagar. Mão onde eu possa ver. Quem mais está com você?"},
+      {"quem": "Você, 38 anos", "texto": "Ninguém. Peguei uns panos para o frio. Podem ficar com o resto do posto."},
+      {"quem": "Bandido 2", "texto": "Ele fala manso demais. Quem fala manso está escondendo alguma coisa."},
+      {"quem": "Bandido", "texto": "Última vez: o que você tem aí dentro? E não mente, porque eu conto até três."}
+    ],
+    "escolhas": [
+      {"texto": "Blefar: dizer que há mais gente armada dentro da loja.", "acao": "blefar", "resposta": [
+        {"quem": "Você, 38 anos", "texto": "Três pessoas. Duas nas janelas, com rifle. Elas viram vocês chegarem antes da lanterna acender."}
+      ]},
+      {"texto": "Negociar: oferecer a pistola e as balas que tiver.", "acao": "negociar", "se": "tem_pistola", "resposta": [
+        {"quem": "Você, 38 anos", "texto": "Tenho uma pistola e poucas balas. Fiquem com ela e sigam pela estrada. Ninguém precisa se machucar."}
+      ]},
+      {"texto": "Negociar: oferecer os cobertores e a comida da mochila.", "acao": "negociar", "se": "sem_pistola", "resposta": [
+        {"quem": "Você, 38 anos", "texto": "Tenho dois cobertores e uma lata de comida. Fiquem com tudo e sigam pela estrada."}
+      ]},
+      {"texto": "Sacar a pistola e atirar no que está armado.", "acao": "atirar", "se": "tem_pistola", "resposta": [
+        {"quem": "Narrador", "texto": "Sua mão vai à cintura antes que ele termine a frase."}
+      ]}
+    ]
+  },
+  "bandidos-fogem": {
+    "titulo": "A lanterna se afasta",
+    "imagem": "",
+    "balao": true,
+    "falas": [
+      {"quem": "Bandido", "texto": "Rifle, é? E ninguém apareceu na janela até agora. Tá bom. Hoje a gente vai embora."},
+      {"quem": "Bandido 2", "texto": "Mas a gente volta. E da próxima vez vem mais gente."},
+      {"quem": "Narrador", "texto": "A lanterna se afasta pela estrada. Suas mãos só param de tremer quando a luz some."}
+    ]
+  },
+  "bandidos-levaram": {
+    "titulo": "O preço",
+    "imagem": "",
+    "balao": true,
+    "falas": [
+      {"quem": "Bandido", "texto": "Esperto. Melhor um acordo ruim do que um tiro certo."},
+      {"quem": "Narrador", "texto": "Eles pegam o que você ofereceu e somem no escuro. Você volta para a loja de mãos quase vazias."}
+    ]
+  },
+  "bandidos-tiro": {
+    "titulo": "O tiro",
+    "imagem": "",
+    "falas": [
+      {"quem": "Narrador", "texto": "O tiro ecoa pelo pátio. O homem do revólver cai antes de levantar o braço."},
+      {"quem": "Narrador", "texto": "O outro fica parado um segundo, olhando para o corpo. Depois corre para a estrada sem olhar para trás."},
+      {"quem": "Narrador", "texto": "Os infectados ouviram. Os gemidos ficam mais perto, e você precisa voltar para a loja agora."}
+    ]
+  },
+  "bandidos-ferido": {
+    "titulo": "O revólver tinha bala",
+    "imagem": "",
+    "falas": [
+      {"quem": "Narrador", "texto": "Seu tiro acerta, mas o revólver dele dispara junto. A bala raspa suas costelas e o chão some por um instante."},
+      {"quem": "Narrador", "texto": "Quando você levanta a cabeça, os dois fugiram. Você está sangrando, e a loja parece longe demais."}
+    ]
+  },
+  "radio": {
+    "titulo": "O rádio quebrado",
+    "imagem": "",
+    "balao": true,
+    "falas": [
+      {"quem": "Narrador", "texto": "Com os papelões no chão e os cobertores estendidos, a loja parece um pouco menos fria."},
+      {"quem": "Helena, 36 anos", "texto": "Esse rádio é a única coisa que ainda me liga a alguém. Caiu durante a briga. Os fios soltaram e um capacitor estourou."},
+      {"quem": "Você, 38 anos", "texto": "Eu mexia no rádio do caminhão quando ele parava de pegar. Me mostra a placa."},
+      {"quem": "Helena, 36 anos", "texto": "Tem um ferro de solda na gaveta. Solde cada fio no terminal certo e troque o capacitor estufado. Eu seguro a lanterna."}
+    ]
+  },
+  "hq-final": {
+    "titulo": "A primeira mensagem",
+    "imagem": "",
+    "falas": [
+      {"quem": "Narrador", "texto": "O alto-falante chia, estala, e então uma voz fraca atravessa o ruído."},
+      {"quem": "Rádio", "texto": "Alguém está ouvindo? Aqui é da farmácia, depois da ponte. Estamos em três, um está ferido. Eles estão na porta."},
+      {"quem": "Helena, 36 anos", "texto": "A farmácia fica a uns seis quilômetros daqui. De dia, a pé, dá para chegar."},
+      {"quem": "Você, 38 anos", "texto": "Então a gente descansa essa noite. Amanhã a estrada decide o resto."},
+      {"quem": "Narrador", "texto": "Lá fora, o vento passa pelas bombas. Pela primeira vez em onze dias, você não está sozinho. Fim deste trecho."}
+    ]
+  }
+}
