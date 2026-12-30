@@ -632,16 +632,19 @@ func _loja() -> void:
 	teto_loja = _grupo(g, Vector3.ZERO, 0.0, "TetoLoja")
 	_cx(teto_loja, Vector3(0, h - 0.02, 0), Vector3(w - e * 2.0, 0.04, d - e * 2.0), "concreto_escuro")
 	_cx(g, Vector3(0, 0.3, 0), Vector3(w + 0.08, 0.6, d + 0.08), "concreto_escuro")
-	_cx(g, Vector3(0, 3.15, 0), Vector3(w + 0.06, 0.3, d + 0.06), "vermelho")
-	_cx(g, Vector3(0, h + 0.05, 0), Vector3(w + 0.3, 0.18, d + 0.3), "concreto")
-	_cx(g, Vector3(0, h + 0.15, 0), Vector3(w - 0.2, 0.04, d - 0.2), "concreto_escuro")
+	# Faixa vermelha só por fora, para não atravessar o depósito.
 	for s in [-1.0, 1.0]:
-		_cx(g, Vector3(0, h + 0.3, s * d * 0.5), Vector3(w + 0.2, 0.35, 0.2), "concreto")
-		_cx(g, Vector3(s * w * 0.5, h + 0.3, 0), Vector3(0.2, 0.35, d), "concreto")
-	_cx(g, Vector3(-2.5, h + 0.55, -1.0), Vector3(1.8, 0.8, 1.2), "telha")
-	_cil(g, Vector3(-2.5, h + 0.97, -1.0), 0.45, 0.05, "escuro")
-	_cil(g, Vector3(3.5, h + 0.6, -1.5), 0.15, 0.9, "aco")
-	_cil(g, Vector3(3.5, h + 1.08, -1.5), 0.3, 0.15, "aco", Vector3.ZERO, 0.05)
+		_cx(g, Vector3(0, 3.15, s * d * 0.5), Vector3(w + 0.06, 0.3, 0.06), "vermelho")
+		_cx(g, Vector3(s * w * 0.5, 3.15, 0), Vector3(0.06, 0.3, d + 0.06), "vermelho")
+	_cx(teto_loja, Vector3(0, h + 0.05, 0), Vector3(w + 0.3, 0.18, d + 0.3), "concreto")
+	_cx(teto_loja, Vector3(0, h + 0.15, 0), Vector3(w - 0.2, 0.04, d - 0.2), "concreto_escuro")
+	for s in [-1.0, 1.0]:
+		_cx(teto_loja, Vector3(0, h + 0.3, s * d * 0.5), Vector3(w + 0.2, 0.35, 0.2), "concreto")
+		_cx(teto_loja, Vector3(s * w * 0.5, h + 0.3, 0), Vector3(0.2, 0.35, d), "concreto")
+	_cx(teto_loja, Vector3(-2.5, h + 0.55, -1.0), Vector3(1.8, 0.8, 1.2), "telha")
+	_cil(teto_loja, Vector3(-2.5, h + 0.97, -1.0), 0.45, 0.05, "escuro")
+	_cil(teto_loja, Vector3(3.5, h + 0.6, -1.5), 0.15, 0.9, "aco")
+	_cil(teto_loja, Vector3(3.5, h + 1.08, -1.5), 0.3, 0.15, "aco", Vector3.ZERO, 0.05)
 	for s in [-1.0, 1.0]:
 		bloquear(c + Vector3(s * (w * 0.5 - e * 0.5), 2.0, 0), Vector3(e, 4.0, d))
 		bloquear(c + Vector3(s * (porta_l * 0.5 + frente_l * 0.5), 2.0, d * 0.5 - e * 0.5), Vector3(frente_l, 4.0, e))

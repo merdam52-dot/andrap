@@ -194,6 +194,8 @@ func _criar_helena() -> void:
 	add_child(helena)
 	helena.modelo.rotation.y = 0.4
 	load(S + "Visual3P.gd").aplicar(helena, 0.12)
+	if helena.rotulo:
+		helena.rotulo.visible = false
 
 
 ## Interface que DialogoAto1 espera da zona.

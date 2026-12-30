@@ -15,12 +15,22 @@ cd "$PRESA"
 copiar() { cp -r --parents "$@" "$P/"; }
 copiar prototipo_3p
 rm -rf "$P/prototipo_3p/testes" "$P/prototipo_3p/pacote"
-copiar scripts/{Personagem,Jogador,Infectado,Arte,Estilo,Audio,SomNarracao}.gd scripts/ato1/{Faca,Combate}.gd
+copiar scripts/{Personagem,Jogador,Infectado,Arte,Estilo,Audio,SomNarracao}.gd scripts/ato1/{Faca,Combate,Balao}.gd
 copiar assets/fonts assets/shaders assets/icon.svg assets/icon.svg.import historia/sons-narracao.json
 copiar assets/visual/{protagonista,faca,pistola,animacoes-pistola}* assets/visual/sombra.png*
 copiar assets/visual/sombrios/personagens assets/visual/sombrios/integracao
+copiar assets/visual/helena.glb assets/visual/helena.glb.import assets/visual/helena_helena-face.png assets/visual/helena_helena-face.png.import
+copiar assets/retratos/helena-sprite.webp* assets/retratos/sobrevivente-sprite.webp* assets/shaders/gibi.gdshader
+# Só os quadrinhos do Ato 1; os quadros que faltam usam a captura do cenário.
+for q in $(python3 -c "
+import json
+g = json.load(open('prototipo_3p/historia/gibi-imagens.json'))
+print(' '.join(sorted({q['arquivo'] for k, v in g.items() if not k.startswith(('a', 'neg')) for q in v['quadros']})))
+"); do
+  [ -f "assets/gibi/$q.webp" ] && copiar "assets/gibi/$q.webp" "assets/gibi/$q.webp.import"
+done
 copiar assets/audio/presa/ambientes/ambiente-posto.ogg* assets/audio/presa/musica/musica-{tensao,combate}.ogg* \
-  assets/audio/presa/narracao/{vento,respiracao}.ogg* assets/audio/presa/efeitos
+  assets/audio/presa/narracao assets/audio/presa/efeitos
 
 cat > "$P/project.godot" <<'CFG'
 config_version=5
@@ -44,6 +54,8 @@ window/stretch/aspect="expand"
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_s3tc_bptc=true
+textures/vram_compression/import_etc2_astc=false
 anti_aliasing/quality/msaa_3d=2
 textures/default_filters/anisotropic_filtering_level=3
 CFG
@@ -54,7 +66,7 @@ name="Windows"
 platform="Windows Desktop"
 runnable=true
 export_filter="all_resources"
-include_filter="historia/*.json"
+include_filter="historia/*.json,prototipo_3p/historia/*.json"
 exclude_filter=""
 export_path=""
 
@@ -68,7 +80,7 @@ name="Linux"
 platform="Linux"
 runnable=true
 export_filter="all_resources"
-include_filter="historia/*.json"
+include_filter="historia/*.json,prototipo_3p/historia/*.json"
 exclude_filter=""
 export_path=""
 
@@ -78,6 +90,8 @@ CFG
 
 RAIZ="$TMP/zip/PRESA-teste-terceira-pessoa"
 mkdir -p "$RAIZ/jogo" "$RAIZ/licencas/audio"
+# Texturas menores para o pacote de teste caber no limite de tamanho.
+find "$P" -name "*.import" -exec sed -i "s|^process/size_limit=0|process/size_limit=${LIMITE_TEXTURA:-768}|" {} +
 "$GODOT" --headless --path "$P" --import >/dev/null 2>&1 || true
 "$GODOT" --headless --path "$P" --export-release Windows "$RAIZ/jogo/PRESA-3P.exe"
 if [ -n "${TESTE_LINUX:-}" ]; then
