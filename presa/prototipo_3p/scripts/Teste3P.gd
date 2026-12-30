@@ -60,6 +60,20 @@ var _fim_anunciado := false
 var _balanco := 0.0
 var entrada_teste := Vector2.ZERO
 
+# Diálogos do posto com Helena (roteiro revisado, gibi de um quadro por tela).
+const CENAS_POSTO := ["04", "05", "06", "07", "08", "08b", "09", "09-02", "09-03", "09-04", "09-05",
+	"09-06", "09-07", "09-08", "09-09", "09-recusa", "10", "11", "12", "13a", "13b"]
+var helena: Node3D
+var dialogo
+var conforto := 2
+var conforto_escolhas := 0
+var relacionamento := ""
+var comida := 1
+var municao := 7
+var _roteiro := {}
+var _cena_atual := ""
+var _proxima_cena := "04"
+
 
 func _ready() -> void:
 	mapa = load(S + "Posto3D.gd").new()
@@ -88,6 +102,9 @@ func _ready() -> void:
 	_criar_infectado(Vector3(11.0, 0, -3.0), Vector3(1, 0, 0), [Vector3(11.0, 0, -3.0), Vector3(14.5, 0, 2.5), Vector3(10.0, 0, 4.5)])
 
 	_criar_item(Vector3(-10.6, 0, -1.6), 4)
+	_criar_helena()
+	var lido = JSON.parse_string(FileAccess.get_file_as_string("res://prototipo_3p/historia/Ato1.json"))
+	_roteiro = lido if lido is Dictionary else {}
 
 	audio = load(S + "Audio3P.gd").new()
 	add_child(audio)
@@ -134,10 +151,14 @@ func _ready() -> void:
 	hud = load(S + "Hud3P.gd").new()
 	hud.z = self
 	add_child(hud)
+	dialogo = load(S + "Dialogo3P.gd").new()
+	dialogo.zona = self
+	add_child(dialogo)
+	dialogo.terminou.connect(_fim_dialogo)
 	_capturar_mouse()
 	_atualizar_camera(1.0)
 	_olhos(1.0)
-	hud.avisar("O vento corta o posto. Algo geme perto das bombas.", 6.0)
+	hud.avisar("O vento corta o posto. Algo geme perto das bombas.")
 	_som_narracao("vento")
 	get_tree().create_timer(6.5).timeout.connect(func():
 		if hud._tempo_aviso <= 0.5:
@@ -161,6 +182,154 @@ func _criar_infectado(pos: Vector3, olhar: Vector3, rota: Array) -> void:
 	inf.rota.assign(rota)
 	inf.zona = self
 	infectados.add_child(inf)
+
+
+func _criar_helena() -> void:
+	helena = Node3D.new()
+	helena.set_script(load("res://scripts/Personagem.gd"))
+	helena.name = "Helena"
+	helena.aparencia = "helena"
+	helena.nome = "Helena"
+	helena.position = Vector3(3.4, 0, -13.6)
+	add_child(helena)
+	helena.modelo.rotation.y = 0.4
+	load(S + "Visual3P.gd").aplicar(helena, 0.12)
+
+
+## Interface que DialogoAto1 espera da zona.
+func condicao(c: String) -> bool:
+	match c:
+		"":
+			return true
+		"tem_municao":
+			return pente + reserva >= 3
+		"conforto_alto":
+			return conforto >= 9
+		"conforto_baixo":
+			return conforto < 9
+		"namoro", "calma", "amizade":
+			return relacionamento == c
+		"separados":
+			return not marcas.has("juntos")
+		"noite_continua":
+			return marcas.has("noite_beijou") and relacionamento in ["namoro", "calma"]
+		"sem_caderno":
+			return not marcas.has("caderno")
+		"levou_familia", "deixou_familia", "dividiu_familia":
+			return false
+	return bool(marcas.get(c, false))
+
+
+func aplicar_escolha(op: Dictionary) -> void:
+	var ganho := int(op.get("conforto", 0))
+	ganho = mini(ganho, 2 - conforto_escolhas)
+	conforto_escolhas += maxi(ganho, 0)
+	conforto = clampi(conforto + ganho, 0, 10)
+	match str(op.get("acao", "")):
+		"brusco":
+			marcas["brusco"] = true
+		"disparo":
+			marcas["fez_disparo"] = true
+			pente = maxi(0, pente - 3)
+			audio.tocar("tiro", -3)
+		"garrafa":
+			marcas["desvio"] = true
+			audio.tocar("coleta-geral", -4.0)
+		"juntos":
+			marcas["juntos"] = true
+		"noite_aproximar":
+			marcas["noite_aproximou"] = true
+		"noite_beijo":
+			marcas["noite_beijou"] = true
+		"noite_recusar":
+			marcas["noite_recusou"] = true
+		"beijo":
+			relacionamento = "namoro"
+		"calma":
+			relacionamento = "calma"
+		"amizade":
+			relacionamento = "amizade"
+
+
+func resumo() -> String:
+	return "Ato 1   •   Conforto de Helena %d/10" % conforto
+
+
+func _helena_perto() -> bool:
+	return helena != null and _proxima_cena != "" and helena.position.distance_to(jogador.position) < 2.4
+
+
+func mostrar(id: String) -> void:
+	if not _roteiro.has(id):
+		return
+	if id == "08b":
+		for marca in ["juntos", "noite_aproximou", "noite_beijou", "noite_recusou"]:
+			marcas.erase(marca)
+	_cena_atual = id
+	fase = Fase.DIALOGO
+	jogador.parar()
+	_vel = Vector3.ZERO
+	mirando = false
+	hud.visible = false
+	dialogo.abrir(_roteiro[id], id)
+	_capturar_mouse()
+
+
+func _fim_dialogo(acao: String) -> void:
+	var id := _cena_atual
+	_cena_atual = ""
+	fase = Fase.EXPLORAR
+	hud.visible = true
+	var seguinte := ""
+	match id:
+		"04":
+			seguinte = "05"
+		"05":
+			marcas["cobertor_entregue"] = true
+			marcas["sopa"] = true
+			conforto = mini(10, conforto + 6)
+			avisar("Helena separou o que tinha. Volte a falar com ela [E] quando quiser continuar.")
+		"06":
+			seguinte = "07"
+		"07":
+			seguinte = "08"
+		"08":
+			seguinte = "08b"
+		"08b":
+			seguinte = "09" if acao == "juntos" else "10"
+		"09":
+			seguinte = "09-02"
+		"09-02":
+			seguinte = "09-03"
+		"09-03":
+			seguinte = "09-04" if acao == "noite_aproximar" else "09-recusa"
+		"09-04":
+			seguinte = "09-05"
+		"09-05":
+			seguinte = "09-06" if acao == "noite_beijo" else "09-recusa"
+		"09-06":
+			seguinte = "09-07"
+		"09-07":
+			seguinte = "09-08"
+		"09-08":
+			seguinte = "09-09"
+		"09-09", "09-recusa", "10":
+			seguinte = "11"
+		"11":
+			seguinte = "12"
+		"12":
+			seguinte = "13a" if acao == "beijo" else "13b"
+		"13a":
+			seguinte = "13b"
+		"13b":
+			avisar("Fim dos diálogos do posto. Esc reinicia o teste.")
+	_proxima_cena = seguinte if seguinte != "" else ("" if id == "13b" else _proxima_cena)
+	if id == "05":
+		_proxima_cena = "06"
+	if seguinte != "":
+		mostrar(seguinte)
+	else:
+		_capturar_mouse()
 
 
 func _criar_item(pos: Vector3, qtd: int) -> void:
@@ -284,6 +453,11 @@ func _unhandled_input(e: InputEvent) -> void:
 			if fase != Fase.FIM:
 				pausar(fase == Fase.EXPLORAR)
 			return
+	if fase == Fase.DIALOGO:
+		# Tab troca a câmera também durante a conversa, para comparar a imersão.
+		if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_TAB:
+			alternar_camera()
+		return
 	if fase != Fase.EXPLORAR:
 		return
 	if e is InputEventMouseMotion and not isometrico:
@@ -351,7 +525,8 @@ func alternar_camera() -> void:
 	camera.h_offset = 0
 	camera.v_offset = 0
 	mirando = false
-	_capturar_mouse()
+	if fase != Fase.DIALOGO:
+		_capturar_mouse()
 	_atualizar_camera(1.0)
 
 
@@ -520,6 +695,9 @@ func _item_perto() -> Node3D:
 
 
 func interagir() -> void:
+	if _helena_perto():
+		mostrar(_proxima_cena)
+		return
 	var i := _item_perto()
 	if i == null:
 		return
@@ -589,6 +767,8 @@ func acao_texto() -> String:
 		return "[V]  Ataque furtivo"
 	if _item_perto():
 		return "[E]  Pegar"
+	if _helena_perto():
+		return "[E]  Falar com Helena"
 	return ""
 
 
@@ -629,7 +809,7 @@ func _process(delta: float) -> void:
 				vivos += 1
 		if vivos == 0 and not _fim_anunciado and not faca.ativo:
 			_fim_anunciado = true
-			hud.avisar("O posto ficou em silêncio. Esc para reiniciar o teste.", 6.0)
+			hud.avisar("O posto ficou em silêncio. Esc para reiniciar o teste.")
 	peso_mira = move_toward(peso_mira, 1.0 if mirando and arma_erguida() else 0.0, dt * 6.0)
 	_atualizar_camera(dt)
 

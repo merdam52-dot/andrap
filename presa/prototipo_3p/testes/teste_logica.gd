@@ -94,6 +94,60 @@ func _rodar() -> void:
 	ok(j.camera.projection == Camera3D.PROJECTION_ORTHOGONAL, "câmera isométrica")
 	j.alternar_camera()
 	ok(j.primeira_pessoa and j.camera.projection == Camera3D.PROJECTION_PERSPECTIVE, "volta à primeira pessoa")
+	# Diálogos: entra no depósito, conversa com Helena, gibi e balão nas três câmeras.
+	ok(j.mapa.livre(Vector3(2.0, 0, -9.5), 0.3) and j.mapa.livre(Vector3(3.4, 0, -12.0), 0.3), "porta e depósito livres")
+	ok(not j.mapa.livre(Vector3(-3.0, 0, -12.5), 0.3), "parede da loja bloqueia")
+	j.jogador.position = Vector3(3.4, 0, -12.0)
+	j._foco = j.jogador.position
+	ok(j.acao_texto() == "[E]  Falar com Helena", "aviso para falar")
+	j.interagir()
+	await esperar(0.2)
+	ok(j.fase == j.Fase.DIALOGO and j.dialogo.visible and j.dialogo.em_gibi, "encontro abre em quadrinhos")
+	ok(j.dialogo.gibi._foto.texture != null, "quadro do gibi carregado")
+	for i in 3:
+		j.dialogo.gibi._fim_virada()
+		j.dialogo.avancar()
+		await esperar(0.05)
+	ok(j.dialogo.fila.size() < 5, "quadrinhos avançam")
+	while j.dialogo.visible and j._cena_atual == "04":
+		j.dialogo.gibi._fim_virada()
+		if j.dialogo.opcoes.is_empty():
+			j.dialogo.avancar()
+		else:
+			j.dialogo.escolher(j.dialogo.opcoes[0])
+		await esperar(0.05)
+	await esperar(0.2)
+	ok(j._cena_atual == "05" and j.dialogo.em_balao, "conversa curta usa balão")
+	j.dialogo.avancar()
+	await esperar(0.05)
+	j.dialogo.avancar()
+	await esperar(0.05)
+	ok(j.dialogo.falante.text.begins_with("Helena") and j.dialogo.balao.retrato.texture != null, "balão mostra retrato")
+	for modo in 3:
+		j.alternar_camera()
+		j._atualizar_camera(1.0)
+		j.dialogo._atualizar_balao()
+		ok(j.dialogo.balao._tem_alvo, "balão aponta para o falante na câmera %d" % modo)
+	while j.dialogo.visible:
+		if j.dialogo.opcoes.is_empty():
+			j.dialogo.avancar()
+		else:
+			j.dialogo.escolher(j.dialogo.opcoes[0])
+		await esperar(0.02)
+	ok(j.fase == j.Fase.EXPLORAR and j._proxima_cena == "06" and j.hud.visible, "volta a explorar depois da conversa")
+	j.interagir()
+	await esperar(0.2)
+	var passos := 0
+	while j.dialogo.visible and passos < 400:
+		passos += 1
+		if j.dialogo.em_gibi:
+			j.dialogo.gibi._fim_virada()
+		if j.dialogo.opcoes.is_empty():
+			j.dialogo.avancar()
+		else:
+			j.dialogo.escolher(j.dialogo.opcoes[0])
+		await esperar(0.01)
+	ok(j._proxima_cena == "" and j.fase == j.Fase.EXPLORAR, "diálogos do posto chegam ao fim")
 	j.pausar(true)
 	ok(j.fase == j.Fase.PAUSA, "pausa")
 	j.pausar(false)

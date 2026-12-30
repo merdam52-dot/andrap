@@ -10,6 +10,7 @@ var ambiente: Environment
 var cobertura: Node3D
 var efeitos_3p: Node3D
 var arvores_frente: Node3D
+var teto_loja: Node3D
 var sol: DirectionalLight3D
 var _mats := {}
 var _malhas := {}
@@ -41,6 +42,8 @@ func construir() -> void:
 func modo_isometrico(iso: bool) -> void:
 	efeitos_3p.visible = not iso
 	arvores_frente.visible = not iso
+	if teto_loja:
+		teto_loja.visible = not iso
 	for m in cobertura.find_children("*", "GeometryInstance3D", true, false):
 		m.visible = not iso
 	ambiente.fog_enabled = not iso
@@ -615,7 +618,19 @@ func _loja() -> void:
 	var d := 6.0
 	var h := 3.6
 	var g := _grupo(self, c)
-	_cx(g, Vector3(0, h * 0.5, 0), Vector3(w, h, d), "parede")
+	# Paredes com a porta aberta na frente, para entrar no depósito onde Helena espera.
+	var e := 0.3
+	var porta_l := 1.4
+	for s in [-1.0, 1.0]:
+		_cx(g, Vector3(s * (w * 0.5 - e * 0.5), h * 0.5, 0), Vector3(e, h, d), "parede")
+	_cx(g, Vector3(0, h * 0.5, -(d * 0.5 - e * 0.5)), Vector3(w, h, e), "parede")
+	var frente_l := (w - porta_l) * 0.5
+	for s in [-1.0, 1.0]:
+		_cx(g, Vector3(s * (porta_l * 0.5 + frente_l * 0.5), h * 0.5, d * 0.5 - e * 0.5), Vector3(frente_l, h, e), "parede")
+	_cx(g, Vector3(0, 2.3 + (h - 2.3) * 0.5, d * 0.5 - e * 0.5), Vector3(porta_l, h - 2.3, e), "parede")
+	_cx(g, Vector3(0, 0.01, 0), Vector3(w - e * 2.0, 0.02, d - e * 2.0), "concreto_escuro")
+	teto_loja = _grupo(g, Vector3.ZERO, 0.0, "TetoLoja")
+	_cx(teto_loja, Vector3(0, h - 0.02, 0), Vector3(w - e * 2.0, 0.04, d - e * 2.0), "concreto_escuro")
 	_cx(g, Vector3(0, 0.3, 0), Vector3(w + 0.08, 0.6, d + 0.08), "concreto_escuro")
 	_cx(g, Vector3(0, 3.15, 0), Vector3(w + 0.06, 0.3, d + 0.06), "vermelho")
 	_cx(g, Vector3(0, h + 0.05, 0), Vector3(w + 0.3, 0.18, d + 0.3), "concreto")
@@ -627,17 +642,22 @@ func _loja() -> void:
 	_cil(g, Vector3(-2.5, h + 0.97, -1.0), 0.45, 0.05, "escuro")
 	_cil(g, Vector3(3.5, h + 0.6, -1.5), 0.15, 0.9, "aco")
 	_cil(g, Vector3(3.5, h + 1.08, -1.5), 0.3, 0.15, "aco", Vector3.ZERO, 0.05)
-	bloquear(c + Vector3(0, 2.0, 0), Vector3(w, 4.0, d))
+	for s in [-1.0, 1.0]:
+		bloquear(c + Vector3(s * (w * 0.5 - e * 0.5), 2.0, 0), Vector3(e, 4.0, d))
+		bloquear(c + Vector3(s * (porta_l * 0.5 + frente_l * 0.5), 2.0, d * 0.5 - e * 0.5), Vector3(frente_l, 4.0, e))
+	bloquear(c + Vector3(0, 2.0, -(d * 0.5 - e * 0.5)), Vector3(w, 4.0, e))
+	_deposito(g, w, d)
 
 	var f := _grupo(g, Vector3(0, 0, d * 0.5))
 	_cx(f, Vector3(0, 0.04, 0.8), Vector3(w + 0.4, 0.08, 1.6), "concreto")
 	_janela(f, -3.0, 3.0, true)
 	_janela(f, 3.0, 3.0, false)
-	# Porta.
-	_cx(f, Vector3(0, 1.15, 0.03), Vector3(1.3, 2.3, 0.08), "aco")
-	_cx(f, Vector3(0, 1.1, 0.06), Vector3(1.1, 2.2, 0.06), "madeira")
-	_cx(f, Vector3(0, 1.6, 0.095), Vector3(0.6, 0.6, 0.02), "janela_acesa")
-	_cx(f, Vector3(0.42, 1.0, 0.12), Vector3(0.04, 0.18, 0.06), "cromo")
+	# Porta aberta: batente e folha encostada na parede.
+	for s in [-1.0, 1.0]:
+		_cx(f, Vector3(s * 0.68, 1.15, 0.03), Vector3(0.08, 2.3, 0.1), "aco")
+	_cx(f, Vector3(0, 2.32, 0.03), Vector3(1.44, 0.08, 0.1), "aco")
+	_cx(f, Vector3(1.25, 1.1, 0.1), Vector3(1.1, 2.2, 0.06), "madeira", Vector3(0, 0, 0))
+	_cx(f, Vector3(1.25, 1.6, 0.135), Vector3(0.6, 0.6, 0.02), "janela_acesa")
 	_cx(f, Vector3(0, 2.55, 0.45), Vector3(2.2, 0.08, 0.9), "telha", Vector3(8, 0, 0))
 	# Letreiro no telhado.
 	_cx(f, Vector3(0, h + 0.95, -0.3), Vector3(5.0, 1.1, 0.2), "aco")
@@ -663,6 +683,44 @@ func _loja() -> void:
 	porta.get_node("rollershutter_door_graffiti").queue_free()
 	var ar := _modelo(l, "exterior_aircon_unit", Vector3(1.0, 2.2, 0.22))
 	ar.get_node("exterior_aircon_unit").queue_free()
+
+
+## Interior simples: balcão, prateleiras, a cama de papelão e o lampião de Helena.
+func _deposito(g: Node3D, w: float, d: float) -> void:
+	var xi := w * 0.5 - 0.3
+	var zi := d * 0.5 - 0.3
+	# Balcão e prateleiras da loja, à esquerda.
+	_cx(g, Vector3(-xi + 1.3, 0.5, 0.9), Vector3(2.2, 1.0, 0.7), "madeira")
+	bloquear(g.position + Vector3(-xi + 1.3, 0.5, 0.9), Vector3(2.2, 1.0, 0.7))
+	_cx(g, Vector3(-xi + 1.3, 1.02, 0.9), Vector3(2.3, 0.04, 0.8), "aco")
+	_modelo(g, "wooden_crate_02", Vector3(-xi + 0.8, 1.04, 0.9), 20, 0.6)
+	for k in 3:
+		_cx(g, Vector3(-xi + 0.2, 0.5 + k * 0.55, -1.6), Vector3(0.4, 0.04, 2.2), "madeira")
+	_cx(g, Vector3(-xi + 0.2, 0.85, -1.6), Vector3(0.4, 1.7, 0.04), "aco")
+	bloquear(g.position + Vector3(-xi + 0.2, 0.85, -1.6), Vector3(0.4, 1.7, 2.2))
+	for k in 5:
+		_cx(g, Vector3(-xi + 0.2, 0.62 + (k % 3) * 0.55, -2.4 + k * 0.4), Vector3(0.18, 0.2, 0.14), "ferrugem" if k % 2 == 0 else "vermelho")
+	# Depósito ao fundo: papelão, cobertores e a parede com as marcas de lápis.
+	_cx(g, Vector3(1.6, 0.03, -zi + 1.1), Vector3(2.2, 0.04, 1.5), "madeira")
+	_cx(g, Vector3(1.6, 0.07, -zi + 1.1), Vector3(2.0, 0.05, 1.3), "concreto")
+	_cx(g, Vector3(1.3, 0.12, -zi + 0.75), Vector3(0.6, 0.1, 0.4), "telha")
+	for k in 4:
+		_cx(g, Vector3(0.2 + k * 0.12, 1.3, -zi + 0.01), Vector3(0.02, 0.22, 0.01), "escuro")
+	_cx(g, Vector3(0.38, 1.3, -zi + 0.01), Vector3(0.5, 0.02, 0.01), "escuro", Vector3(0, 0, -20))
+	# Corrente e tábuas na porta lateral, por dentro.
+	_cx(g, Vector3(xi - 0.02, 1.1, -1.0), Vector3(0.04, 0.1, 1.6), "aco")
+	for k in 3:
+		_cx(g, Vector3(xi - 0.06, 0.5 + k * 0.6, -1.0), Vector3(0.06, 0.2, 2.0), "madeira")
+	# Lampião sobre um caixote e luz quente.
+	_modelo(g, "wooden_crate_02", Vector3(3.1, 0, -zi + 0.6), -15, 0.9)
+	bloquear(g.position + Vector3(3.1, 0.3, -zi + 0.6), Vector3(0.7, 0.6, 0.7))
+	_modelo(g, "wooden_lantern_01", Vector3(3.1, 0.55, -zi + 0.6), 0, 1.0)
+	var quente := Color(1.0, 0.66, 0.34)
+	_omni(g.position + Vector3(3.1, 1.0, -zi + 0.6), quente, 2.2, 7.0, true)
+	_halo(g.position + Vector3(3.1, 0.85, -zi + 0.6), 0.8, quente, 0.7)
+	_omni(g.position + Vector3(-1.5, 2.8, 0.5), Color(0.8, 0.85, 1.0), 0.5, 6.0)
+	_modelo(g, "trashbag", Vector3(xi - 0.6, 0, zi - 0.7), 40, 1.0)
+	_modelo(g, "metal_jerrycan_green", Vector3(-xi + 0.6, 0, zi - 0.6), 10, 1.0)
 
 
 func _oficina() -> void:
