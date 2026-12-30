@@ -1,0 +1,35 @@
+PRESA - Teste de câmera em terceira pessoa
+
+COMO ABRIR
+1. Extraia a pasta inteira do ZIP (botão direito > Extrair tudo).
+2. Dê dois cliques em JOGAR.bat. O teste abre direto no posto de gasolina.
+3. Se o Windows mostrar um aviso de proteção, clique em "Mais informações" e depois em "Executar assim mesmo". O executável de teste não tem assinatura digital.
+
+CONTROLES
+W A S D ou setas ....... Andar
+Mouse .................. Olhar ao redor
+Shift (segurar) ........ Correr (faz barulho e gasta fôlego)
+C ou Ctrl .............. Agachar / levantar (movimento silencioso)
+V ou F ................. Ataque furtivo com a faca, pelas costas
+Botão direito (segurar)  Sacar a pistola e mirar
+Botão esquerdo ......... Atirar (ou atacar, se estiver com a faca)
+1 / 2 / X .............. Faca / pistola / alternar arma
+R ...................... Recarregar
+E ...................... Pegar munição
+B ...................... Usar bandagem para parar o sangramento
+L ...................... Lanterna
+Q ...................... Trocar a câmera de ombro
+Tab .................... Alternar câmera: primeira pessoa, terceira pessoa, isométrica
+H ...................... Mostrar ou esconder os controles
+F11 .................... Tela cheia
+Esc .................... Pausar, reiniciar ou sair
+
+O QUE TESTAR
+- Há dois infectados. O primeiro está de costas, entre as bombas e a loja.
+  Agache, aproxime-se por trás e pressione V.
+- O segundo anda pelo lado direito do pátio. Um tiro na cabeça derruba;
+  no corpo são precisos dois. O barulho do tiro atrai os infectados.
+- Há munição extra no chão, em frente à oficina, à esquerda.
+- Na câmera isométrica, mire com o cursor do mouse.
+
+As licenças dos assets estão na pasta licencas.
