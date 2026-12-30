@@ -631,7 +631,10 @@ func _loja() -> void:
 	_cx(g, Vector3(0, 0.01, 0), Vector3(w - e * 2.0, 0.02, d - e * 2.0), "concreto_escuro")
 	teto_loja = _grupo(g, Vector3.ZERO, 0.0, "TetoLoja")
 	_cx(teto_loja, Vector3(0, h - 0.02, 0), Vector3(w - e * 2.0, 0.04, d - e * 2.0), "concreto_escuro")
-	_cx(g, Vector3(0, 0.3, 0), Vector3(w + 0.08, 0.6, d + 0.08), "concreto_escuro")
+	# Rodapé só por fora: dentro do depósito o piso fica rente ao chão, sob os pés.
+	for s in [-1.0, 1.0]:
+		_cx(g, Vector3(0, 0.3, s * (d * 0.5 + 0.01)), Vector3(w + 0.08, 0.6, 0.06), "concreto_escuro")
+		_cx(g, Vector3(s * (w * 0.5 + 0.01), 0.3, 0), Vector3(0.06, 0.6, d + 0.08), "concreto_escuro")
 	# Faixa vermelha só por fora, para não atravessar o depósito.
 	for s in [-1.0, 1.0]:
 		_cx(g, Vector3(0, 3.15, s * d * 0.5), Vector3(w + 0.06, 0.3, 0.06), "vermelho")
