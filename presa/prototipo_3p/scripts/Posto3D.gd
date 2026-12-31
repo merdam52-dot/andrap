@@ -271,7 +271,10 @@ func _tubo_st(st: SurfaceTool, pts: PackedVector3Array, r0: float, r1: float, la
 
 func _modelo(pai: Node3D, nome: String, pos: Vector3, ang := 0.0, esc := 1.0) -> Node3D:
 	if not _cenas.has(nome):
-		_cenas[nome] = load(BASE + "assets/modelos/%s/%s.gltf" % [nome, nome])
+		var caminho := BASE + "assets/modelos/%s/%s.gltf" % [nome, nome]
+		if not ResourceLoader.exists(caminho):
+			caminho = BASE + "assets/modelos/%s/%s.glb" % [nome, nome]
+		_cenas[nome] = load(caminho)
 	var n: Node3D = _cenas[nome].instantiate()
 	n.position = pos
 	n.rotation_degrees.y = ang
@@ -734,16 +737,13 @@ func _deposito(g: Node3D, w: float, d: float) -> void:
 	_modelo(g, "trashbag", Vector3(xi - 0.6, 0, zi - 0.7), 40, 1.0)
 	_modelo(g, "metal_jerrycan_green", Vector3(-xi + 0.6, 0, zi - 0.6), 10, 1.0)
 	# Porta da loja: folha que fecha a entrada enquanto Helena se esconde.
-	porta_loja = _grupo(g, Vector3(0, 0, d * 0.5), 0.0, "PortaLoja")
-	_cx(porta_loja, Vector3(0, 1.12, 0.02), Vector3(1.26, 2.24, 0.07), "madeira")
-	_cx(porta_loja, Vector3(0, 1.62, 0.06), Vector3(0.6, 0.6, 0.02), "janela_acesa")
-	_cx(porta_loja, Vector3(0.45, 1.0, 0.08), Vector3(0.04, 0.18, 0.05), "cromo")
+	# A folha do modelo começa na dobradiça (x = 0) e vai até x = 1,26.
+	porta_loja = _modelo(g, "porta_loja", Vector3(-0.63, 0, d * 0.5 + 0.02))
+	porta_loja.name = "PortaLoja"
 	porta_loja.visible = false
 	# Rádio quebrado de Helena sobre o balcão, com o capacitor estufado à vista.
-	radio_no_balcao = _grupo(g, Vector3(-xi + 1.3, 1.04, 0.9), 0.0, "Radio")
-	_cx(radio_no_balcao, Vector3.ZERO, Vector3(0.42, 0.24, 0.18), "escuro")
-	_cx(radio_no_balcao, Vector3(-0.08, 0.02, 0.095), Vector3(0.16, 0.12, 0.01), "aco")
-	_cil(radio_no_balcao, Vector3(0.12, 0.17, 0), 0.025, 0.1, "ferrugem")
+	radio_no_balcao = _modelo(g, "radio_mesa", Vector3(-xi + 1.3, 1.04, 0.9), 180)
+	radio_no_balcao.name = "Radio"
 	_casinha()
 	# Caixa de luz na parede dos fundos, com a chave da casinha escondida embaixo.
 	var cx_luz: Vector3 = g.position + Vector3(3.6, 0, -d * 0.5 - 0.12)
@@ -761,37 +761,21 @@ func _deposito(g: Node3D, w: float, d: float) -> void:
 ## Casinha de ferramentas atrás da oficina. Provisória, feita de caixas, até o modelo do Blender.
 func _casinha() -> void:
 	var c := Vector3(-14.5, 0, -10.5)
-	var w := 3.6
-	var d := 3.0
-	var h := 2.5
-	var g := _grupo(self, c, 0.0, "Casinha")
-	var e := 0.15
-	for s in [-1.0, 1.0]:
-		_cx(g, Vector3(s * (w * 0.5 - e * 0.5), h * 0.5, 0), Vector3(e, h, d), "telha")
-	_cx(g, Vector3(0, h * 0.5, -(d * 0.5 - e * 0.5)), Vector3(w, h, e), "telha")
-	var porta_l := 1.1
-	var frente_l := (w - porta_l) * 0.5
-	for s in [-1.0, 1.0]:
-		_cx(g, Vector3(s * (porta_l * 0.5 + frente_l * 0.5), h * 0.5, d * 0.5 - e * 0.5), Vector3(frente_l, h, e), "telha")
-	_cx(g, Vector3(0, 2.05 + (h - 2.05) * 0.5, d * 0.5 - e * 0.5), Vector3(porta_l, h - 2.05, e), "telha")
-	_cx(g, Vector3(0, h + 0.06, 0), Vector3(w + 0.3, 0.12, d + 0.3), "ferrugem")
-	for s in [-1.0, 1.0]:
-		bloquear(c + Vector3(s * (w * 0.5 - e * 0.5), 1.5, 0), Vector3(e, 3.0, d))
-		bloquear(c + Vector3(s * (porta_l * 0.5 + frente_l * 0.5), 1.5, d * 0.5 - e * 0.5), Vector3(frente_l, 3.0, e))
-	bloquear(c + Vector3(0, 1.5, -(d * 0.5 - e * 0.5)), Vector3(w, 3.0, e))
-	# Porta trancada.
-	porta_casinha = _grupo(g, Vector3.ZERO, 0.0, "PortaCasinha")
-	_cx(porta_casinha, Vector3(0, 1.0, d * 0.5 - e * 0.5), Vector3(porta_l, 2.0, 0.06), "madeira")
-	_cx(porta_casinha, Vector3(0.35, 1.0, d * 0.5 + 0.02), Vector3(0.08, 0.12, 0.04), "cromo")
-	# Dentro: prateleira, cobertores e papelão.
-	for k in 2:
-		_cx(g, Vector3(-w * 0.5 + 0.4, 0.6 + k * 0.6, -0.6), Vector3(0.5, 0.04, 1.4), "madeira")
-	_cx(g, Vector3(0.9, 0.15, -0.9), Vector3(0.8, 0.3, 0.6), "telha")
-	_cx(g, Vector3(0.9, 0.32, -0.9), Vector3(0.7, 0.06, 0.5), "concreto")
-	for k in 3:
-		_cx(g, Vector3(-0.6, 0.03 + k * 0.04, -0.8), Vector3(1.0, 0.03, 0.8), "madeira")
+	var g := _modelo(self, "casinha_ferramentas", c)
+	g.name = "Casinha"
+	# Colisão: paredes, porta e telhado. A porta some quando é aberta.
+	for sx in [-1.0, 1.0]:
+		bloquear(c + Vector3(sx * 1.76, 1.5, 0), Vector3(0.1, 3.0, 3.0))
+		bloquear(c + Vector3(sx * 1.17, 1.5, 1.46), Vector3(1.25, 3.0, 0.1))
+	bloquear(c + Vector3(0, 1.5, -1.46), Vector3(3.6, 3.0, 0.1))
+	bloquear(c + Vector3(0, 2.3, 0), Vector3(3.6, 0.5, 3.0), 0.0, false)
+	porta_casinha = g.get_node_or_null("Porta")
+	for peca in ["CadeadoArco", "CadeadoCorpo"]:
+		var n := g.get_node_or_null(peca)
+		if n and porta_casinha:
+			n.reparent(porta_casinha, true)
 	_omni(c + Vector3(0, 2.0, 0), Color(1.0, 0.8, 0.55), 0.9, 4.0)
-	var tabua := _texto(g, "FERRAMENTAS", Vector3(0, 2.25, d * 0.5 + 0.02), 0.5, Color(0.9, 0.85, 0.7))
+	var tabua := _texto(g, "FERRAMENTAS", Vector3(0, 2.2, 1.52), 0.5, Color(0.9, 0.85, 0.7))
 	tabua.shaded = false
 
 
