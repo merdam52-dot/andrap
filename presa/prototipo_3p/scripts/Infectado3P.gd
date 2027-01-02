@@ -12,6 +12,7 @@ var _atordoado := 0.0
 var _golpe := -1.0
 var _materiais: Array[ShaderMaterial] = []
 var _flash := 0.0
+var _pose_salva := []
 
 
 func _ready() -> void:
@@ -64,6 +65,45 @@ func ferir(dano: float, direcao: Vector3) -> void:
 	alertar()
 
 
+func _process(_dt: float) -> void:
+	_restaurar_pose()
+	super._process(_dt)
+	_pose_infectado()
+
+
+func _restaurar_pose() -> void:
+	if _pose_salva.is_empty() or zona == null or zona.faca == null:
+		_pose_salva.clear()
+		return
+	var sk := zona.faca._esqueleto(self) as Skeleton3D
+	if sk:
+		for s in _pose_salva:
+			sk.set_bone_pose_rotation(s[0], s[1])
+	_pose_salva.clear()
+
+
+func _pose_infectado() -> void:
+	var sk := zona.faca._esqueleto(self) as Skeleton3D if zona and zona.faca else null
+	if sk == null:
+		return
+	if not vivo or animacao_especial:
+		return
+	var r := {"sk": sk}
+	var base: Basis = modelo.global_transform.basis
+	zona.faca._base = base
+	for n in ["spine03", "spine01", "head", "neck01"]:
+		var b := sk.find_bone(n)
+		if b >= 0:
+			_pose_salva.append([b, sk.get_bone_pose_rotation(b)])
+	# Corcunda leve: o infectado anda curvado, sem mudar a rota nem o ataque.
+	var curva := 0.28 if movendo else 0.18
+	zona.faca._girar_mundo(r, "spine03", Quaternion(base.x.normalized(), curva))
+	zona.faca._girar_mundo(r, "spine01", Quaternion(base.x.normalized(), curva * 0.45))
+	zona.faca._girar_mundo(r, "head", Quaternion(base.x.normalized(), -curva * 0.35))
+	if sk.find_bone("neck01") >= 0:
+		zona.faca._girar_mundo(r, "neck01", Quaternion(base.x.normalized(), curva * 0.2))
+
+
 func atualizar(dt: float) -> void:
 	if not vivo or animacao_especial:
 		return
@@ -86,6 +126,23 @@ func atualizar(dt: float) -> void:
 	if _atordoado > 0.0:
 		_atordoado -= dt
 		movendo = false
+		return
+
+	# Barulho de garrafa: vai até o local e fareja antes de voltar a rondar.
+	if _distracao > 0.0 and not _perseguindo:
+		_distracao -= dt
+		_sinal.visible = true
+		_sinal.text = "?"
+		if position.distance_to(_local_distracao) > 0.6:
+			if _recalcular <= 0.0:
+				_recalcular = 0.5
+				ir_para(_local_distracao)
+			seguir(dt, 1.6)
+		else:
+			movendo = false
+			virar(Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)).normalized(), dt * 0.05)
+		if _distracao <= 0.0:
+			_espera = 1.0
 		return
 
 	var alcance_visao := 6.0 if j.furtivo else 10.0

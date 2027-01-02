@@ -73,9 +73,12 @@ var municao := 7
 var _roteiro := {}
 var _cena_atual := ""
 var _proxima_cena := "04"
+var historia
 
 
 func _ready() -> void:
+	# A câmera em primeira pessoa lê o osso da cabeça depois da pose agachada.
+	process_priority = 50
 	mapa = load(S + "Posto3D.gd").new()
 	mapa.name = "Mapa"
 	add_child(mapa)
@@ -96,14 +99,8 @@ func _ready() -> void:
 	infectados = Node3D.new()
 	infectados.name = "Infectados"
 	add_child(infectados)
-	Personagem._variantes = 0
-	_criar_infectado(Vector3(0.8, 0, -4.6), Vector3(0.2, 0, -1), [])
-	Personagem._variantes = 2
-	_criar_infectado(Vector3(11.0, 0, -3.0), Vector3(1, 0, 0), [Vector3(11.0, 0, -3.0), Vector3(14.5, 0, 2.5), Vector3(10.0, 0, 4.5)])
-
-	_criar_item(Vector3(-10.6, 0, -1.6), 4)
 	_criar_helena()
-	var lido = JSON.parse_string(FileAccess.get_file_as_string("res://prototipo_3p/historia/Ato1.json"))
+	var lido = JSON.parse_string(FileAccess.get_file_as_string("res://prototipo_3p/historia/Nova.json"))
 	_roteiro = lido if lido is Dictionary else {}
 
 	audio = load(S + "Audio3P.gd").new()
@@ -155,6 +152,10 @@ func _ready() -> void:
 	dialogo.zona = self
 	add_child(dialogo)
 	dialogo.terminou.connect(_fim_dialogo)
+	historia = load(S + "Historia3P.gd").new()
+	historia.z = self
+	add_child(historia)
+	historia.iniciar()
 	_capturar_mouse()
 	_atualizar_camera(1.0)
 	_olhos(1.0)
@@ -162,7 +163,7 @@ func _ready() -> void:
 	_som_narracao("vento")
 	get_tree().create_timer(6.5).timeout.connect(func():
 		if hud._tempo_aviso <= 0.5:
-			hud.avisar("Agache com C e chegue pelas costas para usar a faca.", 6.0))
+			hud.avisar("Agache com C para andar sem fazer barulho."))
 
 
 func _som_narracao(nome: String) -> void:
@@ -203,6 +204,10 @@ func condicao(c: String) -> bool:
 	match c:
 		"":
 			return true
+		"tem_pistola":
+			return historia != null and historia.tem("pistola")
+		"sem_pistola":
+			return historia == null or not historia.tem("pistola")
 		"tem_municao":
 			return pente + reserva >= 3
 		"conforto_alto":
@@ -254,7 +259,7 @@ func aplicar_escolha(op: Dictionary) -> void:
 
 
 func resumo() -> String:
-	return "Ato 1   •   Conforto de Helena %d/10" % conforto
+	return "Posto 24H   •   " + str(historia.etapa).capitalize() if historia else ""
 
 
 func _helena_perto() -> bool:
@@ -282,56 +287,9 @@ func _fim_dialogo(acao: String) -> void:
 	_cena_atual = ""
 	fase = Fase.EXPLORAR
 	hud.visible = true
-	var seguinte := ""
-	match id:
-		"04":
-			seguinte = "05"
-		"05":
-			marcas["cobertor_entregue"] = true
-			marcas["sopa"] = true
-			conforto = mini(10, conforto + 6)
-			avisar("Helena separou o que tinha. Volte a falar com ela [E] quando quiser continuar.")
-		"06":
-			seguinte = "07"
-		"07":
-			seguinte = "08"
-		"08":
-			seguinte = "08b"
-		"08b":
-			seguinte = "09" if acao == "juntos" else "10"
-		"09":
-			seguinte = "09-02"
-		"09-02":
-			seguinte = "09-03"
-		"09-03":
-			seguinte = "09-04" if acao == "noite_aproximar" else "09-recusa"
-		"09-04":
-			seguinte = "09-05"
-		"09-05":
-			seguinte = "09-06" if acao == "noite_beijo" else "09-recusa"
-		"09-06":
-			seguinte = "09-07"
-		"09-07":
-			seguinte = "09-08"
-		"09-08":
-			seguinte = "09-09"
-		"09-09", "09-recusa", "10":
-			seguinte = "11"
-		"11":
-			seguinte = "12"
-		"12":
-			seguinte = "13a" if acao == "beijo" else "13b"
-		"13a":
-			seguinte = "13b"
-		"13b":
-			avisar("Fim dos diálogos do posto. Esc reinicia o teste.")
-	_proxima_cena = seguinte if seguinte != "" else ("" if id == "13b" else _proxima_cena)
-	if id == "05":
-		_proxima_cena = "06"
-	if seguinte != "":
-		mostrar(seguinte)
-	else:
-		_capturar_mouse()
+	_capturar_mouse()
+	if historia:
+		historia.fim_dialogo(id, acao)
 
 
 func _criar_item(pos: Vector3, qtd: int) -> void:
@@ -472,21 +430,26 @@ func _unhandled_input(e: InputEvent) -> void:
 			return
 		if e.button_index == MOUSE_BUTTON_RIGHT:
 			mirando = e.pressed
-			if mirando and arma != "pistola":
+			if mirando and arma != "pistola" and (historia == null or historia.tem("pistola")):
 				equipar("pistola")
 		elif e.button_index == MOUSE_BUTTON_LEFT and e.pressed:
 			if arma == "pistola":
 				atirar()
-			else:
+			elif arma == "faca":
 				usar_faca()
 	elif e is InputEventKey and e.pressed and not e.echo:
 		match e.physical_keycode:
 			KEY_1: equipar("faca")
 			KEY_2: equipar("pistola")
 			KEY_X: equipar("pistola" if arma == "faca" else "faca")
-			KEY_V, KEY_F: usar_faca()
+			KEY_V, KEY_F:
+				if arma == "faca":
+					usar_faca()
 			KEY_R: recarregar()
 			KEY_E: interagir()
+			KEY_G:
+				if historia:
+					historia.jogar_garrafa()
 			KEY_B: tratar()
 			KEY_C, KEY_CTRL: jogador.furtivo = not jogador.furtivo
 			KEY_L:
@@ -534,6 +497,9 @@ func alternar_camera() -> void:
 
 func equipar(tipo: String) -> void:
 	if faca.ativo or arma == tipo:
+		return
+	if historia and not historia.tem(tipo):
+		avisar("Você está desarmado. Procure algo para se defender.")
 		return
 	arma = tipo
 	recarga = 0.0
@@ -697,8 +663,7 @@ func _item_perto() -> Node3D:
 
 
 func interagir() -> void:
-	if _helena_perto():
-		mostrar(_proxima_cena)
+	if historia and historia.interagir():
 		return
 	var i := _item_perto()
 	if i == null:
@@ -769,8 +734,8 @@ func acao_texto() -> String:
 		return "[V]  Ataque furtivo"
 	if _item_perto():
 		return "[E]  Pegar"
-	if _helena_perto():
-		return "[E]  Falar com Helena"
+	if historia:
+		return historia.acao_texto()
 	return ""
 
 
@@ -790,6 +755,8 @@ func _process(delta: float) -> void:
 	_clarao.light_energy = maxf(0.0, _clarao.light_energy - dt * 60.0)
 	_intervalo -= dt
 	_erguida -= dt
+	if historia and fase != Fase.DIALOGO:
+		historia.atualizar(dt)
 	if fase == Fase.EXPLORAR:
 		if sangrando:
 			vida = maxf(0.0, vida - dt * 1.5)
@@ -836,12 +803,21 @@ func _mover(dt: float) -> void:
 		folego = minf(100.0, folego + dt * 12.0)
 		if folego > 30.0:
 			_exausto = false
-	var v := 1.7
+	var v := 1.55
 	if correr:
-		v = 4.2
+		v = 3.9
 	elif jogador.furtivo or erguida:
-		v = 1.1
-	_vel = _vel.move_toward(dir * v, dt * (14.0 if e.length() > 0.1 else 16.0))
+		v = 0.95
+	# Acelera e freia com limite, para a troca entre parado, andar e correr não ser seca.
+	var alvo_vel := dir * v
+	var taxa := 9.0
+	if e.length() <= 0.1:
+		taxa = 11.0
+	elif correr:
+		taxa = 6.2
+	elif jogador.furtivo:
+		taxa = 7.0
+	_vel = _vel.move_toward(alvo_vel, taxa * dt)
 
 	var antes: Vector3 = jogador.position
 	var novo: Vector3 = mapa.resolver(antes + _vel * dt, 0.32)
@@ -852,15 +828,16 @@ func _mover(dt: float) -> void:
 				novo = mapa.resolver(inf.position + sep.normalized() * 0.6, 0.32)
 	jogador.position = novo
 	var real := antes.distance_to(novo) / maxf(dt, 0.0001)
-	jogador.movendo = real > 0.15
-	jogador.velocidade_real = maxf(real, 0.6)
+	jogador.movendo = real > 0.12
+	jogador.velocidade_real = real
 	jogador.ruido = 0.0 if jogador.furtivo else (0.8 if correr else 0.3)
 
 	if erguida:
 		var alvo: Vector3 = ponto_mira - novo
 		jogador.modelo.rotation.y = lerp_angle(jogador.modelo.rotation.y, atan2(alvo.x, alvo.z), 1.0 - exp(-20.0 * dt))
 	elif dir.length() > 0.1:
-		jogador.modelo.rotation.y = lerp_angle(jogador.modelo.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-11.0 * dt))
+		var giro := 8.0 if correr else 10.0
+		jogador.modelo.rotation.y = lerp_angle(jogador.modelo.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-giro * dt))
 
 
 func _atualizar_camera(dt: float) -> void:
@@ -891,7 +868,7 @@ func _atualizar_camera(dt: float) -> void:
 	var m := smoothstep(0.0, 1.0, peso_mira)
 	_ombro_atual = lerpf(_ombro_atual, _ombro, 1.0 - exp(-10.0 * dt) if dt < 1.0 else 1.0)
 	var base := Basis.from_euler(Vector3(arfagem, guinada, 0))
-	var altura: float = 1.62 - 0.25 * agachar.peso
+	var altura: float = 1.62 - 0.38 * agachar.peso
 	_balanco += dt * _vel.length() * 4.5
 	var pivo := _foco + Vector3(0, altura + sin(_balanco) * 0.012 * (1.0 - m), 0)
 	var lado := base.x * lerpf(0.7, 0.62, m) * _ombro_atual
@@ -911,7 +888,9 @@ func _atualizar_camera(dt: float) -> void:
 	var tremor := Basis.from_euler(Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * _tremor * 0.03 + Vector3(recuo * 0.02, 0, 0))
 	camera.global_transform = Transform3D(base * tremor, origem + tras * _dist_cam)
 	camera.fov = lerpf(64.0 if _vel.length() > 3.0 else 60.0, 45.0, m) if dt >= 1.0 else lerpf(camera.fov, lerpf(64.0 if _vel.length() > 3.0 else 60.0, 45.0, m), k)
-	jogador.modelo.visible = _dist_cam > 0.45
+	# Perto demais o corpo entra na câmera; some até haver espaço de novo.
+	var corpo: Vector3 = jogador.position + Vector3(0, 1.15 - 0.35 * float(agachar.peso), 0)
+	jogador.modelo.visible = _dist_cam > 0.55 and camera.global_position.distance_to(corpo) > 0.42
 
 	var dir_l := (-base.z + Vector3(0, -0.08, 0)).normalized()
 	var pos_l: Vector3 = jogador.position + Vector3(0, 1.45, 0) + dir_l * 0.35
@@ -926,9 +905,11 @@ func _olhos(dt: float) -> void:
 	var alvo_arf := arfagem
 	jogador.modelo.rotation.y = lerp_angle(jogador.modelo.rotation.y, alvo_rot, k)
 	var frente: Vector3 = jogador.modelo.global_transform.basis.z
-	var altura: float = 1.64 - 0.42 * agachar.peso
 	_balanco += dt * _vel.length() * 4.5
-	var olhos: Vector3 = jogador.position + Vector3(0, altura + sin(_balanco) * 0.015 * (1.0 - peso_mira), 0) + frente * 0.12
+	# Os olhos seguem o osso da cabeça, inclusive com o tronco inclinado ao agachar.
+	var sk: Skeleton3D = jogador.find_children("*", "Skeleton3D", true, false)[0]
+	var cabeca: Vector3 = sk.to_global(sk.get_bone_global_pose(_cabeca).origin)
+	var olhos: Vector3 = cabeca + Vector3(0, 0.028 + sin(_balanco) * 0.015 * (1.0 - peso_mira), 0) + frente * 0.09
 	if faca.ativo:
 		# Durante o golpe, a câmera sai um pouco dos olhos para mostrar a faca e a vítima.
 		var d: Vector3 = faca._origem + Vector3(0, 1.0, 0) - olhos

@@ -19,6 +19,7 @@ copiar scripts/{Personagem,Jogador,Infectado,Arte,Estilo,Audio,SomNarracao}.gd s
 copiar assets/fonts assets/shaders assets/icon.svg assets/icon.svg.import historia/sons-narracao.json
 copiar assets/visual/{protagonista,faca,pistola,animacoes-pistola}* assets/visual/sombra.png*
 copiar assets/visual/sombrios/personagens assets/visual/sombrios/integracao
+copiar assets/visual/bandido.glb assets/visual/bandido.glb.import assets/visual/bandido_protagonista-face.png assets/visual/bandido_protagonista-face.png.import
 copiar assets/visual/helena.glb assets/visual/helena.glb.import assets/visual/helena_helena-face.png assets/visual/helena_helena-face.png.import
 copiar assets/retratos/helena-sprite.webp* assets/retratos/sobrevivente-sprite.webp* assets/shaders/gibi.gdshader
 # Só os quadrinhos do Ato 1; os quadros que faltam usam a captura do cenário.
@@ -91,7 +92,7 @@ CFG
 RAIZ="$TMP/zip/PRESA-teste-terceira-pessoa"
 mkdir -p "$RAIZ/jogo" "$RAIZ/licencas/audio"
 # Texturas menores para o pacote de teste caber no limite de tamanho.
-find "$P" -name "*.import" -exec sed -i "s|^process/size_limit=0|process/size_limit=${LIMITE_TEXTURA:-768}|" {} +
+find "$P" -name "*.import" -exec sed -i "s|^process/size_limit=0|process/size_limit=${LIMITE_TEXTURA:-576}|" {} +
 "$GODOT" --headless --path "$P" --import >/dev/null 2>&1 || true
 "$GODOT" --headless --path "$P" --export-release Windows "$RAIZ/jogo/PRESA-3P.exe"
 if [ -n "${TESTE_LINUX:-}" ]; then

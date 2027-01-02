@@ -159,8 +159,10 @@ func _process(dt: float) -> void:
 	_estado.text = "%s   ·   Bandagens: %d" % [z.estado_texto(), z.bandagens]
 	if z.arma == "pistola":
 		_arma.text = "Recarregando…" if z.recarga > 0.0 else "Pistola   %d / %d" % [z.pente, z.reserva]
-	else:
+	elif z.arma == "faca":
 		_arma.text = "Faca"
+	else:
+		_arma.text = "Desarmado" + ("   ·   Garrafa  [G]" if z.historia and z.historia._garrafa_na_mao else "")
 	_camera.text = ("Câmera isométrica" if z.isometrico else ("Câmera em primeira pessoa" if z.primeira_pessoa else "Câmera em terceira pessoa")) + "   [Tab] trocar   [H] ajuda"
 	_acao.text = z.acao_texto()
 	_sangue.visible = z.sangrando and z.vida > 0.0

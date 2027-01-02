@@ -11,6 +11,12 @@ var cobertura: Node3D
 var efeitos_3p: Node3D
 var arvores_frente: Node3D
 var teto_loja: Node3D
+var porta_loja: Node3D
+var porta_casinha: Node3D
+var chave_casinha: Node3D
+var radio_no_balcao: Node3D
+var _bloqueio_porta := {}
+var _bloqueio_casinha := {}
 var sol: DirectionalLight3D
 var _mats := {}
 var _malhas := {}
@@ -34,6 +40,7 @@ func construir() -> void:
 	_loja()
 	_oficina()
 	_objetos()
+	_densidade()
 	_cercas()
 	_vegetacao()
 	_nevoa()
@@ -265,7 +272,10 @@ func _tubo_st(st: SurfaceTool, pts: PackedVector3Array, r0: float, r1: float, la
 
 func _modelo(pai: Node3D, nome: String, pos: Vector3, ang := 0.0, esc := 1.0) -> Node3D:
 	if not _cenas.has(nome):
-		_cenas[nome] = load(BASE + "assets/modelos/%s/%s.gltf" % [nome, nome])
+		var caminho := BASE + "assets/modelos/%s/%s.gltf" % [nome, nome]
+		if not ResourceLoader.exists(caminho):
+			caminho = BASE + "assets/modelos/%s/%s.glb" % [nome, nome]
+		_cenas[nome] = load(caminho)
 	var n: Node3D = _cenas[nome].instantiate()
 	n.position = pos
 	n.rotation_degrees.y = ang
@@ -727,6 +737,70 @@ func _deposito(g: Node3D, w: float, d: float) -> void:
 	_omni(g.position + Vector3(-1.5, 2.8, 0.5), Color(0.8, 0.85, 1.0), 0.5, 6.0)
 	_modelo(g, "trashbag", Vector3(xi - 0.6, 0, zi - 0.7), 40, 1.0)
 	_modelo(g, "metal_jerrycan_green", Vector3(-xi + 0.6, 0, zi - 0.6), 10, 1.0)
+	# Porta da loja: folha que fecha a entrada enquanto Helena se esconde.
+	# A folha do modelo começa na dobradiça (x = 0) e vai até x = 1,26.
+	porta_loja = _modelo(g, "porta_loja", Vector3(-0.63, 0, d * 0.5 + 0.02))
+	porta_loja.name = "PortaLoja"
+	porta_loja.visible = false
+	# Rádio quebrado de Helena sobre o balcão, com o capacitor estufado à vista.
+	radio_no_balcao = _modelo(g, "radio_mesa", Vector3(-xi + 1.3, 1.04, 0.9), 180)
+	radio_no_balcao.name = "Radio"
+	_casinha()
+	# Caixa de luz na parede dos fundos, com a chave da casinha escondida embaixo.
+	var cx_luz: Vector3 = g.position + Vector3(3.6, 0, -d * 0.5 - 0.12)
+	_cx(self, cx_luz + Vector3(0, 1.4, 0), Vector3(0.5, 0.6, 0.18), "aco")
+	chave_casinha = _grupo(self, cx_luz + Vector3(0, 0.25, -0.2), 0.0, "Chave")
+	_cx(chave_casinha, Vector3.ZERO, Vector3(0.12, 0.02, 0.04), "cromo")
+	var luz_chave := OmniLight3D.new()
+	luz_chave.light_color = Color(1.0, 0.9, 0.6)
+	luz_chave.light_energy = 0.6
+	luz_chave.omni_range = 1.2
+	chave_casinha.add_child(luz_chave)
+	chave_casinha.visible = false
+
+
+## Casinha de ferramentas atrás da oficina. Provisória, feita de caixas, até o modelo do Blender.
+func _casinha() -> void:
+	var c := Vector3(-14.5, 0, -10.5)
+	var g := _modelo(self, "casinha_ferramentas", c)
+	g.name = "Casinha"
+	# Colisão: paredes, porta e telhado. A porta some quando é aberta.
+	for sx in [-1.0, 1.0]:
+		bloquear(c + Vector3(sx * 1.76, 1.5, 0), Vector3(0.1, 3.0, 3.0))
+		bloquear(c + Vector3(sx * 1.17, 1.5, 1.46), Vector3(1.25, 3.0, 0.1))
+	bloquear(c + Vector3(0, 1.5, -1.46), Vector3(3.6, 3.0, 0.1))
+	bloquear(c + Vector3(0, 2.3, 0), Vector3(3.6, 0.5, 3.0), 0.0, false)
+	porta_casinha = g.get_node_or_null("Porta")
+	for peca in ["CadeadoArco", "CadeadoCorpo"]:
+		var n := g.get_node_or_null(peca)
+		if n and porta_casinha:
+			n.reparent(porta_casinha, true)
+	_omni(c + Vector3(0, 2.0, 0), Color(1.0, 0.8, 0.55), 0.9, 4.0)
+	var tabua := _texto(g, "FERRAMENTAS", Vector3(0, 2.2, 1.52), 0.5, Color(0.9, 0.85, 0.7))
+	tabua.shaded = false
+
+
+## Fecha ou abre a porta da loja, bloqueando a passagem.
+func porta_da_loja(fechada: bool) -> void:
+	if porta_loja:
+		porta_loja.visible = fechada
+	if fechada and _bloqueio_porta.is_empty():
+		bloquear(Vector3(2.0, 1.2, -9.55), Vector3(1.4, 2.4, 0.3))
+		_bloqueio_porta = obstaculos.back()
+	elif not fechada and not _bloqueio_porta.is_empty():
+		obstaculos.erase(_bloqueio_porta)
+		_bloqueio_porta = {}
+
+
+func porta_da_casinha(fechada: bool) -> void:
+	if porta_casinha:
+		porta_casinha.visible = fechada
+	if fechada and _bloqueio_casinha.is_empty():
+		bloquear(Vector3(-14.5, 1.2, -9.07), Vector3(1.1, 2.4, 0.3))
+		_bloqueio_casinha = obstaculos.back()
+	elif not fechada and not _bloqueio_casinha.is_empty():
+		obstaculos.erase(_bloqueio_casinha)
+		_bloqueio_casinha = {}
 
 
 func _oficina() -> void:
@@ -944,6 +1018,114 @@ func _objetos() -> void:
 	sangue(Vector3(1.0, 0, -5.5), 1.6)
 	sangue(Vector3(1.6, 0, -6.6), 0.8)
 	sangue(Vector3(-8.0, 0, -1.5), 1.2)
+
+
+## Mais volume no que mais aparece: loja, bombas, oficina e casinha.
+## Os pontos da história (porta, garrafa, chave, balcão) ficam livres.
+func _densidade() -> void:
+	var loja := Vector3(2.0, 0, -12.5)
+	# Prateleira da direita, longe da porta, do balcão e da chave.
+	for k in 4:
+		_cx(self, loja + Vector3(4.55, 0.38 + k * 0.42, -0.35), Vector3(0.42, 0.04, 2.6), "madeira")
+	_cx(self, loja + Vector3(4.78, 1.05, -0.35), Vector3(0.05, 1.85, 2.6), "aco")
+	bloquear(loja + Vector3(4.55, 0.95, -0.35), Vector3(0.5, 1.9, 2.6))
+	for k in 12:
+		var cor: String = ["vermelho", "amarelo", "azul", "ferrugem"][k % 4]
+		_cx(self, loja + Vector3(4.5, 0.52 + (k % 4) * 0.42, -1.45 + (k % 6) * 0.42), Vector3(0.16, 0.2, 0.12), cor)
+		_cil(self, loja + Vector3(4.42, 0.5 + (k % 4) * 0.42, -1.2 + (k % 5) * 0.38), 0.045, 0.16, "cromo")
+	# Mais latas na prateleira da esquerda, sem tapar o rádio.
+	for k in 8:
+		_cx(self, loja + Vector3(-4.85, 0.62 + (k % 3) * 0.55, -2.5 + k * 0.28), Vector3(0.14, 0.18, 0.12), "amarelo" if k % 2 == 0 else "vermelho")
+	_modelo(self, "wooden_crate_02", loja + Vector3(3.5, 0, 1.7), 18, 0.72)
+	_modelo(self, "wooden_crate_02", loja + Vector3(3.15, 0.42, 1.55), -8, 0.5)
+	bloquear(loja + Vector3(3.4, 0.4, 1.65), Vector3(0.7, 0.85, 0.7))
+	_modelo(self, "ammo_box", loja + Vector3(3.45, 0.78, 1.7), 25, 0.9)
+	_modelo(self, "trashbag", loja + Vector3(-3.7, 0, 1.85), 70, 0.95)
+	_modelo(self, "trashbag", loja + Vector3(4.3, 0, 1.9), 140, 0.8)
+	_modelo(self, "metal_jerrycan_green", loja + Vector3(-4.6, 0, 1.7), 12)
+	_cx(self, loja + Vector3(1.8, 0.22, -2.3), Vector3(0.7, 0.44, 0.45), "madeira", Vector3(0, 16, 0))
+	_mancha(self, loja + Vector3(0.4, 0.03, 0.2), Vector2(2.2, 1.5), Color(0.04, 0.035, 0.03, 0.62))
+	_mancha(self, loja + Vector3(-1.6, 0.03, -1.4), Vector2(1.4, 1.0), Color(0.05, 0.04, 0.03, 0.5))
+	_mancha(self, loja + Vector3(2.4, 0.03, 1.2), Vector2(1.6, 1.1), Color(0.035, 0.03, 0.025, 0.48))
+	_mancha(self, loja + Vector3(-2.2, 1.6, -2.85), Vector2(1.8, 1.4), Color(0.08, 0.06, 0.04, 0.45), Vector3.ZERO, "escorrido")
+	_mancha(self, loja + Vector3(3.6, 1.8, 0.2), Vector2(1.5, 1.6), Color(0.07, 0.05, 0.035, 0.4), Vector3(0, 90, 0), "escorrido")
+	var lamp := loja + Vector3(0.2, 3.15, 0.3)
+	_cx(self, lamp, Vector3(1.1, 0.06, 0.32), "aco")
+	_cx(self, lamp + Vector3(0, -0.04, 0), Vector3(0.95, 0.03, 0.22), _liso("tubo_loja", Color(1.0, 0.86, 0.62), 0.4, 0.0, 2.4))
+	_omni(lamp + Vector3(0, -0.25, 0), Color(1.0, 0.78, 0.5), 1.7, 7.0)
+	_halo(lamp + Vector3(0, -0.15, 0), 1.1, Color(1.0, 0.78, 0.5), 0.5)
+	_omni(loja + Vector3(-2.4, 2.6, 0.6), Color(1.0, 0.7, 0.4), 0.7, 4.5)
+
+	# Fachada: caixotes e sujeira ao lado da porta, sem fechar a entrada.
+	_modelo(self, "wooden_crate_02", Vector3(-1.5, 0, -8.7), 12, 0.7)
+	_modelo(self, "propane_tank", Vector3(-2.3, 0.08, -8.9), 30)
+	_modelo(self, "trashbag", Vector3(5.4, 0, -8.8), 40, 1.05)
+	_mancha(self, Vector3(0.2, 0.02, -8.4), Vector2(2.4, 1.3), Color(0.04, 0.035, 0.03, 0.5))
+	_omni(Vector3(-1.2, 2.5, -8.6), Color(1.0, 0.68, 0.36), 0.9, 4.5)
+
+	# Bombas: óleo, balde, galão, extintor e placa, fora do ponto da garrafa.
+	for x in [-3.6, 3.6]:
+		_mancha(self, Vector3(x, 0.2, 0.15), Vector2(1.5, 2.4), Color(0.025, 0.024, 0.02, 0.78))
+		_mancha(self, Vector3(x + 0.15, 0.2, 1.5), Vector2(1.2, 1.1), Color(0.03, 0.028, 0.02, 0.6))
+		_cil(self, Vector3(x + (0.95 if x > 0.0 else -0.95), 0.22, 1.55), 0.16, 0.28, "ferrugem")
+		_cil(self, Vector3(x + (1.15 if x > 0.0 else -1.15), 0.18, 1.15), 0.12, 0.22, "amarelo")
+		_cx(self, Vector3(x, 1.98, 0.50), Vector3(0.58, 0.18, 0.04), "amarelo")
+		_cx(self, Vector3(x, 1.98, 0.525), Vector3(0.42, 0.04, 0.01), "escuro")
+		_cx(self, Vector3(x + (0.28 if x > 0.0 else -0.28), 1.15, 1.55), Vector3(0.16, 0.42, 0.12), "vermelho")
+		_modelo(self, "metal_jerrycan_green", Vector3(x + (1.35 if x > 0.0 else -1.35), 0.18, -1.35), 20 if x > 0.0 else -30)
+	_modelo(self, "propane_tank", Vector3(5.15, 0.08, 1.7), 40)
+	_modelo(self, "propane_tank", Vector3(5.45, 0.08, 1.35), 95)
+	_pneus(Vector3(5.3, 0, -1.6), 3)
+	_mancha(self, Vector3(0.2, 0.02, 0.4), Vector2(2.6, 3.2), Color(0.03, 0.028, 0.022, 0.42))
+	_cx(self, Vector3(1.6, 0.05, 2.4), Vector3(0.4, 0.08, 0.25), "concreto_escuro", Vector3(0, 30, 0))
+	_cx(self, Vector3(-1.1, 0.04, -2.6), Vector3(0.32, 0.07, 0.2), "ferrugem", Vector3(0, -22, 0))
+
+	# Oficina: bancada cheia, tambores, pneus e luz quente na frente do portão.
+	var ofi := Vector3(-11.6, 0, -3.0)
+	_cx(self, ofi + Vector3(0, 0.45, 0.2), Vector3(1.8, 0.9, 0.75), "madeira")
+	_cx(self, ofi + Vector3(0, 0.92, 0.2), Vector3(1.9, 0.05, 0.85), "aco")
+	bloquear(ofi + Vector3(0, 0.5, 0.2), Vector3(1.9, 1.0, 0.85))
+	_modelo(self, "wooden_crate_02", ofi + Vector3(0.35, 0.95, 0.15), 12, 0.45)
+	_modelo(self, "ammo_box", ofi + Vector3(-0.45, 0.95, 0.1), -20, 0.85)
+	_cx(self, ofi + Vector3(0.05, 1.02, 0.35), Vector3(0.28, 0.08, 0.12), "ferrugem")
+	_cil(self, ofi + Vector3(-0.15, 1.05, -0.05), 0.05, 0.22, "cromo", Vector3(0, 0, 90))
+	_prop("barrel_03", Vector3(-12.4, 0, -0.6), 30, Vector3(0.62, 0.93, 0.62))
+	_prop("barrel_03", Vector3(-12.9, 0, -1.3), 80, Vector3(0.62, 0.93, 0.62))
+	_pneus(Vector3(-12.6, 0, -5.4), 4)
+	_pneus(Vector3(-10.4, 0, -5.6), 2)
+	_modelo(self, "utility_box_01", Vector3(-10.3, 0, -1.5), 90, 0.85)
+	bloquear(Vector3(-10.3, 0.5, -1.5), Vector3(0.5, 1.0, 0.45))
+	_modelo(self, "metal_jerrycan_green", Vector3(-10.6, 0, -4.6), 15)
+	_mancha(self, Vector3(-11.8, 0.02, -1.4), Vector2(2.8, 2.0), Color(0.03, 0.028, 0.02, 0.7))
+	_mancha(self, Vector3(-11.2, 0.02, -4.2), Vector2(1.8, 1.4), Color(0.035, 0.03, 0.022, 0.55))
+	_modelo(self, "industrial_wall_lamp", Vector3(-11.9, 2.4, -0.4), 90)
+	_omni(Vector3(-11.4, 2.3, -0.2), Color(1.0, 0.7, 0.38), 2.1, 6.5)
+	_halo(Vector3(-11.7, 2.35, -0.3), 1.15, Color(1.0, 0.7, 0.38), 0.55)
+	_omni(Vector3(-12.2, 1.6, -3.4), Color(1.0, 0.62, 0.3), 0.8, 4.0)
+
+	# Casinha: caixotes, galão e luz na porta, sem fechar a passagem nem o interior.
+	_modelo(self, "wooden_crate_02", Vector3(-16.5, 0, -8.2), 8, 0.78)
+	_modelo(self, "wooden_crate_02", Vector3(-16.35, 0.42, -8.05), -14, 0.5)
+	bloquear(Vector3(-16.45, 0.4, -8.15), Vector3(0.7, 0.85, 0.75))
+	_modelo(self, "metal_jerrycan_green", Vector3(-12.55, 0, -8.5), 50)
+	_modelo(self, "propane_tank", Vector3(-12.7, 0.08, -9.3), 20)
+	_modelo(self, "trashbag", Vector3(-16.6, 0, -9.6), 70, 0.9)
+	_pneus(Vector3(-16.4, 0, -11.6), 2)
+	_mancha(self, Vector3(-14.5, 0.02, -7.6), Vector2(2.0, 1.4), Color(0.05, 0.04, 0.03, 0.55))
+	_mancha(self, Vector3(-15.6, 0.02, -8.8), Vector2(1.3, 1.0), Color(0.04, 0.035, 0.028, 0.45))
+	_modelo(self, "industrial_wall_lamp", Vector3(-14.5, 2.35, -8.95), 180)
+	_omni(Vector3(-14.5, 2.25, -7.5), Color(1.0, 0.74, 0.42), 1.15, 5.0)
+	_halo(Vector3(-14.5, 2.3, -8.7), 0.8, Color(1.0, 0.74, 0.42), 0.45)
+
+	# Pátio: sujeira, sacos e entulho nas bordas, longe da garrafa e do caminho da porta.
+	for p in [Vector3(-6.8, 0.02, 1.4), Vector3(5.6, 0.02, 4.6), Vector3(1.8, 0.02, 7.2), Vector3(-2.4, 0.02, -5.2), Vector3(7.8, 0.02, -2.4), Vector3(-8.2, 0.02, 4.8)]:
+		_mancha(self, p, Vector2(1.7, 1.2), Color(0.035, 0.03, 0.025, 0.52))
+	_modelo(self, "trashbag", Vector3(5.8, 0, -6.4), 15, 1.05)
+	_modelo(self, "trashbag", Vector3(-7.4, 0, 6.2), 80, 0.95)
+	_modelo(self, "wooden_crate_02", Vector3(8.6, 0, -6.8), 25, 0.7)
+	_cx(self, Vector3(-6.2, 0.08, 6.4), Vector3(0.5, 0.16, 0.32), "concreto_escuro", Vector3(0, 25, 0))
+	_cx(self, Vector3(7.6, 0.06, 3.1), Vector3(0.38, 0.12, 0.24), "ferrugem", Vector3(0, -18, 0))
+	_cx(self, Vector3(4.4, 0.05, 6.6), Vector3(0.28, 0.08, 0.18), "aco", Vector3(0, 40, 0))
 
 
 func _chamas(pos: Vector3) -> void:

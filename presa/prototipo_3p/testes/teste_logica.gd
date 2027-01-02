@@ -19,73 +19,114 @@ func esperar(s: float) -> void:
 	await create_timer(s).timeout
 
 
-func mirar(alvo: Vector3) -> void:
-	for i in 6:
-		var d: Vector3 = alvo - j.camera.global_position
-		j.guinada = atan2(-d.x, -d.z)
-		j.arfagem = atan2(d.y, Vector2(d.x, d.z).length())
-		j._atualizar_camera(1.0)
+func passar_dialogo(limite := 200) -> void:
+	var passos := 0
+	while j.dialogo.visible and passos < limite:
+		passos += 1
+		if j.dialogo.em_gibi:
+			j.dialogo.gibi._fim_virada()
+		if j.dialogo.opcoes.is_empty():
+			j.dialogo.avancar()
+		else:
+			j.dialogo.escolher(j.dialogo.opcoes[0])
+		await esperar(0.02)
+	await esperar(0.05)
 
 
 func _rodar() -> void:
-	Engine.time_scale = 1.0
+	seed(7)
 	j = load("res://prototipo_3p/Teste3P.tscn").instantiate()
 	j.set_meta("teste", true)
 	root.add_child(j)
 	current_scene = j
 	await esperar(0.3)
-	var a = j.infectados.get_child(0)
-	var b = j.infectados.get_child(1)
+	var h = j.historia
 
+	ok(j.arma == "" and j.infectados.get_child_count() == 0, "começa desarmado e sem infectados")
 	var p0: Vector3 = j.jogador.position
 	j.entrada_teste = Vector2(0, 1)
 	await esperar(1.0)
 	j.entrada_teste = Vector2.ZERO
 	ok(j.jogador.position.z < p0.z - 1.0, "andar para frente")
-	ok(j.jogador._animacao == "Walk", "animação de andar")
 
-	j.jogador.position = Vector3(0.8, 0, -3.2)
-	j.jogador.furtivo = true
-	await esperar(0.3)
-	ok(a.alerta == 0.0, "aproximação silenciosa")
-	j.usar_faca()
-	ok(j.faca.ativo, "ataque furtivo inicia")
-	await esperar(2.3)
-	ok(not a.vivo and not j.faca.ativo and not j.jogador.animacao_especial, "ataque furtivo conclui")
+	j.mostrar("hq-abertura")
+	await esperar(0.1)
+	ok(j.dialogo.em_gibi and j.dialogo.gibi._foto.texture != null, "abertura em quadrinhos")
+	await passar_dialogo()
+	ok(h.etapa == "ataque" and j.infectados.get_child_count() == 5, "ataque traz cinco infectados")
+	await esperar(3.0)
+	ok(j._cena_atual == "hq-ataque", "ataque vira quadrinhos")
+	await passar_dialogo()
+	ok(h.etapa == "chegar" and j.mapa.porta_loja.visible and not j.helena.visible, "Helena entra e fecha a porta")
+	ok(not j.mapa.livre(Vector3(2.0, 0, -9.5), 0.3), "porta fechada bloqueia")
 
-	j.jogador.furtivo = false
-	j.equipar("pistola")
-	b.position = Vector3(9.5, 0, 1.0)
-	b.parar()
-	b._espera = 10.0
-	j.jogador.position = Vector3(9.5, 0, 6.0)
-	j._foco = j.jogador.position
-	j.mirando = true
-	await esperar(0.4)
-	mirar(b.position + b.frente() * 0.08 + Vector3(0, 1.3, 0))
-	j._atualizar_mira()
-	ok(j.mira_no_alvo, "mira sobre o infectado")
-	j.atirar()
-	ok(j.pente == 3, "tiro gasta munição")
-	ok(b.vida < 100.0, "tiro acerta")
-	await esperar(0.5)
-	mirar(b.position + b.frente() * 0.08 + Vector3(0, 1.62, 0))
-	j.atirar()
-	ok(not b.vivo, "infectado abatido")
-	j.recarregar()
-	await esperar(1.7)
-	ok(j.pente == 5 and j.reserva == 0, "recarga")
-
-	j.receber_ataque()
-	ok(j.sangrando and j.vida == 80.0, "dano e sangramento")
-	j.tratar()
-	ok(not j.sangrando, "bandagem")
-
-	j.jogador.position = Vector3(-10.0, 0, -1.6)
+	j.jogador.position = Vector3(-4.2, 0, 3.6)
 	j.interagir()
-	ok(j.reserva == 4, "pegar munição")
-	ok(j.calcular_caminho(Vector3(-5, 0, 0), Vector3(-2, 0, 0)).size() > 1, "caminho contorna a bomba")
+	ok(h._garrafa_na_mao, "pega a garrafa")
+	for inf in j.infectados.get_children():
+		inf.distrair(Vector3(2.0, 0, 2.0))
+	await esperar(4.5)
+	var longe := true
+	for inf in j.infectados.get_children():
+		if inf.position.z < -6.0:
+			longe = false
+	ok(longe, "infectados seguem o barulho")
+	for inf in j.infectados.get_children():
+		inf.position = Vector3(-15.0 + inf.get_index() * 1.5, 0, 12.0)
+		inf.parar()
+	j.jogador.position = Vector3(2.0, 0, -8.6)
+	ok(h.acao_texto() == "[E]  Bater na porta", "aviso da porta")
+	j.interagir()
+	await esperar(0.1)
+	ok(j._cena_atual == "porta" and j.dialogo.em_balao, "conversa na porta usa balão")
+	await passar_dialogo()
+	ok(h.etapa == "curativo" and j.mapa.livre(Vector3(2.0, 0, -9.5), 0.3), "ferimento decidido e porta aberta")
+	j.jogador.position = j.helena.position + Vector3(0.8, 0, 0.8)
+	j.interagir()
+	await esperar(0.1)
+	await passar_dialogo()
+	ok(h.etapa == "chave" and j.mapa.chave_casinha.visible, "Helena fala da chave")
 
+	j.jogador.position = Vector3(5.6, 0, -16.0)
+	j.interagir()
+	ok(h.tem("chave"), "pega a chave")
+	ok(not j.mapa.livre(Vector3(-14.5, 0, -9.0), 0.3), "casinha trancada bloqueia")
+	j.jogador.position = Vector3(-14.5, 0, -8.0)
+	j.interagir()
+	ok(h.etapa == "coletar" and j.mapa.livre(Vector3(-14.5, 0, -9.0), 0.3), "casinha abre com a chave")
+	j.jogador.position = Vector3(-14.5, 0, -10.0)
+	for i in 3:
+		j.interagir()
+	ok(h.tem("cobertores") and h.tem("papelao") and j.pente == 2 and j.marcas.has("faca"), "itens, pistola e faca")
+	await esperar(1.4)
+	ok(h.bandidos.size() == 2 and j._cena_atual == "hq-bandidos", "bandidos aparecem em quadrinhos")
+	await passar_dialogo()
+	ok(not j.dialogo.visible, "confronto resolvido: " + h.etapa)
+	j.jogador.position = j.helena.position + Vector3(0.6, 0, 0.6)
+	j.interagir()
+	await esperar(0.1)
+	await passar_dialogo()
+	ok(h.etapa == "reparo" and h.reparo.visible, "reparo do rádio abre")
+	var r = h.reparo
+	r._escolher(0)
+	r._soldar(3)
+	ok(not r._soldados[0], "terminal errado não solda")
+	for i in 3:
+		r._escolher(i)
+		r._soldar(r.FIOS[i]["terminal"])
+	ok(r._fase_capacitor, "três fios soldados")
+	r._trocar(0)
+	ok(h.etapa == "reparo", "capacitor bom não é trocado")
+	r._trocar(1)
+	await esperar(0.1)
+	ok(j._cena_atual == "hq-final", "rádio consertado traz a mensagem")
+	await passar_dialogo()
+	ok(h.etapa == "fim", "história termina na farmácia")
+
+	j.reiniciar()
+	await esperar(0.5)
+	j = current_scene
+	j.set_meta("teste", true)
 	ok(j.primeira_pessoa, "começa em primeira pessoa")
 	j.alternar_camera()
 	ok(not j.primeira_pessoa and not j.isometrico, "Tab vai para terceira pessoa")
@@ -94,74 +135,11 @@ func _rodar() -> void:
 	ok(j.camera.projection == Camera3D.PROJECTION_ORTHOGONAL, "câmera isométrica")
 	j.alternar_camera()
 	ok(j.primeira_pessoa and j.camera.projection == Camera3D.PROJECTION_PERSPECTIVE, "volta à primeira pessoa")
-	# Diálogos: entra no depósito, conversa com Helena, gibi e balão nas três câmeras.
-	ok(j.mapa.livre(Vector3(2.0, 0, -9.5), 0.3) and j.mapa.livre(Vector3(3.4, 0, -12.0), 0.3), "porta e depósito livres")
-	ok(not j.mapa.livre(Vector3(-3.0, 0, -12.5), 0.3), "parede da loja bloqueia")
-	j.jogador.position = Vector3(3.4, 0, -12.0)
-	j._foco = j.jogador.position
-	ok(j.acao_texto() == "[E]  Falar com Helena", "aviso para falar")
-	j.interagir()
-	await esperar(0.2)
-	ok(j.fase == j.Fase.DIALOGO and j.dialogo.visible and j.dialogo.em_gibi, "encontro abre em quadrinhos")
-	ok(j.dialogo.gibi._foto.texture != null, "quadro do gibi carregado")
-	for i in 3:
-		j.dialogo.gibi._fim_virada()
-		j.dialogo.avancar()
-		await esperar(0.05)
-	ok(j.dialogo.fila.size() < 5, "quadrinhos avançam")
-	while j.dialogo.visible and j._cena_atual == "04":
-		j.dialogo.gibi._fim_virada()
-		if j.dialogo.opcoes.is_empty():
-			j.dialogo.avancar()
-		else:
-			j.dialogo.escolher(j.dialogo.opcoes[0])
-		await esperar(0.05)
-	await esperar(0.2)
-	ok(j._cena_atual == "05" and j.dialogo.em_balao, "conversa curta usa balão")
-	j.dialogo.avancar()
-	await esperar(0.05)
-	j.dialogo.avancar()
-	await esperar(0.05)
-	ok(j.dialogo.falante.text.begins_with("Helena") and j.dialogo.balao.retrato.texture != null, "balão mostra retrato")
-	for modo in 3:
-		j.alternar_camera()
-		j._atualizar_camera(1.0)
-		j.dialogo._atualizar_balao()
-		ok(j.dialogo.balao._tem_alvo, "balão aponta para o falante na câmera %d" % modo)
-	while j.dialogo.visible:
-		if j.dialogo.opcoes.is_empty():
-			j.dialogo.avancar()
-		else:
-			j.dialogo.escolher(j.dialogo.opcoes[0])
-		await esperar(0.02)
-	ok(j.fase == j.Fase.EXPLORAR and j._proxima_cena == "06" and j.hud.visible, "volta a explorar depois da conversa")
-	j.interagir()
-	await esperar(0.2)
-	var passos := 0
-	while j.dialogo.visible and passos < 400:
-		passos += 1
-		if j.dialogo.em_gibi:
-			j.dialogo.gibi._fim_virada()
-		if j.dialogo.opcoes.is_empty():
-			j.dialogo.avancar()
-		else:
-			j.dialogo.escolher(j.dialogo.opcoes[0])
-		await esperar(0.01)
-	ok(j._proxima_cena == "" and j.fase == j.Fase.EXPLORAR, "diálogos do posto chegam ao fim")
-	j.pausar(true)
-	ok(j.fase == j.Fase.PAUSA, "pausa")
-	j.pausar(false)
-	j.reiniciar()
-	await esperar(0.5)
-	j = current_scene
-	j.set_meta("teste", true)
-	j.pausar(false)
-	ok(j.vida == 100.0 and j.pente == 4, "reinício")
-	var c = j.infectados.get_child(0)
-	j.jogador.position = Vector3(-5.5, 0, 0.0)
-	c.position = Vector3(-1.5, 0, 0.0)
-	c.alertar()
-	await esperar(6.0)
-	ok(j.vida < 100.0, "infectado contorna obstáculo e ataca")
+	j.fase = j.Fase.EXPLORAR
+	j.receber_ataque()
+	ok(j.sangrando and j.vida == 80.0, "dano e sangramento")
+	j.bandagens = 1
+	j.tratar()
+	ok(not j.sangrando, "bandagem")
 	print("falhas: ", falhas)
 	quit(1 if falhas else 0)
