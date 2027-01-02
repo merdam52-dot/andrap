@@ -74,7 +74,6 @@ var _roteiro := {}
 var _cena_atual := ""
 var _proxima_cena := "04"
 var historia
-var _romance: Node3D
 
 
 func _ready() -> void:
@@ -411,13 +410,9 @@ func _unhandled_input(e: InputEvent) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if cheia else DisplayServer.WINDOW_MODE_FULLSCREEN)
 			return
 		if e.physical_keycode == KEY_ESCAPE:
-			if _romance:
-				fechar_cena_romance()
-			elif fase != Fase.FIM:
+			if fase != Fase.FIM:
 				pausar(fase == Fase.EXPLORAR)
 			return
-	if _romance:
-		return
 	if fase == Fase.DIALOGO:
 		# Tab troca a câmera também durante a conversa, para comparar a imersão.
 		if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_TAB:
@@ -463,33 +458,6 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_Q: _ombro = -_ombro
 			KEY_TAB: alternar_camera()
 			KEY_H: hud.alternar_ajuda()
-			KEY_K: abrir_cena_romance()
-
-
-func abrir_cena_romance() -> void:
-	if _romance:
-		return
-	if fase == Fase.PAUSA:
-		pausar(false)
-	fase = Fase.PAUSA
-	mirando = false
-	hud.visible = false
-	_romance = load(S + "CenaRomance3P.gd").new()
-	_romance.voltar = fechar_cena_romance
-	add_child(_romance)
-	camera.current = false
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-
-func fechar_cena_romance() -> void:
-	if _romance == null:
-		return
-	_romance.queue_free()
-	_romance = null
-	camera.current = true
-	fase = Fase.EXPLORAR
-	hud.visible = true
-	_capturar_mouse()
 
 
 func pausar(sim: bool) -> void:
@@ -779,7 +747,7 @@ func _tecla(a: Key, b: Key) -> float:
 
 func _process(delta: float) -> void:
 	var dt := minf(delta, 0.05)
-	if fase == Fase.PAUSA or _romance:
+	if fase == Fase.PAUSA:
 		return
 	dano = maxf(0.0, dano - dt * 1.5)
 	recuo = maxf(0.0, recuo - dt * 5.0)
