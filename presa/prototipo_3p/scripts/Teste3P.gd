@@ -77,6 +77,8 @@ var historia
 
 
 func _ready() -> void:
+	# A câmera em primeira pessoa lê o osso da cabeça depois da pose agachada.
+	process_priority = 50
 	mapa = load(S + "Posto3D.gd").new()
 	mapa.name = "Mapa"
 	add_child(mapa)
@@ -891,9 +893,11 @@ func _olhos(dt: float) -> void:
 	var alvo_arf := arfagem
 	jogador.modelo.rotation.y = lerp_angle(jogador.modelo.rotation.y, alvo_rot, k)
 	var frente: Vector3 = jogador.modelo.global_transform.basis.z
-	var altura: float = 1.64 - 0.42 * agachar.peso
 	_balanco += dt * _vel.length() * 4.5
-	var olhos: Vector3 = jogador.position + Vector3(0, altura + sin(_balanco) * 0.015 * (1.0 - peso_mira), 0) + frente * 0.12
+	# Os olhos seguem o osso da cabeça, inclusive com o tronco inclinado ao agachar.
+	var sk: Skeleton3D = jogador.find_children("*", "Skeleton3D", true, false)[0]
+	var cabeca: Vector3 = sk.to_global(sk.get_bone_global_pose(_cabeca).origin)
+	var olhos: Vector3 = cabeca + Vector3(0, 0.028 + sin(_balanco) * 0.015 * (1.0 - peso_mira), 0) + frente * 0.09
 	if faca.ativo:
 		# Durante o golpe, a câmera sai um pouco dos olhos para mostrar a faca e a vítima.
 		var d: Vector3 = faca._origem + Vector3(0, 1.0, 0) - olhos
