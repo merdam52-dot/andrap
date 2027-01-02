@@ -22,7 +22,7 @@ var _tempo_aviso := 0.0
 var _tempo_ajuda := 14.0
 var acerto := 0.0
 
-const AJUDA := "WASD  andar     Shift  correr     C  agachar\nMouse  olhar     Botão direito  mirar\nBotão esquerdo  atirar     V  ataque furtivo\n1 / 2 / X  trocar arma     R  recarregar\nE  pegar     B  bandagem     L  lanterna\nTab  trocar câmera     Q  trocar ombro     Esc  pausa"
+const AJUDA := "WASD  andar     Shift  correr     C  agachar\nMouse  olhar     Botão direito  mirar\nBotão esquerdo  atirar     V  ataque furtivo\n1 / 2 / X  trocar arma     R  recarregar\nE  pegar     B  bandagem     L  lanterna\nTab  trocar câmera     Q  trocar ombro     K  cena do abraço     Esc  pausa"
 
 
 func _ready() -> void:
@@ -122,6 +122,7 @@ func _criar_menu() -> void:
 	var ajuda := Estilo.texto(col, AJUDA, 22, Estilo.SUAVE)
 	ajuda.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_continuar = Estilo.botao(col, "Continuar", func(): z.pausar(false), true)
+	Estilo.botao(col, "Cena do abraço", func(): z.abrir_cena_romance())
 	Estilo.botao(col, "Reiniciar teste", func(): z.reiniciar())
 	Estilo.botao(col, "Sair", func(): get_tree().quit())
 	for b in col.get_children():

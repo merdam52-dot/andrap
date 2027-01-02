@@ -38,7 +38,7 @@ func _process(dt: float) -> void:
 	if j.animacao_especial:
 		peso = 0.0
 		return
-	peso = move_toward(peso, 1.0 if j.furtivo else 0.0, dt * 5.0)
+	peso = move_toward(peso, 1.0 if j.furtivo else 0.0, dt * 3.4)
 	if peso <= 0.001:
 		return
 	var sk: Skeleton3D = _r.sk

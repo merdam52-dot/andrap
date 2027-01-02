@@ -20,6 +20,7 @@ B ...................... Usar bandagem para parar o sangramento
 L ...................... Lanterna
 Q ...................... Trocar a câmera de ombro
 Tab .................... Alternar câmera: primeira pessoa, terceira pessoa, isométrica
+K ...................... Abrir a cena do abraço. Esc volta ao posto. Também está no menu de pausa.
 H ...................... Mostrar ou esconder os controles
 F11 .................... Tela cheia
 Esc .................... Pausar, reiniciar ou sair

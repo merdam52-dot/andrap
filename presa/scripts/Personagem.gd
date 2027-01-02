@@ -267,7 +267,7 @@ func _process(dt: float) -> void:
 			var duracao := animador.get_animation(anterior).length
 			fase_ciclo = fmod(animador.current_animation_position, duracao) / maxf(duracao, 0.001)
 		_animacao = desejada
-		animador.play(desejada, 0.12)
+		animador.play(desejada, 0.22)
 		if anterior in ["Walk", "Run"] and desejada in ["Walk", "Run"]:
 			animador.seek(fase_ciclo * animador.get_animation(desejada).length, false)
 	if movendo:

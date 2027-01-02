@@ -74,6 +74,7 @@ var _roteiro := {}
 var _cena_atual := ""
 var _proxima_cena := "04"
 var historia
+var _romance: Node3D
 
 
 func _ready() -> void:
@@ -410,9 +411,13 @@ func _unhandled_input(e: InputEvent) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if cheia else DisplayServer.WINDOW_MODE_FULLSCREEN)
 			return
 		if e.physical_keycode == KEY_ESCAPE:
-			if fase != Fase.FIM:
+			if _romance:
+				fechar_cena_romance()
+			elif fase != Fase.FIM:
 				pausar(fase == Fase.EXPLORAR)
 			return
+	if _romance:
+		return
 	if fase == Fase.DIALOGO:
 		# Tab troca a câmera também durante a conversa, para comparar a imersão.
 		if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_TAB:
@@ -458,6 +463,33 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_Q: _ombro = -_ombro
 			KEY_TAB: alternar_camera()
 			KEY_H: hud.alternar_ajuda()
+			KEY_K: abrir_cena_romance()
+
+
+func abrir_cena_romance() -> void:
+	if _romance:
+		return
+	if fase == Fase.PAUSA:
+		pausar(false)
+	fase = Fase.PAUSA
+	mirando = false
+	hud.visible = false
+	_romance = load(S + "CenaRomance3P.gd").new()
+	_romance.voltar = fechar_cena_romance
+	add_child(_romance)
+	camera.current = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func fechar_cena_romance() -> void:
+	if _romance == null:
+		return
+	_romance.queue_free()
+	_romance = null
+	camera.current = true
+	fase = Fase.EXPLORAR
+	hud.visible = true
+	_capturar_mouse()
 
 
 func pausar(sim: bool) -> void:
@@ -747,7 +779,7 @@ func _tecla(a: Key, b: Key) -> float:
 
 func _process(delta: float) -> void:
 	var dt := minf(delta, 0.05)
-	if fase == Fase.PAUSA:
+	if fase == Fase.PAUSA or _romance:
 		return
 	dano = maxf(0.0, dano - dt * 1.5)
 	recuo = maxf(0.0, recuo - dt * 5.0)
@@ -803,12 +835,21 @@ func _mover(dt: float) -> void:
 		folego = minf(100.0, folego + dt * 12.0)
 		if folego > 30.0:
 			_exausto = false
-	var v := 1.7
+	var v := 1.55
 	if correr:
-		v = 4.2
+		v = 3.9
 	elif jogador.furtivo or erguida:
-		v = 1.1
-	_vel = _vel.move_toward(dir * v, dt * (14.0 if e.length() > 0.1 else 16.0))
+		v = 0.95
+	# Acelera e freia com limite, para a troca entre parado, andar e correr não ser seca.
+	var alvo_vel := dir * v
+	var taxa := 9.0
+	if e.length() <= 0.1:
+		taxa = 11.0
+	elif correr:
+		taxa = 6.2
+	elif jogador.furtivo:
+		taxa = 7.0
+	_vel = _vel.move_toward(alvo_vel, taxa * dt)
 
 	var antes: Vector3 = jogador.position
 	var novo: Vector3 = mapa.resolver(antes + _vel * dt, 0.32)
@@ -819,15 +860,16 @@ func _mover(dt: float) -> void:
 				novo = mapa.resolver(inf.position + sep.normalized() * 0.6, 0.32)
 	jogador.position = novo
 	var real := antes.distance_to(novo) / maxf(dt, 0.0001)
-	jogador.movendo = real > 0.15
-	jogador.velocidade_real = maxf(real, 0.6)
+	jogador.movendo = real > 0.12
+	jogador.velocidade_real = real
 	jogador.ruido = 0.0 if jogador.furtivo else (0.8 if correr else 0.3)
 
 	if erguida:
 		var alvo: Vector3 = ponto_mira - novo
 		jogador.modelo.rotation.y = lerp_angle(jogador.modelo.rotation.y, atan2(alvo.x, alvo.z), 1.0 - exp(-20.0 * dt))
 	elif dir.length() > 0.1:
-		jogador.modelo.rotation.y = lerp_angle(jogador.modelo.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-11.0 * dt))
+		var giro := 8.0 if correr else 10.0
+		jogador.modelo.rotation.y = lerp_angle(jogador.modelo.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-giro * dt))
 
 
 func _atualizar_camera(dt: float) -> void:
@@ -858,7 +900,7 @@ func _atualizar_camera(dt: float) -> void:
 	var m := smoothstep(0.0, 1.0, peso_mira)
 	_ombro_atual = lerpf(_ombro_atual, _ombro, 1.0 - exp(-10.0 * dt) if dt < 1.0 else 1.0)
 	var base := Basis.from_euler(Vector3(arfagem, guinada, 0))
-	var altura: float = 1.62 - 0.25 * agachar.peso
+	var altura: float = 1.62 - 0.38 * agachar.peso
 	_balanco += dt * _vel.length() * 4.5
 	var pivo := _foco + Vector3(0, altura + sin(_balanco) * 0.012 * (1.0 - m), 0)
 	var lado := base.x * lerpf(0.7, 0.62, m) * _ombro_atual
@@ -878,7 +920,9 @@ func _atualizar_camera(dt: float) -> void:
 	var tremor := Basis.from_euler(Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * _tremor * 0.03 + Vector3(recuo * 0.02, 0, 0))
 	camera.global_transform = Transform3D(base * tremor, origem + tras * _dist_cam)
 	camera.fov = lerpf(64.0 if _vel.length() > 3.0 else 60.0, 45.0, m) if dt >= 1.0 else lerpf(camera.fov, lerpf(64.0 if _vel.length() > 3.0 else 60.0, 45.0, m), k)
-	jogador.modelo.visible = _dist_cam > 0.45
+	# Perto demais o corpo entra na câmera; some até haver espaço de novo.
+	var corpo: Vector3 = jogador.position + Vector3(0, 1.15 - 0.35 * float(agachar.peso), 0)
+	jogador.modelo.visible = _dist_cam > 0.55 and camera.global_position.distance_to(corpo) > 0.42
 
 	var dir_l := (-base.z + Vector3(0, -0.08, 0)).normalized()
 	var pos_l: Vector3 = jogador.position + Vector3(0, 1.45, 0) + dir_l * 0.35
